@@ -8,6 +8,13 @@
 
 <!-- towncrier release notes start -->
 
+## 1.0.0-alpha.18 (2026-12-07)
+
+
+### Feature
+
+- Profiles, groups and the folders holding them now show Volto's user, group and folder icons wherever Volto lists content. @ericof [#173](https://github.com/collective/pas-plugins-identity/issues/173)
+
 ## 1.0.0-alpha.17 (2026-11-20)
 
 

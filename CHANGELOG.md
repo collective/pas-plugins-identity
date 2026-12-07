@@ -7,6 +7,28 @@
 -->
 
 <!-- towncrier release notes start -->
+## 1.0.0a18 (2026-12-07)
+
+### Backend
+
+
+#### Internal
+
+- The `sql` extra now requires `psycopg2-binary` instead of `psycopg2`, so installing it no longer needs PostgreSQL's build tools, and the backend `Makefile` stopped echoing every recipe line. @ericof
+
+### Frontend
+
+
+#### Feature
+
+- Profiles, groups and the folders holding them now show Volto's user, group and folder icons wherever Volto lists content. @ericof [#173](https://github.com/collective/pas-plugins-identity/issues/173)
+
+### Project
+
+
+#### Internal
+
+- The root `Makefile` stopped echoing every recipe line, and the documentation lock now records the `sql` extra's switch to `psycopg2-binary`. @ericof
 ## 1.0.0a17 (2026-11-20)
 
 ### Backend

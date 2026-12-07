@@ -9,6 +9,13 @@
 
 <!-- towncrier release notes start -->
 
+## 1.0.0a18 (2026-12-07)
+
+
+### Internal
+
+- The `sql` extra now requires `psycopg2-binary` instead of `psycopg2`, so installing it no longer needs PostgreSQL's build tools, and the backend `Makefile` stopped echoing every recipe line. @ericof 
+
 ## 1.0.0a17 (2026-11-20)
 
 
