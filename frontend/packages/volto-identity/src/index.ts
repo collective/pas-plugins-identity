@@ -1,5 +1,6 @@
 import type { ConfigType } from '@plone/registry';
 import installBlocks from './config/blocks';
+import installContent from './config/content';
 import installReducers from './config/reducers';
 import installRoutes from './config/routes';
 import installSettings from './config/settings';
@@ -14,6 +15,7 @@ function applyConfig(config: ConfigType) {
   installReducers(config);
   installRoutes(config);
   installMenu(config);
+  installContent(config);
   installViews(config);
   installWidgets(config);
   installBlocks(config);
