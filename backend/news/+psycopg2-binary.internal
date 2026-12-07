@@ -1,0 +1,1 @@
+The `sql` extra now requires `psycopg2-binary` instead of `psycopg2`, so installing it no longer needs PostgreSQL's build tools, and the backend `Makefile` stopped echoing every recipe line. @ericof

@@ -84,7 +84,7 @@ server = [
 sql = [
     "SQLAlchemy>=2.0",
     "zope.sqlalchemy>=3.1",
-    "psycopg2>=2.9",
+    "psycopg2-binary>=2.9",
 ]
 test = [
     "collective.MockMailHost",

@@ -984,7 +984,7 @@ requires-dist = [
     { name = "plone-volto", marker = "extra == 'test'" },
     { name = "products-cmfplone" },
     { name = "products-printingmailhost", marker = "extra == 'test'" },
-    { name = "psycopg2", marker = "extra == 'sql'", specifier = ">=2.9" },
+    { name = "psycopg2-binary", marker = "extra == 'sql'", specifier = ">=2.9" },
     { name = "pytest", marker = "extra == 'test'" },
     { name = "pytest-cov", marker = "extra == 'test'" },
     { name = "pytest-docker", marker = "extra == 'test'" },

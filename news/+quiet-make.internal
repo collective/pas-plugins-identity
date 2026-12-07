@@ -1,0 +1,1 @@
+The root `Makefile` stopped echoing every recipe line, and the documentation lock now records the `sql` extra's switch to `psycopg2-binary`. @ericof
