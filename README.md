@@ -79,7 +79,7 @@ Then install **pas.plugins.identity** from the add-ons control panel, and config
 
 ### Frontend
 
-Requires Volto 19.7.0 or later. The add-on is developed against 19.7.0.
+Requires Volto 19.8.0 or later. The add-on is developed against 19.8.3.
 
 Add `@plone-collective/volto-identity` to your `package.json`.
 

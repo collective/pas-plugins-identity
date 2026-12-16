@@ -70,8 +70,8 @@ Every component this add-on ships is in [Storybook](https://collective.github.io
 
 ## Installation
 
-This add-on requires Volto 19.7.0 or later, and `pas.plugins.identity` installed on the Plone site.
-It is developed against Volto 19.7.0; see [the frontend install guide](https://collective.github.io/pas-plugins-identity/how-to-guides/install/frontend.html) for the full requirement table.
+This add-on requires Volto 19.8.0 or later, and `pas.plugins.identity` installed on the Plone site.
+It is developed against Volto 19.8.3; see [the frontend install guide](https://collective.github.io/pas-plugins-identity/how-to-guides/install/frontend.html) for the full requirement table.
 
 Add `@plone-collective/volto-identity` to your `package.json`.
 

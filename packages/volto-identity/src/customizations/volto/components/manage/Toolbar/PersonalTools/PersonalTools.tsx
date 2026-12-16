@@ -2,7 +2,7 @@
  * Volto's personal-tools menu, replaced by this add-on's.
  *
  * Shadows `@plone/volto/components/manage/Toolbar/PersonalTools/PersonalTools`
- * (Volto 19.7.0). Volto's older path, `Toolbar/PersonalTools`, re-exports
+ * (Volto 19.8.3). Volto's older path, `Toolbar/PersonalTools`, re-exports
  * this one, so every import of the menu reaches it.
  *
  * Not the older path itself. A shadow becomes a webpack alias without a `$`,

@@ -1,5 +1,5 @@
 /**
- * COPIED FROM VOLTO 19.7.0.
+ * COPIED FROM VOLTO 19.8.3.
  *
  * Takes Volto's place through
  * `customizations/volto/components/manage/Toolbar/Toolbar`, which is where
@@ -40,7 +40,9 @@ import config from '@plone/volto/registry';
 
 import More from '@plone/volto/components/manage/Toolbar/More';
 import PersonalTools from '@plone/volto/components/manage/Toolbar/PersonalTools';
-import Types from '@plone/volto/components/manage/Toolbar/Types';
+import Types, {
+  hasAddMenuItems,
+} from '@plone/volto/components/manage/Toolbar/Types';
 import PersonalInformation from '@plone/volto/components/manage/Preferences/PersonalInformation';
 import PersonalPreferences from '@plone/volto/components/manage/Preferences/PersonalPreferences';
 import StandardWrapper from '@plone/volto/components/manage/Toolbar/StandardWrapper';
@@ -662,8 +664,13 @@ class Toolbar extends Component {
                       )}
                     {this.props.content &&
                       this.props.content.is_folderish &&
-                      (this.props.types.length > 0 ||
-                        this.props.content['@components']?.translations) && (
+                      hasAddMenuItems({
+                        types: this.props.types,
+                        content: this.props.content,
+                        availableLanguages: this.props.availableLanguages,
+                        currentLanguage: this.props.currentLanguage,
+                        isMultilingual: this.props.isMultilingual,
+                      }) && (
                         <button
                           className="add"
                           aria-label={this.props.intl.formatMessage(
@@ -771,6 +778,9 @@ export default compose(
       content: state.content.data,
       pathname: props.pathname,
       types: filter(state.types.types, 'addable'),
+      isMultilingual: state.site?.data?.features?.multilingual,
+      availableLanguages: state.site?.data?.['plone.available_languages'],
+      currentLanguage: state.intl.locale,
       unlockRequest: state.content.unlock,
     }),
     { getTypes, listActions, setExpandedToolbar, unlockContent },

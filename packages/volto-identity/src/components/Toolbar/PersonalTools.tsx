@@ -6,7 +6,7 @@
  * where the reason for shadowing it is written down.
  *
  * **Not** a verbatim copy of `@plone/volto/components/manage/Toolbar/PersonalTools`
- * (Volto 19.7.0) with a patch: it is a rewrite in TypeScript that keeps the
+ * (Volto 19.8.3) with a patch: it is a rewrite in TypeScript that keeps the
  * markup, the class names and the behaviour Volto's stylesheet and tests
  * expect, and changes what was worth changing. On a Volto upgrade, read
  * upstream's diff for *behavioural* changes and port those -- a literal file

@@ -973,17 +973,20 @@ export function withLoginCard(
 /**
  * The store slices Volto's own chrome reads, which no story is about.
  *
- * Five pages here portal Volto's `Toolbar`, and it selects these four out of
+ * Five pages here portal Volto's `Toolbar`, and it selects these five out of
  * the store whatever the page is. A story that left them out did not render
  * at all -- the failure was a TypeError from inside Volto, which reads as the
  * add-on being broken rather than as a fixture missing furniture.
  *
- * Exactly four, established by removing each in turn: `apierror`, `intl` and
- * `workflow` were guesses and are not read.
+ * Exactly five, established by removing each in turn: `apierror` and
+ * `workflow` were guesses and are not read. `intl` joined with Volto 19.8,
+ * whose toolbar reads the locale to decide whether to offer its Add menu;
+ * `site` it reads too, but optionally.
  */
 export const VOLTO_CHROME = {
   actions: { actions: {} },
   content: { data: null },
+  intl: { locale: 'en', messages: {} },
   types: { types: [] },
   userSession: { token: null },
 };
