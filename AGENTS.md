@@ -72,6 +72,14 @@ doing so:
 - **Catalogues:** a package used by both workspaces may use `catalog:` only for
   entries both catalogues define, and `workspace:*` only for packages both
   workspaces have.
+- **React Aria:** the Aurora harness overrides `react-aria-components`,
+  `react-aria`, `react-stately`, `@react-aria/utils`, `@react-spectrum/utils`
+  and `@internationalized/date` to the ranges in
+  `aurora/core/catalog.json`, in `overrides` of
+  `aurora/pnpm-workspace.yaml`. The Volto harness does not: its
+  install holds two copies of `react-aria-components` on purpose (#153), and
+  `razzle.extend.js` resolves the add-on's imports as `@plone/components`
+  resolves its own. Never override or dedupe them there.
 
 The Aurora add-on renders Aurora's `/login` with its own page,
 `aurora-identity/routes/login.tsx`. Aurora's registry cannot replace a route,
@@ -112,7 +120,7 @@ Run these before proposing a commit. CI runs the same ones.
 | `make test` | root | `make backend-test` and `make volto-test` |
 | `make check-imports` | `backend/` | The core/server layer boundary |
 | `make aurora-lint`, `make aurora-test`, `make aurora-build` | root | The Aurora add-on. Needs `make aurora-install`; CI runs them in `.github/workflows/aurora.yml` |
-| `make acceptance-test` | `aurora/` | A real sign-in through Dex, with Playwright. Needs the services its `acceptance-*` targets start; CI runs it too |
+| `make acceptance-test` | `aurora/` | A real sign-in through Dex and through a magic link, with Playwright. Needs the services its `acceptance-*` targets start; CI runs it too |
 | `make docs-build` | root | Sphinx with `-W`, warnings as errors |
 | `make vale` | `docs/` | Prose style. **Errors must be zero**; warnings are advisory |
 
