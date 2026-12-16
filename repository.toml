@@ -41,6 +41,10 @@ towncrier.section = "pas.plugins.identity"
 towncrier.settings = "packages/pas-plugins-identity/pyproject.toml"
 apps = ["backend"]
 
+[package.publishing]
+# Use trusted publishing for this package
+mode = "trusted"
+
 [[package]]
 type = "node-volto"
 name = "@plone-collective/volto-identity"
@@ -51,6 +55,10 @@ changelog = "packages/volto-identity/CHANGELOG.md"
 towncrier.section = "@plone-collective/volto-identity"
 towncrier.settings = "packages/volto-identity/towncrier.toml"
 apps = ["volto"]
+
+[package.publishing]
+# Use trusted publishing for this package
+mode = "trusted"
 
 [cookieplone]
 template = "monorepo_addon"

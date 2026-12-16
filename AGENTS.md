@@ -158,6 +158,12 @@ Both packages go out together, with `uvx repoplone release <segment>` from the
 repository root. The procedure is in
 [`docs/docs/contributing.md`](docs/docs/contributing.md#releasing).
 
+Neither registry is uploaded to from a laptop. Both packages use trusted
+publishing (`mode = "trusted"` in `repository.toml`): `repoplone release` bumps,
+builds the changelogs, tags and opens the GitHub release, and publishing that
+release runs `.github/workflows/release.yml`, which publishes to PyPI and npm
+through OIDC from the `release` environment. No token is stored anywhere.
+
 **Do not run it.** A release publishes to PyPI and to npm under somebody's
 credentials, tags the repository and opens a GitHub release — none of which can
 be taken back, and the command asks for confirmation exactly once. Preparing a
