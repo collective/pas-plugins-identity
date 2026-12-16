@@ -393,8 +393,12 @@ The add-on registers no menu entry in the frontend.
 | `plone_setup` | Site Setup | `/controlpanel` | the user has Plone Site Setup: Overview |
 
 `profile`, `preferences` and `plone_setup` share their ids with the
-`personal_tools` actions on `plone.volto`'s default branch, which no release
-of `plone.volto` carries yet.
+`personal_tools` actions `plone.volto` declares since 6.2.2. Its `profile` is
+offered to every member; after any profile import, this package puts back its
+own condition on `profile`, so a member with a Profile is offered one entry
+named Profile whichever package imported its actions last.
+
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/subscribers/personal_tools.py -->
 
 ## Other registrations
 

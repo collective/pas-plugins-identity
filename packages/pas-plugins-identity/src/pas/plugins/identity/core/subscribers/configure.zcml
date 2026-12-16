@@ -145,4 +145,12 @@
       handler=".providers.warn_unknown_groups"
       />
 
+  <!-- plone.volto declares the profile personal tool under the same id, for
+       every member, and an actions import overwrites an action's condition
+       with its own. Importing it after this package, by installing plone.volto
+       later or by running its upgrade step 1102, gave a member with a Profile
+       two entries named Profile. Put back after every import; see
+       .personal_tools. -->
+  <subscriber handler=".personal_tools.keep_profile_condition" />
+
 </configure>
