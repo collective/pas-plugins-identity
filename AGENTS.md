@@ -14,6 +14,7 @@ licences; `repository.toml` lists them, and the apps that install them.
 | Directory | Holds | Released as |
 |---|---|---|
 | `packages/pas-plugins-identity/` | `pas.plugins.identity`, and its tests | PyPI, GPL-2.0-only |
+| `packages/identity-core/` | `@plone-collective/identity-core`, what the frontends share | npm, MIT |
 | `packages/volto-identity/` | `@plone-collective/volto-identity` | npm, MIT |
 | `backend/` | The backend app: installs the add-on, and `identitydemo`, the federation demo | Never |
 | `volto/` | The Volto app: installs the Volto add-on; its acceptance tests | Never |
@@ -25,6 +26,13 @@ add-on and the documentation. `backend/Makefile` builds it.
 They live together on purpose: a REST API payload and the component that reads
 it change in one commit, and a reference page cannot drift from the source it
 documents.
+
+`identity-core` holds what the Volto add-on shares with the planned Aurora
+add-on ([#132](https://github.com/collective/pas-plugins-identity/issues/132)):
+the REST payload types, the endpoint table and the framework-free helpers. An
+ESLint override in `volto/.eslintrc.js` rejects any framework import in it --
+Volto, Aurora, React, Redux, a router or an i18n library. Code that needs one
+belongs in the add-on.
 
 `volto/core` is **not ours**. It is a `mrs.developer` checkout of Volto,
 excluded by `volto/.gitignore`. Never edit it, never cite it as this
@@ -101,7 +109,7 @@ and `make lint`, which do.
 
 ### Every change carries a news fragment
 
-There are three towncrier scopes, one for the repository and one per package,
+There are four towncrier scopes, one for the repository and one per package,
 as `repository.toml` declares them. A change adds one fragment to each scope it
 touches; `uvx --prerelease=allow repoplone changelog check` says which.
 
@@ -110,6 +118,7 @@ touches; `uvx --prerelease=allow repoplone changelog check` says which.
 | Repository, the apps and the documentation | `news/` | Project |
 | `pas.plugins.identity` | `packages/pas-plugins-identity/news/` | pas.plugins.identity |
 | `@plone-collective/volto-identity` | `packages/volto-identity/news/` | @plone-collective/volto-identity |
+| `@plone-collective/identity-core` | `packages/identity-core/news/` | @plone-collective/identity-core |
 
 Name it `<issue>.<type>`, or `+<slug>.<type>` when no issue exists. Types:
 `breaking`, `feature`, `bugfix`, `documentation`, `internal`, `tests`. Write in

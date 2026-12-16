@@ -23,7 +23,7 @@ import {
 import {
   GROUPS_VOCABULARY,
   USER_FIELDS_VOCABULARY,
-} from '../constants/vocabularies';
+} from '@plone-collective/identity-core';
 import type { Driver, VoltoSchema } from '../types';
 
 const intl = {

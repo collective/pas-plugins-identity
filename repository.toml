@@ -60,6 +60,21 @@ apps = ["volto"]
 # Use trusted publishing for this package
 mode = "trusted"
 
+[[package]]
+type = "node"
+name = "@plone-collective/identity-core"
+path = "packages/identity-core"
+code_path = "src"
+changelog = "packages/identity-core/CHANGELOG.md"
+# The heading of the package in the repository changelog
+towncrier.section = "@plone-collective/identity-core"
+towncrier.settings = "packages/identity-core/towncrier.toml"
+apps = ["volto"]
+
+[package.publishing]
+# Use trusted publishing for this package
+mode = "trusted"
+
 [cookieplone]
 template = "monorepo_addon"
 template_version = "91c845557fce11a401a959f763add9d1384b135f"

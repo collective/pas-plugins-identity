@@ -37,8 +37,8 @@ import pencilSVG from '@plone/volto/icons/pencil.svg';
 import worldSVG from '@plone/volto/icons/world.svg';
 
 import { providerEditUrl } from '../../config/routes';
-import type { DropPosition } from '../../helpers/orderedList';
-import { reorderedIds } from '../../helpers/providerOrder';
+import type { DropPosition } from '@plone-collective/identity-core';
+import { reorderedIds } from '@plone-collective/identity-core';
 import type { ConfiguredProvider } from '../../types';
 import { ariaLocale } from '../Widgets/OrderedListTable/OrderedListTable';
 

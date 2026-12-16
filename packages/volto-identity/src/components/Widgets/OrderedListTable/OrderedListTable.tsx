@@ -54,12 +54,16 @@ import deleteSVG from '@plone/volto/icons/delete.svg';
 import pencilSVG from '@plone/volto/icons/pencil.svg';
 
 import ConfirmModal from '../../ControlPanel/ConfirmModal';
-import { cellText, reorderedRows, rowKeys } from '../../../helpers/orderedList';
+import {
+  cellText,
+  reorderedRows,
+  rowKeys,
+} from '@plone-collective/identity-core';
 import type {
   DropPosition,
   ItemSchema,
   Row as Entry,
-} from '../../../helpers/orderedList';
+} from '@plone-collective/identity-core';
 
 // `@plone/components` ships its CSS apart from its components.
 import '@plone/components/src/styles/basic/Table.css';

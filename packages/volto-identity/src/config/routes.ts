@@ -17,7 +17,7 @@ import ManageMembers, {
 } from '../components/ManageMembers/ManageMembers';
 import VoltoLogin from '@plone/volto/components/theme/Login/Login';
 import { HANDOFF_PATH } from '../helpers/handoff';
-import { CONFIRM_EMAIL_PATH } from '../helpers/profileGate';
+import { CONFIRM_EMAIL_PATH } from '@plone-collective/identity-core';
 
 /**
  * Where a signed-in user is asked which verified address stands for them.

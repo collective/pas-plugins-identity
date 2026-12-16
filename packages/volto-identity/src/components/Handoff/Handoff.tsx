@@ -23,7 +23,7 @@ import {
   pendingHandoff,
   type HandoffRequest,
 } from '../../helpers/handoff';
-import { nameFromToken } from '../../helpers/token';
+import { nameFromToken } from '@plone-collective/identity-core';
 import HandoffPanel from './HandoffPanel';
 
 interface Snapshot {

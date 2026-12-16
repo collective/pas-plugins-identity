@@ -19,14 +19,14 @@
     "build": "VOLTOCONFIG=$(pwd)/volto.config.js pnpm --filter @plone/volto build",
     "build:deps": "pnpm --filter @plone/registry --filter @plone/components build",
     "i18n": "pnpm --filter @plone-collective/volto-identity i18n && VOLTOCONFIG=$(pwd)/volto.config.js pnpm --filter @plone/volto i18n",
-    "test": "pnpm --filter @plone-collective/volto-identity exec vitest",
-    "typecheck": "pnpm --filter @plone-collective/volto-identity typecheck",
-    "lint": "VOLTOCONFIG=$(pwd)/volto.config.js eslint --max-warnings=0 '../packages/volto-identity/src/**/*.{js,jsx,ts,tsx}'",
-    "lint:fix": "VOLTOCONFIG=$(pwd)/volto.config.js eslint --fix '../packages/volto-identity/src/**/*.{js,jsx,ts,tsx}'",
-    "prettier": "prettier --check '../packages/volto-identity/src/**/*.{js,jsx,ts,tsx}'",
-    "prettier:fix": "prettier --write '../packages/volto-identity/src/**/*.{js,jsx,ts,tsx}'",
-    "stylelint": "stylelint --config .stylelintrc '../packages/volto-identity/src/**/*.{css,scss,less}' --allow-empty-input",
-    "stylelint:fix": "stylelint --config .stylelintrc '../packages/volto-identity/src/**/*.{css,scss,less}' --fix --allow-empty-input",
+    "test": "pnpm --filter @plone-collective/identity-core exec vitest run && pnpm --filter @plone-collective/volto-identity exec vitest",
+    "typecheck": "pnpm --filter @plone-collective/identity-core --filter @plone-collective/volto-identity typecheck",
+    "lint": "VOLTOCONFIG=$(pwd)/volto.config.js eslint --max-warnings=0 '../packages/{identity-core,volto-identity}/src/**/*.{js,jsx,ts,tsx}'",
+    "lint:fix": "VOLTOCONFIG=$(pwd)/volto.config.js eslint --fix '../packages/{identity-core,volto-identity}/src/**/*.{js,jsx,ts,tsx}'",
+    "prettier": "prettier --check '../packages/{identity-core,volto-identity}/src/**/*.{js,jsx,ts,tsx}'",
+    "prettier:fix": "prettier --write '../packages/{identity-core,volto-identity}/src/**/*.{js,jsx,ts,tsx}'",
+    "stylelint": "stylelint --config .stylelintrc '../packages/{identity-core,volto-identity}/src/**/*.{css,scss,less}' --allow-empty-input",
+    "stylelint:fix": "stylelint --config .stylelintrc '../packages/{identity-core,volto-identity}/src/**/*.{css,scss,less}' --fix --allow-empty-input",
     "storybook": "VOLTOCONFIG=$(pwd)/volto.config.js pnpm --filter @plone/volto storybook dev -p 6006 -c $(pwd)/.storybook",
     "storybook-build": "VOLTOCONFIG=$(pwd)/volto.config.js pnpm --filter @plone/volto build-storybook -c $(pwd)/.storybook",
     "test:acceptance": "playwright test --config=acceptance/playwright.config.ts"
@@ -34,7 +34,8 @@
   "dependencies": {
     "@plone/volto": "workspace:*",
     "@plone/registry": "workspace:*",
-    "@plone-collective/volto-identity": "workspace:*"
+    "@plone-collective/volto-identity": "workspace:*",
+    "@plone-collective/identity-core": "workspace:*"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.0",

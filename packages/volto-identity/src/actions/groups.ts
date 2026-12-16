@@ -15,6 +15,7 @@ import {
   SEARCH_GROUP_MEMBERS,
   UNNEST_GROUP,
 } from '../constants/ActionTypes';
+import { endpoints } from '@plone-collective/identity-core';
 
 /** How many members a page of a group's membership shows. */
 export const MEMBERS_PAGE_SIZE = 10;
@@ -41,25 +42,14 @@ function groupMembersRequest(
   groupId: string,
   { query = '', page, direct = false }: MembersRequestOptions = {},
 ) {
-  const params = new URLSearchParams();
-  if (query) {
-    params.set('query', query);
-  }
-  if (direct) {
-    params.set('direct', '1');
-  }
-  if (page !== undefined) {
-    params.set('b_size', String(MEMBERS_PAGE_SIZE));
-    if (page > 1) {
-      params.set('b_start', String((page - 1) * MEMBERS_PAGE_SIZE));
-    }
-  }
-  const search = params.toString();
   return {
     op: 'get',
-    path: `/@group-members/${encodeURIComponent(groupId)}${
-      search ? `?${search}` : ''
-    }`,
+    path: endpoints.groupMembers(groupId, {
+      query,
+      page,
+      pageSize: MEMBERS_PAGE_SIZE,
+      direct,
+    }),
   };
 }
 

@@ -20,7 +20,7 @@ import React from 'react';
 import config from '@plone/volto/registry';
 
 import OrderedListTable, { ariaLocale } from './OrderedListTable';
-import type { ItemSchema, Row } from '../../../helpers/orderedList';
+import type { ItemSchema, Row } from '@plone-collective/identity-core';
 
 let widgets: any;
 

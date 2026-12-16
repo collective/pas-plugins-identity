@@ -13,10 +13,11 @@ FROM plone/frontend-builder:${VOLTO_VERSION} AS builder
 
 # Built from the repository root: `docker build . -f volto/Dockerfile`.
 #
-# The workspace names the add-on as `../packages/volto-identity`, but the
-# builder's pnpm installs nothing in projects outside `/app`. It goes to
-# `/app/packages/volto-identity` instead, and the workspace and the lockfile
-# are rewritten to match.
+# The workspace names the packages as `../packages/<name>`, but the
+# builder's pnpm installs nothing in projects outside `/app`. They go to
+# `/app/packages/<name>` instead, and the workspace and the lockfile are
+# rewritten to match.
+COPY --chown=node packages/identity-core /app/packages/identity-core
 COPY --chown=node packages/volto-identity /app/packages/volto-identity
 COPY --chown=node volto/volto.config.js /app/
 COPY --chown=node volto/package.json /app/package.json.temp

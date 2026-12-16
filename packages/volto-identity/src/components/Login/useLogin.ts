@@ -21,8 +21,7 @@ import {
 import { login } from '@plone/volto/actions/userSession/userSession';
 
 import { afterSignIn } from '../../helpers/handoff';
-import { goTo } from '../../helpers/navigate';
-import { returnUrl } from '../../helpers/returnUrl';
+import { goTo, returnUrl } from '@plone-collective/identity-core';
 import { showPloneLogin } from '../../helpers/showPloneLogin';
 import type { LoginOption } from '../../types';
 import type { LoginFormProps } from './LoginForm';

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 
 import ProvidersTable from './ProvidersTable';
-import { inOrder } from '../../helpers/providerOrder';
+import { inOrder } from '@plone-collective/identity-core';
 import { CONFIGURED } from '../../stories/fixtures';
 
 const meta: Meta<typeof ProvidersTable> = {

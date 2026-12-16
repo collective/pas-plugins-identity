@@ -51,14 +51,14 @@ import config from '@plone/volto/registry';
 import { getMyProfile } from '../../actions';
 import {
   CONFIRM_EMAIL_PATH,
-  expandedProfile,
   gateTarget,
+  goTo,
   handedOverReturn,
   onProfile,
   rememberReturn,
   takeReturn,
-} from '../../helpers/profileGate';
-import { goTo } from '../../helpers/navigate';
+} from '@plone-collective/identity-core';
+import { expandedProfile } from '../../helpers/expandedProfile';
 
 const messages = defineMessages({
   title: {

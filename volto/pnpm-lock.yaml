@@ -111,6 +111,9 @@ importers:
 
   .:
     dependencies:
+      '@plone-collective/identity-core':
+        specifier: workspace:*
+        version: link:../packages/identity-core
       '@plone-collective/volto-identity':
         specifier: workspace:*
         version: link:../packages/volto-identity
@@ -131,8 +134,23 @@ importers:
         specifier: ^2.2.0
         version: 2.3.2
 
+  ../packages/identity-core:
+    devDependencies:
+      jsdom:
+        specifier: 'catalog:'
+        version: 28.1.0(@noble/hashes@1.8.0)
+      typescript:
+        specifier: ^5.7.3
+        version: 5.9.3
+      vitest:
+        specifier: ^3.1.2
+        version: 3.2.7(@types/debug@4.1.13)(@types/node@24.13.3)(@vitest/ui@3.2.7)(jiti@2.7.0)(jsdom@28.1.0(@noble/hashes@1.8.0))(less@3.13.1)(lightningcss@1.33.0)(sass@1.58.0)(terser@5.50.0)(yaml@2.9.0)
+
   ../packages/volto-identity:
     dependencies:
+      '@plone-collective/identity-core':
+        specifier: workspace:*
+        version: link:../identity-core
       react:
         specifier: ^18.2.0
         version: 18.2.0
@@ -10400,10 +10418,6 @@ packages:
   undici-types@7.18.2:
     resolution: {integrity: sha512-AsuCzffGHJybSaRrmr5eHr81mwJU3kjw6M+uprWvCXiNeN9SOGwQ3Jn8jb8m3Z6izVgknn1R0FTCEAP2QrLY/w==}
 
-  undici@7.29.0:
-    resolution: {integrity: sha512-IDxfleLmmbSskfWSUATiN1nfn2rDuvnMOqb5CWR92iIfojA0Ud+ulOAAEQ57LPr9rWmsreUyf5lwyao+7GNNVw==}
-    engines: {node: '>=20.18.1'}
-
   undici@7.30.2:
     resolution: {integrity: sha512-mLyPQnHwUxaM/rideoK/+KL8DaAJLRl4aBCfmX444aCSLnIaomqPLtNRe2jdCYcsk5wZzXrDIQC8ZeYNRAYyIA==}
     engines: {node: '>=20.18.1'}
@@ -17691,7 +17705,7 @@ snapshots:
       saxes: 6.0.0
       symbol-tree: 3.2.4
       tough-cookie: 6.0.2
-      undici: 7.29.0
+      undici: 7.30.2
       w3c-xmlserializer: 5.0.0
       webidl-conversions: 8.0.1
       whatwg-mimetype: 5.0.0
@@ -21033,8 +21047,6 @@ snapshots:
       which-boxed-primitive: 1.1.1
 
   undici-types@7.18.2: {}
-
-  undici@7.29.0: {}
 
   undici@7.30.2: {}
 
