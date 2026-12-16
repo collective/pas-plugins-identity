@@ -27,8 +27,8 @@ const REQUEST = 'react-aria-components';
 /**
  * Resolve `identity-core`'s peers to Volto's own copies.
  *
- * `identity-core` lives in `frontend/packages`, where the Volto harness and
- * the Aurora harness (`frontend/aurora`) both install it. pnpm links a
+ * `identity-core` lives in `packages/`, where the Volto app (`volto/`) and
+ * the Aurora app (`aurora/`) both install it. pnpm links a
  * package's dependencies into its own `node_modules`, so whichever harness
  * installed last decides which React `identity-core/node_modules/react`
  * points at. After an Aurora install that is React 19, and webpack, resolving
