@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { nameFromToken, useridFromToken } from './token';
+import { expiryFromToken, nameFromToken, useridFromToken } from './token';
 
 /**
  * Build a JWT-shaped string around a payload.
@@ -80,5 +80,27 @@ describe('nameFromToken', () => {
 
   it('answers nobody when there is no token', () => {
     expect(nameFromToken(undefined)).toBe('');
+  });
+});
+
+describe('expiryFromToken', () => {
+  it('reads the exp claim as a date', () => {
+    expect(
+      expiryFromToken(tokenFor({ sub: 'alice', exp: 1700000000 })),
+    ).toEqual(new Date(1700000000 * 1000));
+  });
+
+  it('is null for a token without one', () => {
+    expect(expiryFromToken(tokenFor({ sub: 'alice' }))).toBeNull();
+  });
+
+  it('is null for an exp that is not a number', () => {
+    expect(expiryFromToken(tokenFor({ exp: 'soon' }))).toBeNull();
+  });
+
+  it('is null when there is no usable token', () => {
+    expect(expiryFromToken(undefined)).toBeNull();
+    expect(expiryFromToken('not-a-jwt')).toBeNull();
+    expect(expiryFromToken('a.!!!.c')).toBeNull();
   });
 });

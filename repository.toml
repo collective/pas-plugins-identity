@@ -29,6 +29,12 @@ type = "node-volto"
 path = "volto"
 changelog_package = "@plone-collective/volto-identity"
 
+[[app]]
+name = "aurora"
+type = "node-aurora"
+path = "aurora"
+changelog_package = "@plone-collective/aurora-identity"
+
 # The packages, each in packages/, and the apps that install them
 [[package]]
 type = "python-plone"
@@ -69,7 +75,22 @@ changelog = "packages/identity-core/CHANGELOG.md"
 # The heading of the package in the repository changelog
 towncrier.section = "@plone-collective/identity-core"
 towncrier.settings = "packages/identity-core/towncrier.toml"
-apps = ["volto"]
+apps = ["volto", "aurora"]
+
+[package.publishing]
+# Use trusted publishing for this package
+mode = "trusted"
+
+[[package]]
+type = "node-aurora"
+name = "@plone-collective/aurora-identity"
+path = "packages/aurora-identity"
+code_path = "."
+changelog = "packages/aurora-identity/CHANGELOG.md"
+# The heading of the package in the repository changelog
+towncrier.section = "@plone-collective/aurora-identity"
+towncrier.settings = "packages/aurora-identity/towncrier.toml"
+apps = ["aurora"]
 
 [package.publishing]
 # Use trusted publishing for this package

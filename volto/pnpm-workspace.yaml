@@ -6,4 +6,7 @@ packages:
   - '../packages/volto-identity'
   # Add-ons checked out in packages/ by mrs-developer, if any
   - 'packages/*'
+  # Aurora's add-on belongs to the Aurora harness in aurora/, which has its
+  # own workspace; its dependencies do not exist in this one.
+  - '!packages/aurora-identity'
   - 'packages/**/packages/*'

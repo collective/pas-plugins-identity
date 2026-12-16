@@ -97,6 +97,29 @@ volto-test:  ## Test the Volto add-on
 	$(MAKE) -C "./volto/" ci-test
 
 ###########################################
+# Aurora
+###########################################
+.PHONY: aurora-install
+aurora-install:  ## Install the Aurora harness (aurora/)
+	$(MAKE) -C "./aurora/" install
+
+.PHONY: aurora-start
+aurora-start:  ## Start Aurora with the add-on on http://localhost:3000
+	$(MAKE) -C "./aurora/" start
+
+.PHONY: aurora-build
+aurora-build:  ## Build Aurora with the add-on
+	$(MAKE) -C "./aurora/" build
+
+.PHONY: aurora-lint
+aurora-lint:  ## Lint and typecheck the Aurora add-on
+	$(MAKE) -C "./aurora/" lint
+
+.PHONY: aurora-test
+aurora-test:  ## Test the Aurora add-on
+	$(MAKE) -C "./aurora/" ci-test
+
+###########################################
 # Backend: pas.plugins.identity
 ###########################################
 .PHONY: backend-install

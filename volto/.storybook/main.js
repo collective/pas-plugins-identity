@@ -61,6 +61,9 @@ const defaultRazzleOptions = {
 };
 
 module.exports = {
+  // Each package's `src` only. `packages/**` also reaches every package's
+  // `node_modules`, and through `aurora-identity`'s symlinks the stories of
+  // Aurora's own packages, which do not build against Volto.
   stories: [
     // One base folder per package: a wildcard folder makes webpack scan
     // every package's node_modules.

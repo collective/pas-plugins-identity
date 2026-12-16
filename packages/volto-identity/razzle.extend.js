@@ -25,6 +25,53 @@ const path = require('path');
 const REQUEST = 'react-aria-components';
 
 /**
+ * Resolve `identity-core`'s peers to Volto's own copies.
+ *
+ * `identity-core` lives in `frontend/packages`, where the Volto harness and
+ * the Aurora harness (`frontend/aurora`) both install it. pnpm links a
+ * package's dependencies into its own `node_modules`, so whichever harness
+ * installed last decides which React `identity-core/node_modules/react`
+ * points at. After an Aurora install that is React 19, and webpack, resolving
+ * from the file's real path, bundles it beside Volto's React 18: two Reacts
+ * on one page, and the first hook call fails.
+ *
+ * Aliasing the peers to the copies Volto itself resolves gives the page one
+ * of each. In a project that installs the published packages there is one
+ * copy to begin with, and this changes nothing. A peer Volto already aliases
+ * -- `@plone/components` -- is left to Volto, and so is
+ * `react-aria-components`, which `ResolveFromPlugin` below resolves as
+ * `@plone/components` does.
+ */
+const corePackageJson = JSON.parse(
+  fs.readFileSync(
+    require.resolve('@plone-collective/identity-core/package.json'),
+    'utf-8',
+  ),
+);
+const corePeers = Object.keys(corePackageJson.peerDependencies ?? {}).filter(
+  (peer) => peer !== REQUEST,
+);
+const voltoPath = path.dirname(require.resolve('@plone/volto/package.json'));
+
+/**
+ * Alias each of `identity-core`'s peers to the copy Volto resolves.
+ *
+ * @param {object} config The webpack configuration.
+ */
+function aliasCorePeers(config) {
+  const alias = { ...config.resolve.alias };
+  for (const peer of corePeers) {
+    if (peer in alias) {
+      continue;
+    }
+    alias[peer] = path.dirname(
+      require.resolve(`${peer}/package.json`, { paths: [voltoPath] }),
+    );
+  }
+  config.resolve.alias = alias;
+}
+
+/**
  * The directory `@plone/components` resolves its own imports from.
  *
  * @returns {string} The real path of the package this add-on was installed
@@ -79,6 +126,7 @@ class ResolveFromPlugin {
 const plugins = (defaultPlugins) => defaultPlugins;
 
 const modify = (config, { target }) => {
+  aliasCorePeers(config);
   if (target !== 'web') {
     return config;
   }
