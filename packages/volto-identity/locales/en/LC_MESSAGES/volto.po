@@ -23,7 +23,6 @@ msgid "Account"
 msgstr ""
 
 #. Default: "Actions"
-#: components/Applications/ApplicationsPanel
 #: components/ControlPanel/ClientsPanel
 #: components/ControlPanel/ProvidersTable
 #: components/Widgets/OrderedListTable/OrderedListTable
@@ -76,11 +75,6 @@ msgstr ""
 msgid "An export carries every client secret in the clear."
 msgstr ""
 
-#. Default: "Application"
-#: components/Applications/ApplicationsPanel
-msgid "Application"
-msgstr ""
-
 #. Default: "Applications"
 #: components/Applications/Applications
 msgid "Applications"
@@ -96,11 +90,6 @@ msgstr ""
 msgid "Authorize"
 msgstr ""
 
-#. Default: "Authorized"
-#: components/Applications/ApplicationsPanel
-msgid "Authorized"
-msgstr ""
-
 #. Default: "Back"
 #: components/Applications/Applications
 #: components/ControlPanel/ClientsControlPanel
@@ -111,11 +100,6 @@ msgstr ""
 #: components/Toolbar/PersonalTools
 #: components/Toolbar/Toolbar
 msgid "Back"
-msgstr ""
-
-#. Default: "Back to the list"
-#: components/Applications/ApplicationsPanel
-msgid "Back to the list"
 msgstr ""
 
 #. Default: "Back to the providers"
@@ -228,11 +212,6 @@ msgstr ""
 #: components/Consent/ConsentPanel
 #: components/Handoff/HandoffPanel
 msgid "Deny"
-msgstr ""
-
-#. Default: "Details"
-#: components/Applications/ApplicationsPanel
-msgid "Details"
 msgstr ""
 
 #. Default: "Disabled"
@@ -357,11 +336,6 @@ msgstr ""
 msgid "Identity providers"
 msgstr ""
 
-#. Default: "It can read:"
-#: components/Applications/ApplicationsPanel
-msgid "It can read:"
-msgstr ""
-
 #. Default: "It will be able to read:"
 #: components/Consent/ConsentPanel
 msgid "It will be able to read:"
@@ -405,11 +379,6 @@ msgstr ""
 #. Default: "Loading settings…"
 #: components/ControlPanel/ClientsPanel
 msgid "Loading settings"
-msgstr ""
-
-#. Default: "Loading the applications you have authorized…"
-#: components/Applications/ApplicationsPanel
-msgid "Loading the applications you have authorized"
 msgstr ""
 
 #. Default: "Loading the request…"
@@ -508,16 +477,6 @@ msgstr ""
 #. Default: "Not configured"
 #: components/ControlPanel/UserAccountPanel
 msgid "Not configured"
-msgstr ""
-
-#. Default: "Nothing"
-#: components/Applications/ApplicationsPanel
-msgid "Nothing"
-msgstr ""
-
-#. Default: "Nothing beyond the fact that you signed in."
-#: components/Applications/ApplicationsPanel
-msgid "Nothing beyond the fact that you signed in."
 msgstr ""
 
 #. Default: "OAuth clients"
@@ -630,11 +589,6 @@ msgstr ""
 msgid "Reached {endpoint} (no key set published)"
 msgstr ""
 
-#. Default: "Reads"
-#: components/Applications/ApplicationsPanel
-msgid "Reads"
-msgstr ""
-
 #. Default: "Recent activity"
 #: components/ControlPanel/UserAccountPanel
 msgid "Recent activity"
@@ -685,11 +639,6 @@ msgstr ""
 #. Default: "Scope"
 #: components/ControlPanel/ClientsPanel
 msgid "Scope"
-msgstr ""
-
-#. Default: "Scopes agreed to"
-#: components/Applications/ApplicationsPanel
-msgid "Scopes agreed to"
 msgstr ""
 
 #. Default: "Secret for {clientId}"
@@ -751,11 +700,6 @@ msgstr ""
 msgid "Test connection"
 msgstr ""
 
-#. Default: "That list could not be loaded."
-#: components/Applications/ApplicationsPanel
-msgid "That list could not be loaded."
-msgstr ""
-
 #. Default: "The new order could not be saved"
 #: components/ControlPanel/ProvidersControlPanel
 msgid "The new order could not be saved"
@@ -779,16 +723,6 @@ msgstr ""
 #. Default: "Their preferred email"
 #: components/Blocks/SignIn/schema
 msgid "Their preferred email"
-msgstr ""
-
-#. Default: "This application is disabled and is being refused already."
-#: components/Applications/ApplicationsPanel
-msgid "This application is disabled and is being refused already."
-msgstr ""
-
-#. Default: "This application is no longer registered on this site. It cannot ask for anything, and you can remove the record."
-#: components/Applications/ApplicationsPanel
-msgid "This application is no longer registered on this site."
 msgstr ""
 
 #. Default: "This authorization request cannot be shown. It may have been sent by an application this site does not know, or it may have expired — start again from the application you were signing in to."
@@ -859,18 +793,12 @@ msgstr ""
 
 #. Default: "Withdraw access"
 #: components/Applications/Applications
-#: components/Applications/ApplicationsPanel
 msgid "Withdraw access"
 msgstr ""
 
 #. Default: "Withdraw access for {client}? It will be signed out everywhere and will have to ask you again next time."
 #: components/Applications/Applications
 msgid "Withdraw access for {client}?"
-msgstr ""
-
-#. Default: "Withdrawing signs an application out everywhere and makes it ask you again next time. An access token it already holds keeps working for up to {minutes, plural, one {# minute} other {# minutes}} — this site cannot recall one that was already issued."
-#: components/Applications/ApplicationsPanel
-msgid "Withdrawing signs it out and makes it ask again."
 msgstr ""
 
 #. Default: "Yes"
@@ -882,16 +810,6 @@ msgstr ""
 #. Default: "You are signed in as {user}."
 #: components/Consent/ConsentPanel
 msgid "You are signed in as {user}."
-msgstr ""
-
-#. Default: "You authorized this application on {date}."
-#: components/Applications/ApplicationsPanel
-msgid "You authorized this application on {date}."
-msgstr ""
-
-#. Default: "You have not authorized any application. Anything you sign in to with this account will ask you first, and appear here afterwards."
-#: components/Applications/ApplicationsPanel
-msgid "You have not authorized any application."
 msgstr ""
 
 #. Default: "Your profile"
@@ -1247,11 +1165,6 @@ msgstr ""
 #. Default: "verifying only"
 #: components/ControlPanel/ClientsPanel
 msgid "verifying only"
-msgstr ""
-
-#. Default: "{count, plural, one {# field} other {# fields}}"
-#: components/Applications/ApplicationsPanel
-msgid "{count, plural, one {# field} other {# fields}}"
 msgstr ""
 
 #. Default: "{total} of {size} in the ring, signing with {algorithm}. Public keys are published at {jwks}."

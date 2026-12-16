@@ -17,5 +17,6 @@ export default defineConfig({
     // `afterEach`; without it, one test's DOM leaks into the next.
     globals: true,
     include: ['src/**/*.test.{ts,tsx}'],
+    setupFiles: ['./vitest.setup.ts'],
   },
 });
