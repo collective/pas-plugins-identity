@@ -32,6 +32,12 @@ overrides:
   '@react-aria/utils': '^3.34.0'
   '@react-spectrum/utils': '^3.13.0'
   '@internationalized/date': '^3.12.1'
+  # React's types too. identity-core develops against React 18's, and
+  # react-aria-components takes them as a peer, so pnpm would install it
+  # twice -- once per version of the types -- and identity-core's lists would
+  # find no collection from Aurora's @plone/components around them.
+  '@types/react': '^19.2.0'
+  '@types/react-dom': '^19.2.0'
 
 allowBuilds:
   '@swc/core': true

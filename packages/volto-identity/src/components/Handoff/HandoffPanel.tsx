@@ -17,7 +17,7 @@ import { defineMessages, useIntl } from 'react-intl';
 
 import type { HandoffRequest } from '../../helpers/handoff';
 
-import '../Consent/ConsentPanel.scss';
+import '@plone-collective/identity-core/components/Consent/ConsentPanel.css';
 
 const messages = defineMessages({
   heading: {
