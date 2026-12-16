@@ -31,16 +31,13 @@ jobs:
       - name: Install uv
         uses: astral-sh/setup-uv@v7
         with:
-          enable-cache: true
-          cache-dependency-glob: docs/uv.lock
+          python-version: ${{ inputs.python-version }}
 
-      - name: Setup Python
-        run: uv python install ${{ inputs.python-version }}
-        working-directory: docs
-
+      # The documentation builds with the virtual environment of the backend
+      # app, at the root of the repository: Plone, the add-on, whose version
+      # conf.py reads, and the `docs` extra of backend/pyproject.toml.
       - name: Install
-        run: uv sync
-        working-directory: docs
+        run: make docs-install
 
       # -W turns a warning into an error, so a dead cross reference, an
       # orphaned page or a malformed directive fails here rather than

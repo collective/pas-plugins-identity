@@ -1,3 +1,5 @@
+spec_version = "2"
+
 [repository]
 name = "pas-plugins-identity"
 changelog = "CHANGELOG.md"
@@ -5,28 +7,50 @@ version = "version.txt"
 version_format = "semver"
 container_images_prefix = "ghcr.io/collective/pas-plugins-identity"
 compose = ["docker-compose.yml"]
+description = "Multi-provider external authentication for Plone: sign in with OAuth 2.0 and OpenID Connect providers, link several identities to one account, and run Plone as an authorization server."
+documentation_url = "https://collective.github.io/pas-plugins-identity/"
+keywords = ["plone", "pas", "oauth", "openid-connect", "authentication", "volto", "volto-addon"]
 
 [repository.towncrier]
+# The heading of the repository itself in CHANGELOG.md
 section = "Project"
 settings = "towncrier.toml"
 
-[backend.package]
-name = "pas.plugins.identity"
+# The apps that develop the packages and build the images
+[[app]]
+name = "backend"
+type = "python-plone"
 path = "backend"
-code_path = "src/pas/plugins/identity"
-changelog = "backend/CHANGELOG.md"
-towncrier_settings = "backend/pyproject.toml"
-base_package = "Products.CMFPlone"
-publish = true
+changelog_package = "pas.plugins.identity"
 
-[frontend.package]
+[[app]]
+name = "volto"
+type = "node-volto"
+path = "volto"
+changelog_package = "@plone-collective/volto-identity"
+
+# The packages, each in packages/, and the apps that install them
+[[package]]
+type = "python-plone"
+name = "pas.plugins.identity"
+path = "packages/pas-plugins-identity"
+code_path = "src/pas/plugins/identity"
+changelog = "packages/pas-plugins-identity/CHANGELOG.md"
+# The heading of the package in the repository changelog
+towncrier.section = "pas.plugins.identity"
+towncrier.settings = "packages/pas-plugins-identity/pyproject.toml"
+apps = ["backend"]
+
+[[package]]
+type = "node-volto"
 name = "@plone-collective/volto-identity"
-path = "frontend/packages/volto-identity"
+path = "packages/volto-identity"
 code_path = "src"
-changelog = "frontend/packages/volto-identity/CHANGELOG.md"
-towncrier_settings = "frontend/packages/volto-identity/towncrier.toml"
-base_package = "@plone/volto"
-publish = true
+changelog = "packages/volto-identity/CHANGELOG.md"
+# The heading of the package in the repository changelog
+towncrier.section = "@plone-collective/volto-identity"
+towncrier.settings = "packages/volto-identity/towncrier.toml"
+apps = ["volto"]
 
 [cookieplone]
 template = "monorepo_addon"

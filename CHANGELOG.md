@@ -9,14 +9,14 @@
 <!-- towncrier release notes start -->
 ## 1.0.0a18 (2026-12-07)
 
-### Backend
+### pas.plugins.identity
 
 
 #### Internal
 
 - The `sql` extra now requires `psycopg2-binary` instead of `psycopg2`, so installing it no longer needs PostgreSQL's build tools, and the backend `Makefile` stopped echoing every recipe line. @ericof
 
-### Frontend
+### @plone-collective/volto-identity
 
 
 #### Feature
@@ -31,7 +31,7 @@
 - The root `Makefile` stopped echoing every recipe line, and the documentation lock now records the `sql` extra's switch to `psycopg2-binary`. @ericof
 ## 1.0.0a17 (2026-11-20)
 
-### Backend
+### pas.plugins.identity
 
 
 #### Breaking
@@ -60,7 +60,7 @@
 
 
 
-### Frontend
+### @plone-collective/volto-identity
 
 
 #### Feature
@@ -103,7 +103,7 @@
 
 ## 1.0.0a16 (2026-11-08)
 
-### Backend
+### pas.plugins.identity
 
 
 #### Feature
@@ -112,7 +112,7 @@
 
 
 
-### Frontend
+### @plone-collective/volto-identity
 
 
 #### Breaking
@@ -152,7 +152,7 @@
 
 ## 1.0.0a15 (2026-11-04)
 
-### Backend
+### pas.plugins.identity
 
 
 #### Breaking
@@ -167,7 +167,7 @@
 
 
 
-### Frontend
+### @plone-collective/volto-identity
 
 
 #### Feature
@@ -194,7 +194,7 @@
 
 ## 1.0.0a14 (2026-10-22)
 
-### Backend
+### pas.plugins.identity
 
 
 #### Breaking
@@ -210,7 +210,7 @@
 
 
 
-### Frontend
+### @plone-collective/volto-identity
 
 
 #### Feature
@@ -238,7 +238,7 @@
 
 ## 1.0.0a13 (2026-09-30)
 
-### Backend
+### pas.plugins.identity
 
 
 #### Bugfix
@@ -248,7 +248,7 @@
 
 
 
-### Frontend
+### @plone-collective/volto-identity
 
 No significant changes.
 
@@ -267,7 +267,7 @@ No significant changes.
 
 ## 1.0.0a12 (2026-09-30)
 
-### Backend
+### pas.plugins.identity
 
 
 #### Feature
@@ -293,7 +293,7 @@ No significant changes.
 
 
 
-### Frontend
+### @plone-collective/volto-identity
 
 
 #### Documentation
@@ -318,7 +318,7 @@ No significant changes.
 
 ## 1.0.0a11 (2026-09-28)
 
-### Backend
+### pas.plugins.identity
 
 
 #### Feature
@@ -332,7 +332,7 @@ No significant changes.
 
 
 
-### Frontend
+### @plone-collective/volto-identity
 
 
 #### Feature
@@ -353,7 +353,7 @@ No significant changes.
 
 ## 1.0.0a10 (2026-09-28)
 
-### Backend
+### pas.plugins.identity
 
 
 #### Feature
@@ -367,7 +367,7 @@ No significant changes.
 
 
 
-### Frontend
+### @plone-collective/volto-identity
 
 
 #### Feature
@@ -388,7 +388,7 @@ No significant changes.
 
 ## 1.0.0a9 (2026-09-26)
 
-### Backend
+### pas.plugins.identity
 
 
 #### Breaking
@@ -423,7 +423,7 @@ No significant changes.
 
 
 
-### Frontend
+### @plone-collective/volto-identity
 
 
 #### Feature
@@ -447,7 +447,7 @@ No significant changes.
 
 ## 1.0.0a8 (2026-09-16)
 
-### Backend
+### pas.plugins.identity
 
 
 #### Feature
@@ -462,7 +462,7 @@ No significant changes.
 
 
 
-### Frontend
+### @plone-collective/volto-identity
 
 
 #### Feature
@@ -490,7 +490,7 @@ No significant changes.
 
 ## 1.0.0a7 (2026-09-12)
 
-### Backend
+### pas.plugins.identity
 
 
 #### Breaking
@@ -520,7 +520,7 @@ No significant changes.
 
 
 
-### Frontend
+### @plone-collective/volto-identity
 
 
 #### Breaking
@@ -585,7 +585,7 @@ No significant changes.
 
 ## 1.0.0a6 (2026-09-10)
 
-### Backend
+### pas.plugins.identity
 
 
 #### Feature
@@ -598,7 +598,7 @@ No significant changes.
 
 
 
-### Frontend
+### @plone-collective/volto-identity
 
 
 #### Feature
@@ -623,7 +623,7 @@ No significant changes.
 
 ## 1.0.0a5 (2026-09-09)
 
-### Backend
+### pas.plugins.identity
 
 
 #### Breaking
@@ -665,7 +665,7 @@ No significant changes.
 
 
 
-### Frontend
+### @plone-collective/volto-identity
 
 
 #### Feature
@@ -710,7 +710,7 @@ No significant changes.
 
 ## 1.0.0a4 (2026-09-08)
 
-### Backend
+### pas.plugins.identity
 
 
 #### Bugfix
@@ -724,7 +724,7 @@ No significant changes.
 
 
 
-### Frontend
+### @plone-collective/volto-identity
 
 No significant changes.
 
@@ -744,7 +744,7 @@ No significant changes.
 
 ## 1.0.0a3 (2026-09-07)
 
-### Backend
+### pas.plugins.identity
 
 
 #### Breaking
@@ -788,7 +788,7 @@ No significant changes.
 
 
 
-### Frontend
+### @plone-collective/volto-identity
 
 No significant changes.
 
@@ -813,7 +813,7 @@ No significant changes.
 
 ## 1.0.0a2 (2026-09-07)
 
-### Backend
+### pas.plugins.identity
 
 
 #### Feature
@@ -841,7 +841,7 @@ No significant changes.
 
 
 
-### Frontend
+### @plone-collective/volto-identity
 
 
 #### Documentation
@@ -868,7 +868,7 @@ No significant changes.
 
 ## 1.0.0a1 (2026-09-05)
 
-### Backend
+### pas.plugins.identity
 
 
 #### Breaking
@@ -1574,7 +1574,7 @@ No significant changes.
 
 
 
-### Frontend
+### @plone-collective/volto-identity
 
 
 #### Breaking

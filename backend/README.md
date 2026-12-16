@@ -1,149 +1,88 @@
-<div align="center">
+# pas-plugins-identity: backend app
 
-<h1 align="center">Multi-provider external authentication for Plone</h1>
-<h2 align="center">pas.plugins.identity</h2>
+The `backend` app of this repository: the Plone environment [`pas.plugins.identity`](../packages/pas-plugins-identity/) is developed, tested and documented in, and `identitydemo`, the federation demo.
+It is not published.
 
-</div>
+`mx.ini` installs this app and the add-on, from `../packages/pas-plugins-identity`, into the virtual environment at the root of the repository, `.venv`.
+The documentation in `../docs` builds with that environment too.
 
-<div align="center">
+## Development
 
-[![PyPI](https://img.shields.io/pypi/v/pas.plugins.identity)](https://pypi.org/project/pas.plugins.identity/)
-[![Python versions](https://img.shields.io/pypi/pyversions/pas.plugins.identity)](https://pypi.org/project/pas.plugins.identity/)
-
-[![Documentation](https://img.shields.io/badge/docs-collective.github.io-0083be)](https://collective.github.io/pas-plugins-identity/)
-[![CI](https://github.com/collective/pas-plugins-identity/actions/workflows/main.yml/badge.svg)](https://github.com/collective/pas-plugins-identity/actions/workflows/main.yml)
-
-[![GitHub contributors](https://img.shields.io/github/contributors/collective/pas-plugins-identity)](https://github.com/collective/pas-plugins-identity)
-[![GitHub Repo stars](https://img.shields.io/github/stars/collective/pas-plugins-identity?style=social)](https://github.com/collective/pas-plugins-identity)
-
-</div>
-
-The backend package for multi-provider external authentication in Plone, built on [authlib](https://authlib.org/) and [joserfc](https://jose.authlib.org/).
-See also the frontend package [@plone-collective/volto-identity](https://github.com/collective/pas-plugins-identity/tree/main/frontend).
-
-One canonical Plone user id maps to many external identities — GitHub, Google, another Plone site, any OpenID Connect provider, an emailed magic link — for the same human, without running a separate identity broker.
-
-## Features
-
-- **Identity linking.** One account, many providers. The identity key is `(provider, subject)`, and an identity already linked to somebody is never silently re-attached: a collision is a hard error, not a merge.
-- **Providers configured through the web.** A control panel with a form generated from each driver's published schema, so a driver describes its own settings and the frontend composes rather than describes them. Client secrets are write-only through every API surface, GenericSetup export included.
-- **Six shipped drivers.** `github`, `google`, `oidc-generic`, `plone-identity` (another Plone site running this package's server layer), `keycloak`, and `email` for magic-link sign-in. Writing another means subclassing `BaseDriver` and registering a utility.
-- **Magic-link sign-in.** Single-use signed tokens, at most fifteen minutes, rate limited per address *and* per IP, answering identically for known and unknown addresses.
-- **An audit log.** Successes and refusals, per user or site-wide, bounded and purged on write. IP address and user agent are off by default, and the sink is a utility a deployment can replace.
-- **A documented event contract**, which is what the audit log, the profile machinery and your own integrations all consume. Nothing reaches into anything else.
-- **Content-backed profiles and groups**, with user properties, enumeration and group membership served entirely from a dedicated catalog. No content object is woken to answer them, and the test suite asserts that rather than claiming it.
-- **Federated group membership.** Each provider's grants are recorded separately, so signing in through one never revokes what another gave you, and local grants survive both.
-- **Migrations from `pas.plugins.authomatic` and `pas.plugins.oidc`.** Dry-run by default, idempotent, and they report what they would do before you let them do it.
-- **Core installs alone.** `uv add pas.plugins.identity` with no extras is a tested configuration, enforced in CI by an import-linter contract rather than by discipline.
-
-### Layers and extras
-
-The package installs as a core, with one optional layer beside it.
-`[server]` is that layer, and it brings a GenericSetup profile of its own.
-`[sql]` is an extra rather than a layer: it adds one audit sink and installs no profile.
-
-| Profile | What it adds |
-| --- | --- |
-| `pas.plugins.identity:default` | Everything below that is not the server: `core` and `contenttypes` together. The profile the add-ons control panel installs. |
-| `pas.plugins.identity:core` | Sign in with external providers, identity linking, the audit log and the control panel. On its own, users stay in Plone's `source_users`. |
-| `pas.plugins.identity:contenttypes` | The content types users and groups are, with their workflows and catalog. Depends on `core`. |
-| `pas.plugins.identity.server:default` | An OAuth 2.1 and OpenID Connect authorization server, so the site can *be* a provider for others. |
-
-| Extra | Adds | Profile |
-| --- | --- | --- |
-| `[server]` | The authorization server layer. | `pas.plugins.identity.server:default` |
-| `[sql]` | An audit sink writing a row per event to a relational database. Needs `IDENTITY_AUDIT_DSN`. | none — name `sql` in `audit_sinks`. |
-
-Core never imports from the server layer, and CI fails the build if it starts to.
-Read [the layers page](https://github.com/collective/pas-plugins-identity/blob/main/docs/docs/concepts/layers.md) for why the boundary is more than tidiness.
-
-### Not in scope
-
-- **Being an identity broker.** Providers are configured on the site and mapped onto its own users; this package does not proxy one provider to another.
-- **Merging two existing accounts.** A colliding identity is refused rather than reconciled, because a merge that guesses is worse than a refusal that explains.
-- **Storing credentials in a Dexterity field.** Passwords stay in `source_users`, or in an annotation for a site that opts into `ICredentialStorage`. A field would be serialized, exported, indexed and versioned: four disclosure paths, each of which has to be remembered separately.
-- **SAML.** Nothing here precludes a driver for it; none ships.
-
-## Documentation
-
-Full documentation is published at [collective.github.io/pas-plugins-identity](https://collective.github.io/pas-plugins-identity/), and its source lives in [`docs/`](https://github.com/collective/pas-plugins-identity/tree/main/docs) at the repository root.
-
-The pages closest to this package:
-
-- **Start here:** [Install](https://github.com/collective/pas-plugins-identity/blob/main/docs/docs/how-to-guides/install/backend.md) and [Configure a provider](https://github.com/collective/pas-plugins-identity/blob/main/docs/docs/how-to-guides/providers/configure-a-provider.md).
-- **Concepts:** [identities](https://github.com/collective/pas-plugins-identity/blob/main/docs/docs/concepts/identities.md), [layers](https://github.com/collective/pas-plugins-identity/blob/main/docs/docs/concepts/layers.md), [users as content](https://github.com/collective/pas-plugins-identity/blob/main/docs/docs/concepts/users-as-content.md), [secrets](https://github.com/collective/pas-plugins-identity/blob/main/docs/docs/concepts/secrets.md).
-- **Reference:** [shipped drivers](https://github.com/collective/pas-plugins-identity/blob/main/docs/docs/reference/shipped-drivers.md), [the event contract](https://github.com/collective/pas-plugins-identity/blob/main/docs/docs/reference/events.md), [the audit log](https://github.com/collective/pas-plugins-identity/blob/main/docs/docs/reference/audit-log.md), [security guarantees](https://github.com/collective/pas-plugins-identity/blob/main/docs/docs/reference/security-guarantees.md).
-- **Writing a driver:** [Write a driver](https://github.com/collective/pas-plugins-identity/blob/main/docs/docs/how-to-guides/extend/write-a-driver.md).
-
-## Installation
-
-Requires Plone 6.2 and Python 3.12 or later.
-
-Install pas.plugins.identity with uv.
+From the root of the repository:
 
 ```shell
-uv add pas.plugins.identity
+make backend-install
+make backend-create-site
+make backend-start
 ```
 
-For the authorization server as well:
+`make create-site` creates the Plone site `Plone` with `pas.plugins.identity:default` and the `initial` profile, a developer's quick start.
+
+In this folder:
+
+| Command | Does |
+|---|---|
+| `make test` | The add-on's tests that need no container, from `../packages/pas-plugins-identity/tests` |
+| `make test-docker` | The tests that drive real containers. They need the demo image: `make demo-image-build` |
+| `make test-coverage` | The add-on's tests, with the coverage floor of its `pyproject.toml` |
+| `make lint`, `make format` | Ruff, pyroma, check-python-versions and zpretty, on the add-on and this app |
+| `make check-imports` | The add-on's core/server layer boundary, in a throwaway virtual environment |
+| `make check-clean-install` | The add-on imports from an install with no extras |
+| `make check-pragmas` | Every coverage pragma of the add-on carries a reason |
+| `make install-docs` | The requirements of `../docs`, in the same virtual environment |
+| `make acceptance-backend-start` | The acceptance server of the Volto app's tests, on port 55001 |
+
+The container images build from the root of the repository, so they can copy the add-on next to this app:
 
 ```shell
-uv add "pas.plugins.identity[server]"
+docker build . -f backend/Dockerfile
 ```
 
-Create the Plone site.
+| Image | Dockerfile | Holds |
+|---|---|---|
+| `backend` | `Dockerfile` | The add-on alone. Never this app |
+| `backend-acceptance` | `Dockerfile.acceptance` | The add-on with its `test` and `server` extras, for the Volto app's acceptance tests |
+| `demo` | `Dockerfile.demo` | The add-on and this app: the federation demo |
+
+## The federation demo
+
+Two Plone sites, one of them acting as the OAuth server for the other.
+
+**`identitydemo` is never published.** It carries a client secret and a user password as literals in `settings.py`, both of which are in a public git repository and therefore worthless as secrets.
+Both GenericSetup profiles refuse to install unless `IDENTITY_DEMO` is set in the environment.
+
+### Why it is not part of the add-on
+
+The wheel of `pas.plugins.identity` ships `src/pas` and nothing else.
+Keeping the demo in this app is what stops `pip install pas.plugins.identity` from carrying example content, fixed credentials and a pair of profiles that should never appear in a real site's `portal_setup`.
+
+The production image, from `Dockerfile`, installs the add-on alone, not through `mx.ini`, because `mx.ini` installs this app.
+The demo is installed at each of the places that want it: `make install`, through `mx.ini`, and `Dockerfile.demo`.
+
+The distribution name matches the import package exactly.
+`plone.autoinclude` derives a module name from the distribution, so `identity-demo` would have it looking for `identity_demo` and failing Zope startup.
+
+### The two profiles
+
+| Profile | Site | What it does |
+|---|---|---|
+| `identitydemo:idp` | A, `id.localhost` | Applies the add-on and the `server` layer; registers the `demo-rp` client and the demo user. |
+| `identitydemo:rp` | B, `plone.localhost` | Applies the add-on; registers an `oidc-generic` provider pointed at A's issuer. |
+
+One package and one container image, run twice under different `APPLY_PROFILES`.
+The two sites differ in configuration, not in code.
+B's users are Profiles, filed in its own container, as on every site that installs the add-on.
+
+### Running it
+
+From the root of the repository, `make demo-stack-start` starts both sites in a browser, with Volto in front of each.
+
+The headless stack the container tests drive is in `../packages/pas-plugins-identity/tests/federation`:
 
 ```shell
-make create-site
+make demo-image-build
+IDENTITY_DEMO=1 docker compose -f ../packages/pas-plugins-identity/tests/federation/docker-compose.yml up
 ```
 
-Then install **pas.plugins.identity** from the add-ons control panel, and configure a provider in **Site Setup > Identity providers**.
-
-## Contribute
-
-- [Issue tracker](https://github.com/collective/pas-plugins-identity/issues)
-- [Source code](https://github.com/collective/pas-plugins-identity/)
-
-### Prerequisites ✅
-
--   An [operating system](https://6.docs.plone.org/install/create-project-cookieplone.html#prerequisites-for-installation) that runs all the requirements mentioned.
--   [uv](https://6.docs.plone.org/install/create-project-cookieplone.html#uv)
--   [Make](https://6.docs.plone.org/install/create-project-cookieplone.html#make)
--   [Git](https://6.docs.plone.org/install/create-project-cookieplone.html#git)
--   [Docker](https://docs.docker.com/get-started/get-docker/) (optional)
-
-### Installation 🔧
-
-1.  Clone this repository.
-
-    ```shell
-    git clone git@github.com:collective/pas-plugins-identity.git
-    cd pas-plugins-identity/backend
-    ```
-
-2.  Install this code base.
-
-    ```shell
-    make install
-    ```
-
-### Tests
-
-```shell
-make test
-```
-
-Part of the suite drives a real OpenID Connect provider in a container and is marked `docker`.
-To run everything else:
-
-```shell
-uv run pytest -m "not docker"
-```
-
-## License
-
-The project is licensed under GPLv2.
-
-## Credits and acknowledgements 🙏
-
-Generated using [Cookieplone (2.0.0b3)](https://github.com/plone/cookieplone) and [cookieplone-templates (91c8455)](https://github.com/plone/cookieplone-templates/commit/91c845557fce11a401a959f763add9d1384b135f) on 2026-08-20 18:32:15.036687. A special thanks to all contributors and supporters!
+The issuer is published in A's discovery document, so A has to be reachable under the same URL from the browser and from B's container.
+That is what the `extra_hosts` entry on `rp` is for; it is also the first thing to check when the flow half works.

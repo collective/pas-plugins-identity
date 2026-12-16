@@ -124,5 +124,5 @@ script that uses `anonymous_page` instead.
 ## Credentials
 
 All of them are public: the demo stack's credentials are fixed literals in
-`backend/demo/src/identitydemo/settings.py`. There is no `.env` to fill in, and
+`backend/src/identitydemo/settings.py`. There is no `.env` to fill in, and
 nothing here should ever be pointed at a real site.

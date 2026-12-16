@@ -1,0 +1,1 @@
+Moved the package to `packages/pas-plugins-identity`, in the repoplone 2.x layout. The `backend` app of the repository installs it from there, in the virtual environment at the root of the repository, and its `Makefile` runs the package's tests, checks and layer boundary. @ericof

@@ -1,0 +1,1 @@
+Moved the package to `packages/volto-identity`, in the repoplone 2.x layout, developed in the Volto app in `volto/`. The package now carries its own README and ESLint configuration, and release-it is gone: repoplone releases it. @ericof

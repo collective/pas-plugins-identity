@@ -6,21 +6,28 @@ ground in prose.
 
 ## What this repository is
 
-A single repository holding both halves of one solution. They are released
-separately, under different licences.
+A single repository holding both halves of one solution, in the repoplone 2.x
+layout: the packages are in `packages/`, and each app that develops them has a
+folder of its own. The packages are released separately, under different
+licences; `repository.toml` lists them, and the apps that install them.
 
-| Directory | Package | Released as |
+| Directory | Holds | Released as |
 |---|---|---|
-| `backend/` | `pas.plugins.identity` | PyPI, GPL-2.0-only |
-| `frontend/packages/volto-identity/` | `@plone-collective/volto-identity` | npm, MIT |
+| `packages/pas-plugins-identity/` | `pas.plugins.identity`, and its tests | PyPI, GPL-2.0-only |
+| `packages/volto-identity/` | `@plone-collective/volto-identity` | npm, MIT |
+| `backend/` | The backend app: installs the add-on, and `identitydemo`, the federation demo | Never |
+| `volto/` | The Volto app: installs the Volto add-on; its acceptance tests | Never |
 | `docs/` | The published documentation and its screenshot harness | — |
+
+One virtual environment, `.venv` at the root, serves the backend app, the
+add-on and the documentation. `backend/Makefile` builds it.
 
 They live together on purpose: a REST API payload and the component that reads
 it change in one commit, and a reference page cannot drift from the source it
 documents.
 
-`frontend/core` is **not ours**. It is a `mrs.developer` checkout of Volto,
-excluded by `frontend/.gitignore`. Never edit it, never cite it as this
+`volto/core` is **not ours**. It is a `mrs.developer` checkout of Volto,
+excluded by `volto/.gitignore`. Never edit it, never cite it as this
 project's convention, and ignore any `AGENTS.md` found inside it.
 
 ## Setup
@@ -29,10 +36,10 @@ project's convention, and ignore any `AGENTS.md` found inside it.
 make install                # both halves
 make backend-create-site    # first run only
 make backend-start          # http://localhost:8080/
-make frontend-start         # http://localhost:3000/, second shell
+make volto-start            # http://localhost:3000/, second shell
 ```
 
-`make backend-install` and `make frontend-install` do one half each. Python is
+`make backend-install` and `make volto-install` do one half each. Python is
 `>=3.12`; dependencies are managed with `uv` — never raw `pip`.
 
 ## Gates
@@ -42,12 +49,13 @@ Run these before proposing a commit. CI runs the same ones.
 | Command | From | Checks |
 |---|---|---|
 | `make check` | root | `make format` then `make lint`, both halves |
-| `make test` | root | `make backend-test` and `make frontend-test` |
+| `make test` | root | `make backend-test` and `make volto-test` |
 | `make check-imports` | `backend/` | The core/server layer boundary |
 | `make docs-build` | root | Sphinx with `-W`, warnings as errors |
 | `make vale` | `docs/` | Prose style. **Errors must be zero**; warnings are advisory |
 
-Backend coverage has a floor: `fail_under = 97` in `backend/pyproject.toml`.
+Backend coverage has a floor: `fail_under = 97` in
+`packages/pas-plugins-identity/pyproject.toml`.
 A change that adds uncovered lines fails the suite rather than warning.
 
 `make backend-test` runs `pytest -m "not docker"`. Tests that drive real
@@ -56,7 +64,7 @@ containers are marked `docker` and run with `make -C backend test-docker`.
 The Volto add-on's Playwright acceptance tests need a running backend and
 frontend, so they are not in the table; CI runs them against a production
 build. To run them locally, see "Run the acceptance tests" in
-`frontend/README.md`. When you touch a react-aria widget, run them: the
+`packages/volto-identity/README.md`. When you touch a react-aria widget, run them: the
 development install deliberately holds two copies of `react-aria-components`
 (#153), and only a real build shows what that does to a page.
 
@@ -80,26 +88,28 @@ It is **not** part of `make lint`. Run it yourself when you touch either layer.
 
 It also builds its own clean virtualenv, because the migration test
 dependencies ship a `pas/__init__.py` that stops `pas.plugins` being a PEP 420
-namespace — see the comment at `backend/Makefile:218`.
+namespace — see the comment on `check-imports` in `backend/Makefile`.
 
 ### Ruff's config does not cover the whole repository
 
-`backend/pyproject.toml` holds the ruff settings, including `force-single-line`
-imports and the per-file ignores. It applies to `backend/` only. Invoking
-`uvx ruff` from the root uses ruff's own defaults and will contradict the
-repository — pass `--config backend/pyproject.toml`, or just use `make format`
-and `make lint`.
+`packages/pas-plugins-identity/pyproject.toml` holds the ruff settings,
+including `force-single-line` imports and the per-file ignores, and
+`backend/pyproject.toml` extends them. They apply to those two folders only.
+Invoking `uvx ruff` from the root uses ruff's own defaults and will contradict
+the repository — run it from the folder it checks, or just use `make format`
+and `make lint`, which do.
 
 ### Every change carries a news fragment
 
-There are three towncrier scopes. A change adds one fragment to each scope it
-touches:
+There are three towncrier scopes, one for the repository and one per package,
+as `repository.toml` declares them. A change adds one fragment to each scope it
+touches; `uvx --prerelease=allow repoplone changelog check` says which.
 
-| Scope | Folder |
-|---|---|
-| Repository and documentation | `news/` |
-| Backend | `backend/news/` |
-| Frontend | `frontend/packages/volto-identity/news/` |
+| Scope | Folder | Heading in `CHANGELOG.md` |
+|---|---|---|
+| Repository, the apps and the documentation | `news/` | Project |
+| `pas.plugins.identity` | `packages/pas-plugins-identity/news/` | pas.plugins.identity |
+| `@plone-collective/volto-identity` | `packages/volto-identity/news/` | @plone-collective/volto-identity |
 
 Name it `<issue>.<type>`, or `+<slug>.<type>` when no issue exists. Types:
 `breaking`, `feature`, `bugfix`, `documentation`, `internal`, `tests`. Write in

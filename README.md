@@ -138,10 +138,10 @@ Add `@plone-collective/volto-identity` to your `package.json`.
     make backend-start
     ```
 
-3.  In a new shell session, start the frontend at http://localhost:3000/.
+3.  In a new shell session, start the Volto frontend at http://localhost:3000/.
 
     ```shell
-    make frontend-start
+    make volto-start
     ```
 
 Voila! Your Plone site should be live and kicking! 🎉
@@ -177,16 +177,29 @@ Read [the tutorial](./docs/docs/tutorials/federation-demo.md) for what to click 
 
 ## Project structure 🏗️
 
-This monorepo consists of the following distinct sections:
+This monorepo follows the layout of [repoplone](https://github.com/plone/repoplone) 2.x: the packages it publishes live in `packages/`, and each app that develops them has a folder of its own.
 
-- **backend**: The Plone add-on `pas.plugins.identity`, installed with uv, plus its test suite and the demo stack's own package.
-- **frontend**: The Volto add-on `@plone-collective/volto-identity`, plus its Storybook stories.
+```
+pas-plugins-identity/
+├── packages/
+│   ├── pas-plugins-identity/  # The Plone add-on pas.plugins.identity, and its tests
+│   └── volto-identity/        # The Volto add-on @plone-collective/volto-identity, and its stories
+├── backend/                   # The backend app: installs the add-on, and the federation demo
+├── volto/                     # The Volto app: develops the Volto add-on, and its acceptance tests
+├── docs/                      # The documentation, built with the backend app's environment
+└── repository.toml            # The apps, the packages, and how they are released
+```
+
+- **packages/pas-plugins-identity**: The Plone add-on `pas.plugins.identity`, with its test suite.
+- **packages/volto-identity**: The Volto add-on `@plone-collective/volto-identity`, with its Storybook stories.
+- **backend**: The Plone app the add-on is developed in. It installs the add-on, from `packages/`, and `identitydemo`, the federation demo's own package, in the virtual environment at the root of the repository, `.venv`.
+- **volto**: The Volto app the Volto add-on is developed in, with its Playwright acceptance tests.
 - **docs**: The Sphinx and MyST documentation published at [collective.github.io/pas-plugins-identity](https://collective.github.io/pas-plugins-identity/).
 
 ### Why this structure? 🤔
 
 - Both halves of the add-on live together, so a change to a REST API payload and the change to the component that reads it are one commit.
-- GitHub Workflows are triggered per section, so a documentation change does not rebuild the frontend (refer to .github/workflows).
+- GitHub Workflows are triggered per app, from the folders `repository.toml` gives each, so a documentation change does not rebuild the frontend (refer to .github/workflows).
 - The documentation is built from the same checkout as the code it describes, so a reference page and the source it documents cannot drift between repositories.
 
 ## Code quality assurance 🧐
@@ -207,13 +220,13 @@ make format
 
 | Section | Tool | Description | Configuration |
 | --- | --- | --- | --- |
-| backend | Ruff | Python code formatting, imports sorting  | [`backend/pyproject.toml`](./backend/pyproject.toml) |
+| backend | Ruff | Python code formatting, imports sorting  | [`packages/pas-plugins-identity/pyproject.toml`](./packages/pas-plugins-identity/pyproject.toml) |
 | backend | `zpretty` | XML and ZCML formatting  | -- |
-| frontend | ESLint | Fixes most common frontend issues | [`frontend/.eslintrc.js`](./frontend/.eslintrc.js) |
-| frontend | prettier | Format JS and Typescript code  | [`frontend/.prettierrc`](./frontend/.prettierrc) |
-| frontend | Stylelint | Format Styles (css, less, sass)  | [`frontend/.stylelintrc`](./frontend/.stylelintrc) |
+| volto | ESLint | Fixes most common frontend issues | [`volto/.eslintrc.js`](./volto/.eslintrc.js) |
+| volto | prettier | Format JS and Typescript code  | [`.prettierrc`](./.prettierrc) |
+| volto | Stylelint | Format Styles (css, less, sass)  | [`volto/.stylelintrc`](./volto/.stylelintrc) |
 
-Formatters can also be run within the `backend` or `frontend` folders.
+Formatters can also be run within the `backend` or `volto` folders, which format the packages they install.
 
 ### Linting the codebase
 
@@ -225,15 +238,15 @@ make lint
 
 | Section | Tool | Description | Configuration |
 | --- | --- | --- | --- |
-| backend | Ruff | Checks code formatting, imports sorting  | [`backend/pyproject.toml`](./backend/pyproject.toml) |
+| backend | Ruff | Checks code formatting, imports sorting  | [`packages/pas-plugins-identity/pyproject.toml`](./packages/pas-plugins-identity/pyproject.toml) |
 | backend | Pyroma | Checks Python package metadata  | -- |
 | backend | check-python-versions | Checks Python version information  | -- |
 | backend | `zpretty` | Checks XML and ZCML formatting  | -- |
-| frontend | ESLint | Checks JS / Typescript lint | [`frontend/.eslintrc.js`](./frontend/.eslintrc.js) |
-| frontend | prettier | Check JS / Typescript formatting  | [`frontend/.prettierrc`](./frontend/.prettierrc) |
-| frontend | Stylelint | Check Styles (css, less, sass) formatting  | [`frontend/.stylelintrc`](./frontend/.stylelintrc) |
+| volto | ESLint | Checks JS / Typescript lint | [`volto/.eslintrc.js`](./volto/.eslintrc.js) |
+| volto | prettier | Check JS / Typescript formatting  | [`.prettierrc`](./.prettierrc) |
+| volto | Stylelint | Check Styles (css, less, sass) formatting  | [`volto/.stylelintrc`](./volto/.stylelintrc) |
 
-Linters can be run individually within the `backend` or `frontend` folders.
+Linters can be run individually within the `backend` or `volto` folders.
 
 The backend also enforces its own layering. `make check-imports`, from `backend/`, runs [import-linter](https://import-linter.readthedocs.io/) contracts asserting that core never imports the optional server layer, so the no-extras install stays a tested configuration rather than a claim.
 
@@ -251,8 +264,8 @@ This repository holds two packages, released separately and each under its own l
 
 | Package | Location | Registry | License |
 | ------- | -------- | -------- | ------- |
-| `pas.plugins.identity` | [backend/](./backend/) | [PyPI](https://pypi.org/project/pas.plugins.identity/) | GPL-2.0-only |
-| `@plone-collective/volto-identity` | [frontend/](./frontend/) | [npm](https://www.npmjs.com/package/@plone-collective/volto-identity) | MIT |
+| `pas.plugins.identity` | [packages/pas-plugins-identity/](./packages/pas-plugins-identity/) | [PyPI](https://pypi.org/project/pas.plugins.identity/) | GPL-2.0-only |
+| `@plone-collective/volto-identity` | [packages/volto-identity/](./packages/volto-identity/) | [npm](https://www.npmjs.com/package/@plone-collective/volto-identity) | MIT |
 
 The backend package is usable on its own: it needs no frontend to authenticate a user against an external provider, link an identity, or serve any of it over the REST API. The frontend package requires the backend, because everything it renders comes from what the backend serves.
 

@@ -11,18 +11,26 @@ MAKEFLAGS+=--no-builtin-rules
 CURRENT_DIR:=$(shell dirname $(realpath $(lastword $(MAKEFILE_LIST))))
 GIT_FOLDER=$(CURRENT_DIR)/.git
 
-REPOSITORY_SETTINGS := $(shell uvx repoplone settings dump)
+# Settings of the repository, from repository.toml
+REPOPLONE ?= uvx --prerelease=allow repoplone
+REPOSITORY_SETTINGS := $(shell $(REPOPLONE) settings dump)
+# $(call setting,<jq filter>): one value of the settings
+setting = $(shell echo '$(REPOSITORY_SETTINGS)' | jq -r '$(1)')
+# $(call component,<component name>,<key>): one value of a component
+component = $(call setting,.components[] | select(.name == "$(1)") | .$(2))
 
-PROJECT_NAME=$(shell echo '$(REPOSITORY_SETTINGS)' | jq -r '.name')
+PROJECT_NAME := $(call setting,.name)
 STACK_NAME=${PROJECT_NAME}
 
-IMAGE_NAME_PREFIX := $(shell echo '$(REPOSITORY_SETTINGS)' | jq -r '.container_images_prefix')
+IMAGE_NAME_PREFIX := $(call setting,.container_images_prefix)
 IMAGE_NAME_SEPARATOR := -
 IMAGE_NAME_PREFIX_WITH_SEPARATOR := $(IMAGE_NAME_PREFIX)$(IMAGE_NAME_SEPARATOR)
+VOLTO_IMAGE_NAME := $(call component,volto,image_name)
+BACKEND_IMAGE_NAME := $(call component,backend,image_name)
 
 # Environment variables to be exported
-export VOLTO_VERSION := $(shell echo '$(REPOSITORY_SETTINGS)' | jq -r '.frontend.volto_version')
-export PLONE_VERSION := $(shell echo '$(REPOSITORY_SETTINGS)' | jq -r '.backend.base_package_version')
+export VOLTO_VERSION := $(call component,volto,volto_version)
+export PLONE_VERSION := $(call component,backend,base_package_version)
 
 # We like colors
 # From: https://coderwall.com/p/izxssa/colored-makefile-for-golang-projects
@@ -49,12 +57,14 @@ debug-settings:  ## Debug settings
 	@echo "PLONE_VERSION: $(PLONE_VERSION)"
 	@echo "IMAGE_NAME_PREFIX: $(IMAGE_NAME_PREFIX)"
 	@echo "IMAGE_NAME_PREFIX_WITH_SEPARATOR: $(IMAGE_NAME_PREFIX_WITH_SEPARATOR)"
+	@echo "VOLTO_IMAGE_NAME: $(VOLTO_IMAGE_NAME)"
+	@echo "BACKEND_IMAGE_NAME: $(BACKEND_IMAGE_NAME)"
 
 ###########################################
 # Docs
 ###########################################
 .PHONY: docs-install
-docs-install:  ## Install the documentation toolchain
+docs-install:  ## Install the documentation's requirements, in the backend's virtual environment at the root
 	@echo "$(GREEN)==> Install documentation requirements$(RESET)"
 	$(MAKE) -C "./docs/" install
 
@@ -67,30 +77,30 @@ docs-clean:  ## Remove the documentation build
 	$(MAKE) -C "./docs/" clean
 
 ###########################################
-# Frontend
+# Volto frontend (port 3000)
 ###########################################
-.PHONY: frontend-install
-frontend-install:  ## Install React Frontend
-	$(MAKE) -C "./frontend/" install
+.PHONY: volto-install
+volto-install:  ## Install the Volto frontend
+	$(MAKE) -C "./volto/" install
 
-.PHONY: frontend-build
-frontend-build:  ## Build React Frontend
-	$(MAKE) -C "./frontend/" build
+.PHONY: volto-build
+volto-build:  ## Build the Volto frontend
+	$(MAKE) -C "./volto/" build
 
-.PHONY: frontend-start
-frontend-start:  ## Start React Frontend
-	$(MAKE) -C "./frontend/" start
+.PHONY: volto-start
+volto-start:  ## Start the Volto frontend on port 3000
+	$(MAKE) -C "./volto/" start
 
-.PHONY: frontend-test
-frontend-test:  ## Test frontend codebase
-	@echo "Test frontend"
-	$(MAKE) -C "./frontend/" test
+.PHONY: volto-test
+volto-test:  ## Test the Volto add-on
+	@echo "Test Volto"
+	$(MAKE) -C "./volto/" ci-test
 
 ###########################################
-# Backend
+# Backend: pas.plugins.identity
 ###########################################
 .PHONY: backend-install
-backend-install:  ## Create virtualenv and install Plone
+backend-install:  ## Create the virtual environment at the root and install Plone with pas.plugins.identity
 	$(MAKE) -C "./backend/" install
 	$(MAKE) backend-create-site
 
@@ -103,7 +113,7 @@ backend-create-site: ## Create a Plone site with default content
 	$(MAKE) -C "./backend/" create-site
 
 .PHONY: backend-update-example-content
-backend-update-example-content: ## Export example content inside package
+backend-update-example-content: ## Export example content inside the add-on
 	$(MAKE) -C "./backend/" update-example-content
 
 .PHONY: backend-start
@@ -122,13 +132,13 @@ backend-test:  ## Test backend codebase
 install:  ## Install
 	@echo "Install Backend & Frontend"
 	$(MAKE) backend-install
-	$(MAKE) frontend-install
+	$(MAKE) volto-install
 
 .PHONY: clean
 clean:  ## Clean installation
 	@echo "Clean installation"
 	$(MAKE) -C "./backend/" clean
-	$(MAKE) -C "./frontend/" clean
+	$(MAKE) -C "./volto/" clean
 
 ###########################################
 # QA
@@ -137,13 +147,13 @@ clean:  ## Clean installation
 format:  ## Format codebase
 	@echo "Format the codebase"
 	$(MAKE) -C "./backend/" format
-	$(MAKE) -C "./frontend/" format
+	$(MAKE) -C "./volto/" format
 
 .PHONY: lint
-lint:  ## Format codebase
+lint:  ## Lint codebase
 	@echo "Lint the codebase"
 	$(MAKE) -C "./backend/" lint
-	$(MAKE) -C "./frontend/" lint
+	$(MAKE) -C "./volto/" lint
 
 .PHONY: check
 check:  format lint ## Lint and Format codebase
@@ -155,13 +165,13 @@ check:  format lint ## Lint and Format codebase
 i18n:  ## Update locales
 	@echo "Update locales"
 	$(MAKE) -C "./backend/" i18n
-	$(MAKE) -C "./frontend/" i18n
+	$(MAKE) -C "./volto/" i18n
 
 ###########################################
 # Testing
 ###########################################
 .PHONY: test
-test:  backend-test frontend-test ## Test codebase
+test:  backend-test volto-test ## Test codebase
 
 ###########################################
 # Container images
@@ -170,7 +180,7 @@ test:  backend-test frontend-test ## Test codebase
 build-images:  ## Build container images
 	@echo "Build"
 	$(MAKE) -C "./backend/" build-image
-	$(MAKE) -C "./frontend/" build-image
+	$(MAKE) -C "./volto/" build-image
 
 ###########################################
 # Local Stack
@@ -210,7 +220,8 @@ stack-rm:  ## Local Stack: Remove Services and Volumes
 # Two full Plone sites in a browser: id.localhost is an OpenID provider and
 # plone.localhost signs users in against it. Distinct from `stack-*`, which is
 # the one-site development stack, and from the hermetic federation stack in
-# backend/tests/federation, which is headless and runs in CI.
+# packages/pas-plugins-identity/tests/federation, which is headless and runs
+# in CI.
 DEMO_COMPOSE_FILE=docker-compose.demo.yml
 
 # Both demo hosts live under this. `localhost` needs no DNS and no hosts
@@ -257,23 +268,23 @@ acceptance-backend-start:
 .PHONY: acceptance-frontend-dev-start
 acceptance-frontend-dev-start:
 	@echo "Start acceptance frontend"
-	$(MAKE) -C "./frontend/" acceptance-frontend-dev-start
+	$(MAKE) -C "./volto/" acceptance-frontend-dev-start
 
 .PHONY: acceptance-test
 acceptance-test:
 	@echo "Start acceptance tests in interactive mode"
-	$(MAKE) -C "./frontend/" acceptance-test
+	$(MAKE) -C "./volto/" acceptance-test
 
 # Build Docker images
 .PHONY: acceptance-frontend-image-build
 acceptance-frontend-image-build:
 	@echo "Build acceptance frontend image"
-	@docker build frontend -t $(IMAGE_NAME_PREFIX_WITH_SEPARATOR)frontend:acceptance -f frontend/Dockerfile --build-arg VOLTO_VERSION=$(VOLTO_VERSION)
+	@docker build . -t $(VOLTO_IMAGE_NAME):acceptance -f volto/Dockerfile --build-arg VOLTO_VERSION=$(VOLTO_VERSION)
 
 .PHONY: acceptance-backend-image-build
 acceptance-backend-image-build:
 	@echo "Build acceptance backend image"
-	@docker build backend -t $(IMAGE_NAME_PREFIX_WITH_SEPARATOR)backend:acceptance -f backend/Dockerfile.acceptance --build-arg PLONE_VERSION=$(PLONE_VERSION)
+	@docker build . -t $(BACKEND_IMAGE_NAME):acceptance -f backend/Dockerfile.acceptance --build-arg PLONE_VERSION=$(PLONE_VERSION)
 
 .PHONY: acceptance-images-build
 acceptance-images-build: ## Build Acceptance frontend/backend images
@@ -283,12 +294,12 @@ acceptance-images-build: ## Build Acceptance frontend/backend images
 # Container names take no slashes, so they cannot carry the image prefix
 # (`ghcr.io/...`) the images are tagged with.
 ACCEPTANCE_BACKEND_CONTAINER := $(PROJECT_NAME)-backend-acceptance
-ACCEPTANCE_FRONTEND_CONTAINER := $(PROJECT_NAME)-frontend-acceptance
+ACCEPTANCE_FRONTEND_CONTAINER := $(PROJECT_NAME)-volto-acceptance
 
 .PHONY: acceptance-frontend-container-start
 acceptance-frontend-container-start:
 	@echo "Start acceptance frontend"
-	@docker run --rm -p 3000:3000 --name $(ACCEPTANCE_FRONTEND_CONTAINER) --link $(ACCEPTANCE_BACKEND_CONTAINER):backend -e RAZZLE_DEV_PROXY_API_PATH=http://backend:55001/plone -e RAZZLE_IDENTITY_SHOW_PLONE_LOGIN=true -d $(IMAGE_NAME_PREFIX_WITH_SEPARATOR)frontend:acceptance
+	@docker run --rm -p 3000:3000 --name $(ACCEPTANCE_FRONTEND_CONTAINER) --link $(ACCEPTANCE_BACKEND_CONTAINER):backend -e RAZZLE_DEV_PROXY_API_PATH=http://backend:55001/plone -e RAZZLE_IDENTITY_SHOW_PLONE_LOGIN=true -d $(VOLTO_IMAGE_NAME):acceptance
 
 # How the backend container is reached. The default publishes its port. CI
 # runs it with `--network host` instead, so that inside the container
@@ -299,7 +310,7 @@ ACCEPTANCE_BACKEND_NETWORK ?= -p 55001:55001
 .PHONY: acceptance-backend-container-start
 acceptance-backend-container-start:
 	@echo "Start acceptance backend"
-	@docker run --rm $(ACCEPTANCE_BACKEND_NETWORK) --name $(ACCEPTANCE_BACKEND_CONTAINER) -d $(IMAGE_NAME_PREFIX_WITH_SEPARATOR)backend:acceptance
+	@docker run --rm $(ACCEPTANCE_BACKEND_NETWORK) --name $(ACCEPTANCE_BACKEND_CONTAINER) -d $(BACKEND_IMAGE_NAME):acceptance
 
 # Dex, the OpenID Connect provider the federated sign-in tests go through.
 # The configuration is the backend flow tests' own: its static client
@@ -310,7 +321,7 @@ DEX_IMAGE := ghcr.io/dexidp/dex:v2.44.0
 .PHONY: acceptance-dex-start
 acceptance-dex-start: ## Start Dex for the federated sign-in acceptance tests
 	@echo "Start Dex"
-	@docker run --rm -d -p 5556:5556 --name $(ACCEPTANCE_DEX_CONTAINER) -v "$(CURDIR)/backend/tests/_resources/dex/config.yaml:/etc/dex/config.yaml:ro" $(DEX_IMAGE) dex serve /etc/dex/config.yaml
+	@docker run --rm -d -p 5556:5556 --name $(ACCEPTANCE_DEX_CONTAINER) -v "$(CURDIR)/packages/pas-plugins-identity/tests/_resources/dex/config.yaml:/etc/dex/config.yaml:ro" $(DEX_IMAGE) dex serve /etc/dex/config.yaml
 
 .PHONY: acceptance-dex-stop
 acceptance-dex-stop: ## Stop Dex
@@ -332,5 +343,5 @@ ci-acceptance-test:
 	@echo "Run acceptance tests in CI mode"
 	$(MAKE) acceptance-containers-start
 	pnpm dlx wait-on --httpTimeout 20000 http-get://localhost:55001/plone http://localhost:3000
-	$(MAKE) -C "./frontend/" ci-acceptance-test
+	$(MAKE) -C "./volto/" ci-acceptance-test
 	$(MAKE) acceptance-containers-stop

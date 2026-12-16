@@ -8,7 +8,7 @@ When the real screenshot is taken it simply overwrites the file. No page changes
 
 Usage::
 
-    uv run --group screenshots python scripts/generate_placeholders.py
+    make screenshots-placeholders
 
 The screens to generate are **discovered in the Markdown itself**: the script
 scans ``docs/`` for ``image`` directives pointing at ``_static/screens/`` and

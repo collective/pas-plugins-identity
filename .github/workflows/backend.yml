@@ -1,5 +1,11 @@
 name: Backend CI
 
+# pas.plugins.identity, in `packages/pas-plugins-identity`, developed in the
+# backend app, in `backend`: lint, tests, the dependency layers it promises,
+# and the container image. Called by main.yml when either changes. Every job
+# runs the app's Makefile, which installs both in the virtual environment at
+# the root of the repository.
+
 on:
   workflow_call:
     inputs:
@@ -18,38 +24,53 @@ on:
       plone-version:
         required: true
         type: string
-      working-directory:
-        required: false
-        type: string
-        default: backend
+
+defaults:
+  run:
+    working-directory: backend
 
 jobs:
 
   lint:
     name: "Backend: Lint"
-    uses: plone/meta/.github/workflows/backend-lint.yml@2.x
-    with:
-      python-version: ${{ inputs.python-version }}
-      plone-version: ${{ inputs.plone-version }}
-      working-directory: ${{ inputs.working-directory }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
-  # The floor is Plone 6.2 / Python 3.12 (see pyproject's requires-python and
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: ${{ inputs.python-version }}
+
+      - name: Lint
+        run: make lint
+
+  # The floor is Plone 6.2 / Python 3.12 (see the add-on's requires-python and
   # classifiers); anything older is out of scope by decision, not by accident.
-  # The ceiling is 3.14, which is also what the reusable workflows default to.
   test:
-    name: "Backend: Test"
-    uses: plone/meta/.github/workflows/backend-pytest.yml@2.x
+    name: "Backend: Test (Python ${{ matrix.python-version }})"
+    runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
         python-version: ['3.12', '3.13', '3.14']
-        plone-version: ['6.2-latest']
-    with:
-      python-version: ${{ matrix.python-version }}
-      plone-version: ${{ matrix.plone-version }}
-      working-directory: ${{ inputs.working-directory }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
-  # The two dependency configurations the package promises to support.
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install
+        run: make install PYTHON_VERSION=${{ matrix.python-version }}
+
+      - name: Test
+        run: make test
+
+  # The dependency configurations the add-on promises to support.
   # ``pip install pas.plugins.identity`` with no extras has to work on its
   # own, so "core" is the job that matters most here -- it is the one that
   # fails the moment something in core starts needing an optional dependency.
@@ -66,21 +87,18 @@ jobs:
             extras: 'server'
           - name: +sql
             extras: 'sql'
-    defaults:
-      run:
-        working-directory: ${{ inputs.working-directory }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
         with:
           persist-credentials: false
 
-      - name: Setup codebase
-        uses: plone/meta/.github/actions/setup_backend_uv@2.x
+      - uses: astral-sh/setup-uv@v7
         with:
           python-version: ${{ inputs.python-version }}
-          plone-version: ${{ inputs.plone-version }}
-          working-directory: ${{ inputs.working-directory }}
+
+      - name: Install
+        run: make install
 
       - name: Install extras
         run: make install-extras EXTRAS=${{ matrix.extras }}
@@ -88,27 +106,21 @@ jobs:
       - name: Test
         run: make test
 
-  # "pip install . in a clean venv imports". The extras matrix cannot
+  # "pip install the add-on in a clean venv imports". The extras matrix cannot
   # cover this -- every one of its jobs installs [test] -- so a runtime
   # dependency that only the test extra happens to provide would slip through.
   clean_install:
     name: "Backend: No-extras install imports"
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: ${{ inputs.working-directory }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
         with:
           persist-credentials: false
 
-      - name: Setup codebase
-        uses: plone/meta/.github/actions/setup_backend_uv@2.x
+      - uses: astral-sh/setup-uv@v7
         with:
           python-version: ${{ inputs.python-version }}
-          plone-version: ${{ inputs.plone-version }}
-          working-directory: ${{ inputs.working-directory }}
 
       - name: Import from a no-extras install
         run: make check-clean-install
@@ -117,21 +129,15 @@ jobs:
   imports:
     name: "Backend: Layer boundaries"
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: ${{ inputs.working-directory }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
         with:
           persist-credentials: false
 
-      - name: Setup codebase
-        uses: plone/meta/.github/actions/setup_backend_uv@2.x
+      - uses: astral-sh/setup-uv@v7
         with:
           python-version: ${{ inputs.python-version }}
-          plone-version: ${{ inputs.plone-version }}
-          working-directory: ${{ inputs.working-directory }}
 
       - name: Check layer boundaries
         run: make check-imports
@@ -146,21 +152,18 @@ jobs:
   docker:
     name: "Backend: Container integration"
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: ${{ inputs.working-directory }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
         with:
           persist-credentials: false
 
-      - name: Setup codebase
-        uses: plone/meta/.github/actions/setup_backend_uv@2.x
+      - uses: astral-sh/setup-uv@v7
         with:
           python-version: ${{ inputs.python-version }}
-          plone-version: ${{ inputs.plone-version }}
-          working-directory: ${{ inputs.working-directory }}
+
+      - name: Install
+        run: make install
 
       - name: Build the federation demo image
         run: make demo-image-build
@@ -175,11 +178,22 @@ jobs:
 
   coverage:
     name: "Backend: Coverage"
-    uses: plone/meta/.github/workflows/backend-pytest-coverage.yml@2.x
-    with:
-      python-version: ${{ inputs.python-version }}
-      plone-version: ${{ inputs.plone-version }}
-      working-directory: ${{ inputs.working-directory }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: ${{ inputs.python-version }}
+
+      - name: Install
+        run: make install
+
+      - name: Test with coverage
+        run: make test-coverage
 
   release:
     name: "Backend: Build and publish Container Image"
@@ -199,7 +213,10 @@ jobs:
       base-tag: ${{ inputs.base-tag }}
       image-name-prefix: ${{ inputs.image-name-prefix }}
       image-name-suffix: ${{ inputs.image-name-suffix }}
-      working-directory: ${{ inputs.working-directory }}
+      # The image builds from the repository root, to copy the add-on in
+      # packages/ next to the app.
+      working-directory: "."
+      dockerfile: backend/Dockerfile
       build-args: |
         PLONE_VERSION=${{ inputs.plone-version }}
       push: ${{ github.event_name != 'pull_request' }}
@@ -217,8 +234,14 @@ jobs:
       - extras
       - clean_install
       - imports
+      - docker
       - coverage
       - release
+    # This job has no checkout, so the backend folder of the workflow's
+    # defaults does not exist here.
+    defaults:
+      run:
+        working-directory: .
     steps:
       - name: Write report
         run: |
@@ -230,5 +253,6 @@ jobs:
           echo '| extras | ${{ needs.extras.result }} |' >> $GITHUB_STEP_SUMMARY
           echo '| clean-install | ${{ needs.clean_install.result }} |' >> $GITHUB_STEP_SUMMARY
           echo '| imports | ${{ needs.imports.result }} |' >> $GITHUB_STEP_SUMMARY
+          echo '| docker | ${{ needs.docker.result }} |' >> $GITHUB_STEP_SUMMARY
           echo '| coverage | ${{ needs.coverage.result }} |' >> $GITHUB_STEP_SUMMARY
           echo '| release | ${{ needs.release.result }} |' >> $GITHUB_STEP_SUMMARY
