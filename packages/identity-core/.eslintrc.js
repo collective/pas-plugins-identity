@@ -11,6 +11,8 @@ module.exports = {
     {
       // identity-core is shared by the Volto and the Aurora add-on, so it may
       // import neither frontend, nor anything only one of them provides.
+      // React, react-aria-components and @plone/components are allowed: both
+      // frontends have them.
       files: ['src/**'],
       rules: {
         'no-restricted-imports': [
@@ -33,10 +35,6 @@ module.exports = {
                   '@plone-collective/aurora-identity/*',
                   '**/volto-identity/**',
                   '**/aurora-identity/**',
-                  'react',
-                  'react/*',
-                  'react-dom',
-                  'react-dom/*',
                   'react-redux',
                   'react-intl',
                   'react-i18next',

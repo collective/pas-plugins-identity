@@ -24,7 +24,7 @@ import { afterSignIn } from '../../helpers/handoff';
 import { goTo, returnUrl } from '@plone-collective/identity-core';
 import { showPloneLogin } from '../../helpers/showPloneLogin';
 import type { LoginOption } from '../../types';
-import type { LoginFormProps } from './LoginForm';
+import type { LoginFormProps } from '@plone-collective/identity-core';
 
 const messages = defineMessages({
   title: { id: 'Log in', defaultMessage: 'Log in' },

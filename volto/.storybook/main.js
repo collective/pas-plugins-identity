@@ -64,6 +64,7 @@ module.exports = {
   stories: [
     // One base folder per package: a wildcard folder makes webpack scan
     // every package's node_modules.
+    '../../packages/identity-core/src/**/*.@(mdx|stories.@(js|jsx|ts|tsx))',
     '../../packages/volto-identity/src/**/*.@(mdx|stories.@(js|jsx|ts|tsx))',
   ],
   addons: [

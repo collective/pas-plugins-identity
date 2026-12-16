@@ -32,6 +32,8 @@ module.exports = {
             '@plone-collective/volto-identity',
             '../packages/volto-identity/src',
           ],
+          // identity-core's subpath import, declared in its package.json.
+          ['#i18n', '../packages/identity-core/src/i18n.ts'],
           ...addonAliases,
         ],
         extensions: ['.js', '.jsx', '.ts', '.tsx', '.json'],
