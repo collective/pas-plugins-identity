@@ -1,6 +1,6 @@
 name: "Compute Config variables"
 
-# The components (backend, volto), their versions, image names and watched
+# The components (backend, volto, aurora), their versions, image names and watched
 # paths come from repository.toml, through `repoplone settings
 # github-outputs`.
 
@@ -22,6 +22,9 @@ on:
       volto:
         description: "Flag reporting if we should run the Volto jobs"
         value: ${{ jobs.config.outputs.volto }}
+      aurora:
+        description: "Flag reporting if we should run the Aurora jobs"
+        value: ${{ jobs.config.outputs.aurora }}
       acceptance:
         description: "Flag reporting if we should run the acceptance jobs"
         value: ${{ jobs.config.outputs.acceptance }}
@@ -56,6 +59,7 @@ jobs:
     outputs:
       backend: ${{ steps.filter.outputs.backend == 'true' || steps.filter.outputs.ci == 'true' }}
       volto: ${{ steps.filter.outputs.volto == 'true' || steps.filter.outputs.ci == 'true' }}
+      aurora: ${{ steps.filter.outputs.aurora == 'true' || steps.filter.outputs.ci == 'true' }}
       acceptance: ${{ steps.filter.outputs.backend == 'true' || steps.filter.outputs.volto == 'true' || steps.filter.outputs.ci == 'true' }}
       docs: ${{ steps.filter.outputs.docs == 'true' || steps.filter.outputs.ci == 'true' }}
       deploy-docs: ${{ steps.vars.outputs.deploy-docs }}
@@ -115,5 +119,6 @@ jobs:
           echo 'event-name: ${{ github.event_name }}'
           echo 'Paths - backend: ${{ steps.filter.outputs.backend }}'
           echo 'Paths - volto: ${{ steps.filter.outputs.volto }}'
+          echo 'Paths - aurora: ${{ steps.filter.outputs.aurora }}'
           echo 'Paths - ci: ${{ steps.filter.outputs.ci }}'
           echo 'Paths - docs: ${{ steps.filter.outputs.docs }}'

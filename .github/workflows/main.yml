@@ -81,6 +81,20 @@ jobs:
     with:
       node-version: ${{ needs.config.outputs.node-version }}
 
+  # The Aurora add-on, gated on the aurora app's paths, which include
+  # `packages/identity-core`.
+  aurora:
+    uses: ./.github/workflows/aurora.yml
+    needs:
+        - config
+    with:
+        node-version: ${{ needs.config.outputs.node-version }}
+        python-version: ${{ needs.config.outputs.python-version }}
+        plone-version: ${{ needs.config.outputs.plone-version }}
+    if: ${{ needs.config.outputs.aurora == 'true' }}
+    permissions:
+      contents: read
+
   storybook:
     name: "Storybook"
     uses: ./.github/workflows/tmp-frontend-storybook.yml
@@ -131,6 +145,7 @@ jobs:
       - docs
       - volto
       - acceptance
+      - aurora
       - storybook
       - deploy-docs
     steps:
@@ -144,5 +159,6 @@ jobs:
           echo '| docs | ${{ needs.docs.result }} |' >> $GITHUB_STEP_SUMMARY
           echo '| volto | ${{ needs.volto.result }} |' >> $GITHUB_STEP_SUMMARY
           echo '| acceptance | ${{ needs.acceptance.result }} |' >> $GITHUB_STEP_SUMMARY
+          echo '| aurora | ${{ needs.aurora.result }} |' >> $GITHUB_STEP_SUMMARY
           echo '| storybook | ${{ needs.storybook.result }} |' >> $GITHUB_STEP_SUMMARY
           echo '| deploy-docs | ${{ needs.deploy-docs.result }} |' >> $GITHUB_STEP_SUMMARY
