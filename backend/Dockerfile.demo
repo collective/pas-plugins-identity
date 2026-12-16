@@ -8,7 +8,7 @@
 # Separate from Dockerfile on purpose. The demo package carries a client
 # secret and a user password as literals, so it must not be reachable from
 # the production image at all -- not merely guarded there.
-ARG PLONE_VERSION=6.2.1
+ARG PLONE_VERSION=6.2.4
 FROM plone/server-builder:${PLONE_VERSION} AS builder
 ARG PLONE_VERSION
 

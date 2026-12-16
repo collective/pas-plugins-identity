@@ -5,7 +5,7 @@
     "author": "\u00c9rico Andrei",
     "email": "ericof@plone.org",
     "use_prerelease_versions": false,
-    "plone_version": "6.2.1",
+    "plone_version": "6.2.4",
     "volto_version": "19.7.0",
     "python_package_name": "pas.plugins.identity",
     "npm_package_name": "@plone-collective/volto-identity",

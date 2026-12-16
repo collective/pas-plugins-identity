@@ -33,7 +33,7 @@ x-backend-build: &backend-build
   context: .
   dockerfile: backend/Dockerfile.demo
   args:
-    - PLONE_VERSION=${PLONE_VERSION:-6.2.1}
+    - PLONE_VERSION=${PLONE_VERSION:-6.2.4}
 
 # One frontend image for both sites. They differ only in their environment
 # now: the password-form switch is read at run time through Volto's
