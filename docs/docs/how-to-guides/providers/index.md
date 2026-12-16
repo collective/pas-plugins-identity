@@ -43,8 +43,8 @@ https://www.example.com/login-identity
 ```
 
 That is your **frontend** base URL plus the callback path from the **Identity
-providers** control panel. `/login-identity` is the default, and the route the
-Volto add-on registers.
+providers** control panel. `/login-identity` is the default, and the route
+both frontend add-ons register.
 
 Two mistakes account for most `redirect_uri_mismatch` failures:
 

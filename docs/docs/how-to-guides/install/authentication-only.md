@@ -17,8 +17,8 @@ Follow this guide only when the site has a reason to keep its users out of the c
 
 ## What the site gets
 
-<!-- source: backend/src/pas/plugins/identity/profiles/core/ -->
-<!-- source: backend/src/pas/plugins/identity/core/pas/plugin.py -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/profiles/core/ -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/pas/plugin.py -->
 
 | | With `core` alone |
 |---|---|
@@ -64,6 +64,6 @@ Do not press it unless the site is meant to keep its users as content.
 
 ## Next steps
 
-1. {doc}`/how-to-guides/install/frontend`—the Volto add-on, without which nobody can sign in.
+1. The add-on for your frontend, without which nobody can sign in: {doc}`/how-to-guides/install/frontend` for Volto, or {doc}`/how-to-guides/install/aurora` for Plone Aurora.
 2. {doc}`/how-to-guides/providers/index`—pick the provider you are adding and follow its recipe.
 3. {doc}`/reference/install-profiles`—what each profile installs.

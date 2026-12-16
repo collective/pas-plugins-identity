@@ -53,7 +53,7 @@ Please do not use the public issue tracker.
 
 #### What a redirect URI must satisfy to be registered
 
-<!-- source: backend/src/pas/plugins/identity/server/controlpanel/interfaces.py -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/server/controlpanel/interfaces.py -->
 
 | Rule | Refused because |
 |---|---|

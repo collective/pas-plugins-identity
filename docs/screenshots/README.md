@@ -121,8 +121,31 @@ the scripts do not repeat that form dozens of times.
 The login page itself, where it appears in the documentation, is captured by a
 script that uses `anonymous_page` instead.
 
+## Plone Aurora's screens
+
+The demo stack runs Volto. The Aurora add-on's screens, in `aurora/`, are
+captured against the stack its acceptance tests use instead: the add-on's
+acceptance server, Dex, and a production build of the `aurora/` app. Start
+them from `aurora/` at the repository root, each in its own shell, then
+register Dex:
+
+```shell
+make acceptance-backend-start
+make acceptance-dex-start
+make acceptance-frontend-start
+make acceptance-provider
+```
+
+`make screenshots` then captures both sets. Each set skips, with a message,
+when its own stack is not answering, so either can be captured alone.
+
+Aurora keeps its session in a cookie its own callback route sets, so these
+scripts sign in through Dex, as a person would, rather than injecting a token.
+
 ## Credentials
 
 All of them are public: the demo stack's credentials are fixed literals in
-`backend/src/identitydemo/settings.py`. There is no `.env` to fill in, and
-nothing here should ever be pointed at a real site.
+`backend/src/identitydemo/settings.py`, and Dex's user is in the add-on's test
+configuration of Dex, `packages/pas-plugins-identity/tests/_resources/dex/config.yaml`.
+There is no `.env` to fill in, and nothing here should ever be pointed at a real
+site.

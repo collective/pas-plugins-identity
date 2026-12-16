@@ -3,31 +3,31 @@ myst:
   html_meta:
     "description": "The routes, settings, and components the volto-identity add-on registers."
     "property=og:description": "The routes, settings, and components the volto-identity add-on registers."
-    "property=og:title": "Frontend"
+    "property=og:title": "Volto add-on"
 ---
 
 (reference-frontend)=
 
-# Frontend
+# Volto add-on
 
 Everything `@plone-collective/volto-identity` adds to a Volto project.
 
-<!-- source: frontend/packages/volto-identity/src/config/ -->
+<!-- source: packages/volto-identity/src/config/ -->
 
 ## The package
 
 | | |
 |---|---|
 | Name | `@plone-collective/volto-identity` |
-| Requires Volto | 19.7.0 or later |
-| Developed against Volto | 19.7.0 |
+| Requires Volto | 19.8.0 or later |
+| Developed against Volto | 19.8.3 |
 | Peer dependencies | React 18, `react-redux` ^8.1.2, `react-router-dom` ^5.2.0, `@plone/components` ^4.2.1 |
 | Optional peer dependencies | `react-aria-components` |
 
 `peerDependencies` does not name `@plone/volto` itself. The Volto version above
-is what the monorepo builds against (`frontend/mrs.developer.json`).
+is what the monorepo builds against (`volto/mrs.developer.json`).
 
-<!-- source: frontend/packages/volto-identity/razzle.extend.js -->
+<!-- source: packages/volto-identity/razzle.extend.js -->
 
 The package ships a `razzle.extend.js`. In the browser build, it resolves every
 `react-aria-components` import in the package from the directory of
@@ -45,7 +45,7 @@ Storybook is built from this repository and published beside these pages.
 
 ## Routes
 
-<!-- source: frontend/packages/volto-identity/src/config/routes.ts -->
+<!-- source: packages/volto-identity/src/config/routes.ts -->
 
 | Path | Constant | Component | Layer |
 |---|---|---|---|
@@ -98,8 +98,8 @@ and that list holds userids, so it cannot take a nested group out.
 
 ## Environment variables
 
-<!-- source: frontend/packages/volto-identity/src/helpers/showPloneLogin.ts -->
-<!-- source: frontend/packages/volto-identity/src/helpers/redirectToSoleProvider.ts -->
+<!-- source: packages/volto-identity/src/helpers/showPloneLogin.ts -->
+<!-- source: packages/volto-identity/src/helpers/redirectToSoleProvider.ts -->
 
 | Variable | Overrides | Default | Read at |
 |---|---|---|---|
@@ -112,10 +112,10 @@ carries through to the browser.
 
 ## Settings
 
-<!-- source: frontend/packages/volto-identity/src/config/settings.ts -->
-<!-- source: frontend/packages/volto-identity/src/types/settings.ts -->
-<!-- source: frontend/packages/volto-identity/src/helpers/avatar.ts -->
-<!-- source: frontend/packages/identity-core/src/helpers/avatar.ts -->
+<!-- source: packages/volto-identity/src/config/settings.ts -->
+<!-- source: packages/volto-identity/src/types/settings.ts -->
+<!-- source: packages/volto-identity/src/helpers/avatar.ts -->
+<!-- source: packages/identity-core/src/helpers/avatar.ts -->
 
 Every setting the add-on reads is under `config.settings.identity`, typed as
 `IdentitySettings`.
@@ -152,9 +152,9 @@ That key is no longer read.
 
 ## The sole-provider redirect
 
-<!-- source: frontend/packages/volto-identity/src/components/Login/Login.tsx -->
-<!-- source: frontend/packages/identity-core/src/components/Login/LoginForm.tsx -->
-<!-- source: frontend/packages/volto-identity/src/components/Callback/Callback.tsx -->
+<!-- source: packages/volto-identity/src/components/Login/Login.tsx -->
+<!-- source: packages/identity-core/src/components/Login/LoginForm.tsx -->
+<!-- source: packages/volto-identity/src/components/Callback/Callback.tsx -->
 
 When the only way in on `/login` is one provider—no magic link and no password
 form—the page starts that provider's sign-in without showing its button. It
@@ -175,10 +175,10 @@ sign-in the provider refused does not go straight back to that provider.
 
 ## Handing the token to a local application
 
-<!-- source: frontend/packages/volto-identity/src/helpers/handoff.ts -->
-<!-- source: frontend/packages/volto-identity/src/components/Login/Login.tsx -->
-<!-- source: frontend/packages/volto-identity/src/components/Handoff/Handoff.tsx -->
-<!-- source: frontend/packages/volto-identity/src/components/Handoff/HandoffPanel.tsx -->
+<!-- source: packages/volto-identity/src/helpers/handoff.ts -->
+<!-- source: packages/volto-identity/src/components/Login/Login.tsx -->
+<!-- source: packages/volto-identity/src/components/Handoff/Handoff.tsx -->
+<!-- source: packages/volto-identity/src/components/Handoff/HandoffPanel.tsx -->
 
 A command-line tool on the person's own computer can ask the login page for a
 token. The contract is the one `volto-authomatic` defines, so one client works
@@ -235,9 +235,9 @@ See {doc}`endpoints`.
 
 ## Blocks
 
-<!-- source: frontend/packages/volto-identity/src/config/blocks.ts -->
-<!-- source: frontend/packages/volto-identity/src/components/Blocks/SignIn/schema.ts -->
-<!-- source: frontend/packages/volto-identity/src/components/Welcome/Welcome.tsx -->
+<!-- source: packages/volto-identity/src/config/blocks.ts -->
+<!-- source: packages/volto-identity/src/components/Blocks/SignIn/schema.ts -->
+<!-- source: packages/volto-identity/src/components/Welcome/Welcome.tsx -->
 <!-- source: @plone/volto src/components/manage/BlockChooser/BlockChooser.jsx -->
 
 | Block | `@type` | Page block chooser | Grid block chooser |
@@ -294,7 +294,7 @@ A caller whose `can_manage` is true also gets a link to `manage-members`.
 
 ## Widgets
 
-<!-- source: frontend/packages/volto-identity/src/config/widgets.ts -->
+<!-- source: packages/volto-identity/src/config/widgets.ts -->
 
 | Name | Used for |
 |---|---|
@@ -309,10 +309,10 @@ Asking for a list widget is {doc}`/how-to-guides/extend/edit-a-list-as-a-table`.
 
 ### The list widgets
 
-<!-- source: frontend/packages/volto-identity/src/components/Widgets/OrderedListTable/OrderedListTable.tsx -->
-<!-- source: frontend/packages/volto-identity/src/components/Widgets/OrderedStringListWidget/OrderedStringListWidget.tsx -->
-<!-- source: frontend/packages/volto-identity/src/components/Widgets/OrderedObjectListWidget/OrderedObjectListWidget.tsx -->
-<!-- source: frontend/packages/identity-core/src/helpers/orderedList.ts -->
+<!-- source: packages/volto-identity/src/components/Widgets/OrderedListTable/OrderedListTable.tsx -->
+<!-- source: packages/volto-identity/src/components/Widgets/OrderedStringListWidget/OrderedStringListWidget.tsx -->
+<!-- source: packages/volto-identity/src/components/Widgets/OrderedObjectListWidget/OrderedObjectListWidget.tsx -->
+<!-- source: packages/identity-core/src/helpers/orderedList.ts -->
 
 | Action | What it does |
 |---|---|
@@ -347,7 +347,7 @@ an object—such as a link picked in the object browser—by its `title`, or its
 Three Volto components are shadowed, because Volto has no extension point for
 what each needs.
 
-<!-- source: frontend/packages/volto-identity/src/customizations/ -->
+<!-- source: packages/volto-identity/src/customizations/ -->
 
 | Shadowed | Why |
 |---|---|
@@ -361,7 +361,7 @@ Volto release.
 
 ## Slots
 
-<!-- source: frontend/packages/volto-identity/src/components/Views/BelowTitleSlot.tsx -->
+<!-- source: packages/volto-identity/src/components/Views/BelowTitleSlot.tsx -->
 
 Three slots reach a profile page and a group page.
 
@@ -377,8 +377,8 @@ Registering into any of them is {doc}`/how-to-guides/extend/extend-a-profile-pag
 
 ## Personal tools
 
-<!-- source: backend/src/pas/plugins/identity/profiles/core/actions.xml -->
-<!-- source: backend/src/pas/plugins/identity/server/profiles/default/actions.xml -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/profiles/core/actions.xml -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/server/profiles/default/actions.xml -->
 
 The toolbar's personal tools menu lists the backend's `personal_tools` actions.
 The add-on registers no menu entry in the frontend.

@@ -27,8 +27,8 @@ If you want to read a claim *from* a provider and put it on a Profile, you want 
 ## What a scope serializer is
 
 <!-- The contract is IScopeSerializer in
-     backend/src/pas/plugins/identity/server/interfaces.py, and the lookup is
-     backend/src/pas/plugins/identity/server/serializers/__init__.py. -->
+     packages/pas-plugins-identity/src/pas/plugins/identity/server/interfaces.py, and the lookup is
+     packages/pas-plugins-identity/src/pas/plugins/identity/server/serializers/__init__.py. -->
 
 A named multi-adapter on the site and the request, where the name is the scope.
 One per scope, because a scope is what a relying party asks in and what a person consents to.
@@ -141,7 +141,7 @@ A name only your own peers understand costs a relying party a mapping it would n
 ## What you cannot change
 
 <!-- RESERVED_CLAIMS in
-     backend/src/pas/plugins/identity/server/claims.py. -->
+     packages/pas-plugins-identity/src/pas/plugins/identity/server/claims.py. -->
 
 `sub`, `iss`, `aud`, `exp` and `iat` are this server's own.
 A serializer returning one of them is ignored on that key and releases the rest.
@@ -167,7 +167,7 @@ Register the adapter for the test and restore what it displaced.
 Registering under a name already in use *replaces* that registration rather than shadowing it.
 A test that overrides `profile` and then removes only its own adapter leaves that scope with no serializer for the rest of the run, and the failure lands on a later test.
 
-`backend/tests/server/conftest.py` has a `register_scope` fixture that does the restoring, and `backend/tests/server/claims/test_scope_serializers.py` is the worked example of both shapes.
+`packages/pas-plugins-identity/tests/server/conftest.py` has a `register_scope` fixture that does the restoring, and `packages/pas-plugins-identity/tests/server/claims/test_scope_serializers.py` is the worked example of both shapes.
 
 Assert the reach, not only the value.
 A claim that arrives in the token while the consent screen does not list it is released outside the consent:

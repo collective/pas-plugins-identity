@@ -17,7 +17,7 @@ The form is generated from the driver's published schema, so a site that install
 a third-party driver gets that driver's form with no frontend change. Which tabs
 appear depends on which driver you picked.
 
-<!-- source: backend/src/pas/plugins/identity/core/drivers/settings.py -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/drivers/settings.py -->
 
 ## Which tabs each driver shows
 
@@ -31,7 +31,7 @@ the driver's own fieldsets:
 3. a **Mapping** tab composed in the frontend, holding the property map and the
    group map.
 
-<!-- source: frontend/packages/volto-identity/src/helpers/providerSchema.ts -->
+<!-- source: packages/volto-identity/src/helpers/providerSchema.ts -->
 
 | Driver | Tabs |
 |---|---|
@@ -88,7 +88,7 @@ the **Icon** field shows it. See {doc}`shipped-drivers`.
 | Property map | `propertymap` | `Dict` of claim path → `Choice` | `{}` |
 | Group map | `groupmap` | `Dict` of provider group → `Choice` on the form, text in the registry | `{}` |
 
-<!-- source: backend/src/pas/plugins/identity/core/controlpanel/interfaces.py (IProviderForm) -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/controlpanel/interfaces.py (IProviderForm) -->
 
 Composed in the frontend rather than served as a fieldset. The group map appears
 only for a driver that has a group claim.

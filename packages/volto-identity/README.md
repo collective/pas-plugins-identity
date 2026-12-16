@@ -13,6 +13,7 @@ Multi-provider external authentication for Plone.
 
 The frontend package for multi-provider external authentication in Plone: signing in through an external provider, managing the identities linked to your account, and the pages a user and a group are.
 See also the backend package [pas.plugins.identity](https://github.com/collective/pas-plugins-identity/tree/main/packages/pas-plugins-identity), which this package requires.
+For a site running Plone Aurora instead of Volto, use [@plone-collective/aurora-identity](https://github.com/collective/pas-plugins-identity/tree/main/packages/aurora-identity). Both are built on [@plone-collective/identity-core](https://github.com/collective/pas-plugins-identity/tree/main/packages/identity-core), which this package installs for you.
 
 ## Features
 

@@ -2,7 +2,7 @@
  * Register the Dex provider on the acceptance backend.
  *
  * The backend's acceptance server starts with an empty site, and Dex's static
- * client is `backend/tests/_resources/dex/config.yaml`'s: the one the
+ * client is `packages/pas-plugins-identity/tests/_resources/dex/config.yaml`'s: the one the
  * backend's own flow tests sign in with. Run once per backend start; a
  * provider already there is left as it is.
  *

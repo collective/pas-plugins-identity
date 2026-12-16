@@ -60,17 +60,24 @@ its own.
 
 - To see the page anyway, open `/login?choose=1`.
 - To show the button every time, set
-  `RAZZLE_IDENTITY_REDIRECT_TO_SOLE_PROVIDER=false`—see
-  {doc}`/how-to-guides/install/frontend`.
-- Volto's own password form is at `/fallback_login` either way.
+  `RAZZLE_IDENTITY_REDIRECT_TO_SOLE_PROVIDER=false` for Volto, or
+  `IDENTITY_REDIRECT_TO_SOLE_PROVIDER=false` for Plone Aurora—see
+  {doc}`/how-to-guides/install/frontend` or {doc}`/how-to-guides/install/aurora`.
+- On Volto, its own password form is at `/fallback_login` either way.
 
-## The login page shows Volto's username and password form instead
+## The login page shows the frontend's own password form instead
 
-The frontend add-on is not loaded. Check `volto.config.js` names
-`@plone-collective/volto-identity`, and that the install linked it.
+The frontend add-on is not loaded.
 
-If you *want* both, that is `RAZZLE_IDENTITY_SHOW_PLONE_LOGIN=true`—see
-{doc}`/how-to-guides/install/frontend`.
+- On Volto, check that the `addons` key of your add-on's `package.json` names
+  `@plone-collective/volto-identity`, and that the install linked it.
+- On Plone Aurora, check that `registry.config.ts` adds
+  `@plone-collective/aurora-identity` after Aurora's own add-ons. The build
+  warns when no route renders Aurora's login page.
+
+If you *want* both, that is `RAZZLE_IDENTITY_SHOW_PLONE_LOGIN=true` for Volto,
+or `IDENTITY_SHOW_PLONE_LOGIN=true` for Plone Aurora—see
+{doc}`/how-to-guides/install/frontend` or {doc}`/how-to-guides/install/aurora`.
 
 ## Redirected to the provider, then `redirect_uri_mismatch`
 

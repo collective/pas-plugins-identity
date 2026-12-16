@@ -21,22 +21,30 @@ traps that are only discoverable by hitting them.
 
 ## The repository holds both halves
 
-<!-- source: README.md -->
+<!-- source: repository.toml, README.md -->
 
-| Directory | Holds |
-|---|---|
-| `backend/` | The Plone add-on `pas.plugins.identity`, its test suite, and the demo stack's own package. |
-| `frontend/` | The Volto add-on `@plone-collective/volto-identity` and its Storybook stories, the Plone Aurora add-on `@plone-collective/aurora-identity`, and `@plone-collective/identity-core`, the part both share. `frontend/aurora/` is a harness running Aurora with its add-on. |
-| `docs/` | These pages, and the screenshot harness that illustrates them. |
+The packages live in `packages/`. Each app that develops them has a folder of
+its own beside it, and is never released.
+
+| Directory | Holds | Released as |
+|---|---|---|
+| `packages/pas-plugins-identity/` | The Plone add-on `pas.plugins.identity`, and its test suite | PyPI, GPL-2.0-only |
+| `packages/identity-core/` | `@plone-collective/identity-core`, what the two frontend add-ons share | npm, MIT |
+| `packages/volto-identity/` | The Volto add-on `@plone-collective/volto-identity`, and its Storybook stories | npm, MIT |
+| `packages/aurora-identity/` | The Plone Aurora add-on `@plone-collective/aurora-identity` | npm, MIT |
+| `backend/` | The backend app: a Plone that installs the add-on, and `identitydemo`, the demo stack's own package | — |
+| `volto/` | The Volto app: Volto with the Volto add-on, its acceptance tests, and Storybook | — |
+| `aurora/` | The Aurora app: Plone Aurora with the Aurora add-on, and its acceptance tests | — |
+| `docs/` | These pages, and the screenshot harness that illustrates them | — |
 
 They are one repository on purpose. A change to a REST API payload and the
 change to the component that reads it are one commit, and a reference page
 cannot drift from the source it documents because both are in the same
 checkout.
 
-The two packages are released separately, under different licences:
-`pas.plugins.identity` is GPL-2.0-only on PyPI, `@plone-collective/volto-identity`
-is MIT on npm. `@plone-collective/identity-core` and `@plone-collective/aurora-identity` are MIT, and not published yet.
+`repository.toml` declares the packages and the apps, and the release reads it.
+One virtual environment, `.venv` at the root, serves the backend app, the
+add-on and the documentation.
 
 ## Set up a checkout
 
@@ -57,8 +65,9 @@ cd pas-plugins-identity
 make install
 ```
 
-That installs both halves. `make backend-install` and `make frontend-install`
-do one each.
+That installs the backend and the Volto app. `make backend-install` and
+`make volto-install` do one each, and `make aurora-install` installs the Aurora
+app, which `make install` leaves out.
 
 ### Run it
 
@@ -70,11 +79,11 @@ make backend-start         # http://localhost:8080/
 Then, in a second shell:
 
 ```shell
-make frontend-start        # http://localhost:3000/
+make volto-start           # http://localhost:3000/
 ```
 
-To run Plone Aurora instead of Volto, install its harness once and start it in
-place of `make frontend-start`. It uses port 3000 as well, so stop the other
+To run Plone Aurora instead of Volto, install its app once and start it in
+place of `make volto-start`. It uses port 3000 as well, so stop the other
 first:
 
 ```shell
@@ -89,26 +98,27 @@ in Docker: {doc}`tutorials/federation-demo`.
 
 ### Testing both frontends
 
-<!-- Ports: frontend/Makefile and frontend/aurora/Makefile; cookies: Volto's
+<!-- Ports: volto/Makefile and aurora/Makefile; cookies: Volto's
 helpers/AuthToken and @plone/react-router; redirect URIs:
-profiles/initial/registry/ and backend/tests/_resources/dex/config.yaml;
+profiles/initial/registry/ and packages/pas-plugins-identity/tests/_resources/dex/config.yaml;
 switches: volto-identity/src/helpers/showPloneLogin.ts and
 aurora-identity/lib/settings.ts -->
 
 Both frontends talk to the same backend, at `http://localhost:8080/Plone`, and
 both use the callback path `/login-identity`. Switching between them needs no
-reinstall: each harness corrects the `node_modules` the other one installed.
+reinstall: both apps install the shared `packages/identity-core`, and each app
+corrects for the `node_modules` the other one linked there.
 
 One at a time, each takes port 3000:
 
 ```shell
-make frontend-start        # Volto
+make volto-start           # Volto
 make aurora-start          # or Aurora, once the other is stopped
 ```
 
 Side by side, Aurora needs a port Volto does not use. Volto's development
 server takes two: the site on 3000, and its `webpack` assets on 3001. So run
-Aurora on 3002, from `frontend/aurora`:
+Aurora on 3002, from `aurora/`:
 
 ```shell
 pnpm start --port 3002
@@ -136,9 +146,10 @@ to see the options instead.
 
 ### Signing in to Aurora end to end
 
-The Aurora harness has Playwright tests that sign in through a real Dex and
-through a magic link.
-They need three services, each started in its own shell from `frontend/aurora`:
+The Aurora app has Playwright tests that sign in through a real Dex and
+through a magic link, then manage the sign-in methods, the applications and the
+consent screen.
+They need three services, each started in its own shell from `aurora/`:
 
 ```shell
 make acceptance-backend-start   # the backend's acceptance server, port 55001
@@ -165,27 +176,30 @@ Run these before opening a pull request. CI runs the same ones.
 
 | Command | Checks |
 |---|---|
-| `make check` | `make format` then `make lint`, across both halves |
-| `make test` | `make backend-test` and `make frontend-test` |
+| `make check` | `make format` then `make lint`, for the backend and the Volto app |
+| `make test` | `make backend-test` and `make volto-test` |
 | `make check-imports`, from `backend/` | That core never imports the `[server]` layer |
 | `make aurora-lint`, `make aurora-test`, `make aurora-build` | The Aurora add-on, once `make aurora-install` has run |
-| `make acceptance-test`, from `frontend/aurora` | A real sign-in to Aurora, through Dex and through a magic link. See {ref}`contributing-aurora-acceptance` |
+| `make acceptance-test`, from `aurora/` | A real sign-in to Aurora, through Dex and through a magic link. See {ref}`contributing-aurora-acceptance` |
 | `make docs-build` | The documentation, with warnings as errors |
 | `make -C docs vale` | Prose style. **Errors must be zero**; warnings are advisory |
 
 ### Formatting and linting
 
-| Half | Tool | Does | Configured in |
+| App | Tool | Does | Configured in |
 |---|---|---|---|
-| backend | Ruff | Formats Python, sorts imports | `backend/pyproject.toml` |
-| backend | `zpretty` | Formats XML and ZCML | — |
-| backend | Pyroma | Checks package metadata | — |
-| backend | check-python-versions | Checks the declared Python versions | — |
-| frontend | ESLint | Lints JavaScript and TypeScript | `frontend/.eslintrc.js` |
-| frontend | prettier | Formats JavaScript and TypeScript | `frontend/.prettierrc` |
-| frontend | Stylelint | Formats CSS, Less and Sass | `frontend/.stylelintrc` |
+| `backend` | Ruff | Formats Python, sorts imports | `packages/pas-plugins-identity/pyproject.toml`, which `backend/pyproject.toml` extends |
+| `backend` | `zpretty` | Formats XML and ZCML | — |
+| `backend` | Pyroma | Checks package metadata | — |
+| `backend` | check-python-versions | Checks the declared Python versions | — |
+| `volto` | ESLint | Lints JavaScript and TypeScript | `volto/.eslintrc.js`, and each package's `.eslintrc.js` |
+| `volto` | prettier | Formats JavaScript and TypeScript | `.prettierrc` |
+| `volto` | Stylelint | Formats CSS, Less and Sass | `volto/.stylelintrc` |
+| `aurora` | ESLint, prettier, Stylelint, `tsc` | The same, for the Aurora add-on | `aurora/eslint.config.mjs`, `aurora/.prettierrc`, `aurora/.stylelintrc` |
 
-Each runs from `backend/` or `frontend/` on its own as well.
+Each runs from `backend/`, `volto/` or `aurora/` on its own as well. The ESLint
+rule that keeps Volto and Aurora out of the shared core is in
+`packages/identity-core/.eslintrc.js`.
 
 ```{important}
 Run `make format` **before** staging. A formatter that rewrites a file after
@@ -210,13 +224,16 @@ inside a function does not get past it. That is deliberate—see
 Every change carries a [towncrier](https://towncrier.readthedocs.io/) news
 fragment. There are five scopes, and a change adds one to each it touches:
 
-| Scope | Folder |
-|---|---|
-| Repository and documentation | `news/` |
-| Backend | `backend/news/` |
-| Frontend | `frontend/packages/volto-identity/news/` |
-| Frontend core | `frontend/packages/identity-core/news/` |
-| Aurora add-on | `frontend/packages/aurora-identity/news/` |
+| Scope | Folder | Heading in `CHANGELOG.md` |
+|---|---|---|
+| Repository, the apps and the documentation | `news/` | Project |
+| `pas.plugins.identity` | `packages/pas-plugins-identity/news/` | `pas.plugins.identity` |
+| `@plone-collective/volto-identity` | `packages/volto-identity/news/` | `@plone-collective/volto-identity` |
+| `@plone-collective/identity-core` | `packages/identity-core/news/` | `@plone-collective/identity-core` |
+| `@plone-collective/aurora-identity` | `packages/aurora-identity/news/` | `@plone-collective/aurora-identity` |
+
+`uvx --prerelease=allow repoplone changelog check` says which scopes a change
+touches and which of them still lack a fragment.
 
 Name it `<issue>.<type>` when an issue exists, `+<slug>.<type>` when none does.
 The types are `breaking`, `feature`, `bugfix`, `documentation`, `internal` and
@@ -252,40 +269,46 @@ people out:
 make i18n
 ```
 
-Generates the translation files for both halves.
+Generates the translation files of the backend, the Volto add-on and the
+shared core. The Aurora add-on's catalogues are generated from the core's, by
+`pnpm i18n` in `aurora/`, and are never edited by hand.
 
 ## Releasing
 
-Both packages are released by one command, from a clean checkout of `main`
+<!-- source: repository.toml, .github/workflows/release.yml -->
+
+Every package is released by one command, from a clean checkout of `main`
 with every gate above green.
 
 ```shell
-uvx repoplone release a
+uvx --prerelease=allow repoplone release a
 ```
 
 The argument is the next version, either spelled out or as a segment—`a`,
 `b`, `rc`, `major`, `minor`, `patch`, or `release` for the final one.
-`uvx repoplone versions next` prints what each of them resolves to for all
-three components, and `--dry-run` walks the pipeline without publishing.
+`uvx --prerelease=allow repoplone versions next` prints what each of them
+resolves to, and `--dry-run` walks the steps without changing anything.
 
-`repoplone` reads `repository.toml` and runs eight steps: it shows the
-changelog it is about to write, settles the version, updates `version.txt` and
-the root changelog, releases the backend, releases the frontend, commits, tags,
-and opens a GitHub release. It asks before it starts.
+`repoplone` reads `repository.toml`, settles the version, writes it to every
+package, builds the changelogs with towncrier, commits, tags, and opens a
+GitHub release. It asks before it starts. It uploads nothing itself: every
+package is published with trusted publishing (`mode = "trusted"`).
 
-| Half | What the release step does |
-| --- | --- |
-| Backend | Compiles the `.po` files, writes the version, builds the changelog with towncrier, then `uv build` and `uv publish`. |
-| Frontend | Drives `release-it`, which builds the changelog, copies `frontend/README.md` in as the package README, and publishes with `pnpm publish`. |
+Publishing the GitHub release runs `.github/workflows/release.yml`. It reads
+the packages from `repository.toml` at the release tag, builds the Python
+package and publishes it to PyPI, and packs each Node package with `pnpm` and
+publishes it to npm, a package only after the ones it depends on. Both
+registries accept the upload through OpenID Connect from the `release`
+environment, so no token is stored anywhere.
 
-Two things follow from that, and both bite if forgotten.
+Two things follow from that.
 
-- **You have to be authenticated to PyPI and to npm** before you start. There
-  is no step that stops halfway and asks.
-- **The frontend must be published by `pnpm`, never `npm`.** Its peer
-  dependencies are written as `workspace:*` and `catalog:`, which only `pnpm`
-  rewrites into real version ranges. An `npm publish` uploads those literally,
-  and the result cannot be installed.
+- **Each package needs a trusted publisher** on its registry, for this
+  repository, `release.yml` and the `release` environment, before its first
+  release.
+- **A publish that failed can be retried** by running `release.yml` by hand,
+  from `main`, with the release's tag. Versions already on a registry are
+  skipped.
 
 towncrier removes each fragment it has consumed, so the news folders come back
 empty and the changelogs carry the entries.

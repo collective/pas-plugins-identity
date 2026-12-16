@@ -9,7 +9,7 @@ container_images_prefix = "ghcr.io/collective/pas-plugins-identity"
 compose = ["docker-compose.yml"]
 description = "Multi-provider external authentication for Plone: sign in with OAuth 2.0 and OpenID Connect providers, link several identities to one account, and run Plone as an authorization server."
 documentation_url = "https://collective.github.io/pas-plugins-identity/"
-keywords = ["plone", "pas", "oauth", "openid-connect", "authentication", "volto", "volto-addon"]
+keywords = ["plone", "pas", "oauth", "openid-connect", "authentication", "volto", "volto-addon", "plone-aurora", "aurora-addon"]
 
 [repository.towncrier]
 # The heading of the repository itself in CHANGELOG.md

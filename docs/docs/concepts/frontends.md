@@ -135,6 +135,10 @@ They are signed-in pages: a visitor without a session is sent to `/login`.
 
 <!-- packages/aurora-identity/lib/routes.ts, packages/aurora-identity/routes/identities.tsx -->
 
+```{image} /_static/screens/aurora-identities-page.png
+:alt: The sign-in methods page in Plone Aurora, inside the site's frame, listing the linked Dex identity beside a tab for email addresses, with Sign-in methods and Applications among the user's tools in the header
+```
+
 ## The profile gate
 
 While a signed-in user's profile is missing required fields, both add-ons hold them until it is complete, then send them on to where they were going.
@@ -157,12 +161,12 @@ A user who completes the profile through the edit form is let go on the profile'
 ## The applications page
 
 The applications a user has authorized are listed by `@oauth-grants`, which only the `[server]` layer publishes.
-Both add-ons offer the page only where that endpoint answers, and neither can tell from anything else: the core may not depend on that layer.
-Volto asks once per session.
-Aurora asks from its server, and keeps the answer for five minutes per backend, since whether a site runs the authorization server does not change from one page to the next.
+Both add-ons offer the page only where that layer is installed, and they learn it differently.
+Volto lists the backend's `personal_tools` actions, and the layer's profile adds the `applications` action, so the entry comes with the layer.
+Aurora has no such menu, so it asks the endpoint from its server, and keeps the answer for five minutes per backend, since whether a site runs the authorization server does not change from one page to the next.
 `IDENTITY_FEATURE_TTL`, in seconds, sets how long; the acceptance tests set it to 0.
 
-<!-- packages/aurora-identity/lib/features.ts, packages/volto-identity/src/components/UserMenu/ApplicationsMenuItem.tsx -->
+<!-- packages/aurora-identity/lib/features.ts, packages/pas-plugins-identity/src/pas/plugins/identity/server/profiles/default/actions.xml -->
 
 ## In front of an authorization server
 
@@ -188,10 +192,12 @@ Every request Aurora passes on also goes through Aurora's own request handling f
 The Aurora add-on covers everything a user meets: signing in, the sign-in methods page, the email confirmation page, the profile gate, the applications page and the consent screen.
 The control panels exist in the Volto add-on only.
 Neither has the first-login route: Volto offers it to sites that route to it, and nothing in either add-on does.
-Neither the Aurora add-on nor the core is published to npm yet.
+The core and the Aurora add-on are published to npm with the other packages, from the first release after 1.0.0a18.
 
 ## Related
 
+- {doc}`/how-to-guides/install/frontend` and {doc}`/how-to-guides/install/aurora`—install the add-on for your frontend
+- {doc}`/reference/frontend` and {doc}`/reference/aurora`—what each add-on registers
 - {doc}`mental-model`
 - {doc}`layers`
 - {doc}`../contributing`

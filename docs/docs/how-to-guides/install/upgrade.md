@@ -12,12 +12,12 @@ myst:
 
 Take a new release into a site that already has this add-on.
 
-<!-- source: backend/src/pas/plugins/identity/profiles/default/metadata.xml -->
-<!-- source: backend/src/pas/plugins/identity/profiles/core/metadata.xml -->
-<!-- source: backend/src/pas/plugins/identity/profiles/contenttypes/metadata.xml -->
-<!-- source: backend/src/pas/plugins/identity/upgrades/ -->
-<!-- source: backend/src/pas/plugins/identity/server/profiles/default/metadata.xml -->
-<!-- source: backend/src/pas/plugins/identity/server/upgrades/ -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/profiles/default/metadata.xml -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/profiles/core/metadata.xml -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/profiles/contenttypes/metadata.xml -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/upgrades/ -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/server/profiles/default/metadata.xml -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/server/upgrades/ -->
 
 `pas.plugins.identity:default` is at profile version **1014** and declares
 upgrade steps, so `portal_setup` offers them to a site installed against an

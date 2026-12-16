@@ -21,7 +21,7 @@ instead: `zope2.View` is inherited from the site root, so a site that takes
 `View` away from `Anonymous` would refuse them.
 ```
 
-<!-- source: backend/src/pas/plugins/identity/core/services/**/configure.zcml -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/services/**/configure.zcml -->
 
 ## Core layer
 
@@ -66,7 +66,7 @@ can change.
 
 ### Options in `@login`
 
-<!-- source: backend/src/pas/plugins/identity/core/services/login/options.py -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/services/login/options.py -->
 
 `GET @login` collects its `options` from every `ILoginProviders` adapter on
 the site, and `pas.plugins.oidc` and `pas.plugins.authomatic` list their
@@ -106,9 +106,9 @@ providers there too. This package's entries carry these keys.
 
 ### On a site without users as content
 
-<!-- source: backend/src/pas/plugins/identity/core/services/myprofile/__init__.py -->
-<!-- source: backend/src/pas/plugins/identity/core/services/groups/get.py -->
-<!-- source: backend/src/pas/plugins/identity/core/services/useraccount/get.py -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/services/myprofile/__init__.py -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/services/groups/get.py -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/services/useraccount/get.py -->
 
 A site installed with the `core` profile alone has no Profiles and no content
 groups. The endpoints that read them answer as follows.
@@ -122,7 +122,7 @@ groups. The endpoints that read them answer as follows.
 
 ### `@confirm-email` refusals
 
-<!-- source: backend/src/pas/plugins/identity/core/services/myprofile/confirm.py -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/services/myprofile/confirm.py -->
 
 Checked in this order.
 
@@ -137,7 +137,7 @@ Checked in this order.
 ### `my-profile` as a component
 
 <!-- The component is
-     backend/src/pas/plugins/identity/core/services/myprofile/expander.py. -->
+     packages/pas-plugins-identity/src/pas/plugins/identity/core/services/myprofile/expander.py. -->
 
 The profile gate asks its question on every navigation, and a navigation to a
 content route is already a request.
@@ -160,7 +160,7 @@ with nothing keeps a public site's payload exactly as it was.
 
 ### A membership listing
 
-<!-- source: backend/src/pas/plugins/identity/core/services/groups/get.py -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/services/groups/get.py -->
 
 What `GET @group-members/<group id>` answers with.
 
@@ -185,7 +185,7 @@ What `GET @group-members/<group id>` answers with.
 
 ### A membership row
 
-<!-- source: backend/src/pas/plugins/identity/core/serializers/groupmember.py -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/serializers/groupmember.py -->
 
 Each entry in the `items` of `@group-members`:
 
@@ -227,8 +227,8 @@ Published only where the `pas.plugins.identity.server:default` profile has been
 applied. These are bound to `IIdentityServerLayer`, so a site without that
 profile does not publish them at all.
 
-<!-- source: backend/src/pas/plugins/identity/server/services/configure.zcml -->
-<!-- source: backend/src/pas/plugins/identity/server/controlpanel/panel.py -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/server/services/configure.zcml -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/server/controlpanel/panel.py -->
 
 | Method | Path | Requires | Purpose |
 |---|---|---|---|
@@ -247,7 +247,7 @@ profile does not publish them at all.
 
 ## Browser views
 
-<!-- source: backend/src/pas/plugins/identity/{core,server}/browser/configure.zcml -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/{core,server}/browser/configure.zcml -->
 
 | Path | Layer | Purpose |
 |---|---|---|
@@ -313,7 +313,7 @@ https://id.example.com/.well-known/openid-configuration
 It is server-rendered, so a site running the `server` layer can be an identity
 provider regardless of which frontend it runs itself.
 
-Everything else a person sees is in the Volto add-on—see {doc}`frontend`.
+Everything else a person sees is in a frontend add-on—see {doc}`frontend` for Volto and {doc}`aurora` for Plone Aurora.
 
 ## Related
 

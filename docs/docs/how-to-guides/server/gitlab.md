@@ -81,7 +81,7 @@ sudo gitlab-ctl reconfigure
 
 ## Known quirks
 
-<!-- source: backend/src/pas/plugins/identity/server/discovery.py, metadata -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/server/discovery.py, metadata -->
 
 - **`uid_field` is `sub`.** It is the Plone user id, which never changes. The
   login name, `preferred_username`, can.

@@ -61,9 +61,9 @@ a site does not take its login buttons away.
 ## Order the login buttons
 
 <!-- The list is
-     frontend/packages/volto-identity/src/components/ControlPanel/ProvidersTable.tsx,
+     packages/volto-identity/src/components/ControlPanel/ProvidersTable.tsx,
      and the save is PATCH @identity-providers in
-     backend/src/pas/plugins/identity/core/services/providers/patch.py. -->
+     packages/pas-plugins-identity/src/pas/plugins/identity/core/services/providers/patch.py. -->
 
 The login page offers its buttons in the order of the provider list.
 
@@ -121,7 +121,7 @@ See {doc}`/concepts/threat-model` for what the sanitizer removes and why.
 
 ## Map claims onto profile fields
 
-<!-- source: backend/src/pas/plugins/identity/core/utils/propertymap.py -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/utils/propertymap.py -->
 
 The **Mapping** tab's property map carries one value from the provider's answer
 to one field on the person's profile, on every login.
@@ -190,9 +190,9 @@ the site acts as an authorization server.
 ## Export providers
 
 <!-- The actions are
-     frontend/packages/volto-identity/src/components/ControlPanel/ProvidersControlPanel.tsx;
+     packages/volto-identity/src/components/ControlPanel/ProvidersControlPanel.tsx;
      the endpoints and their permission are
-     backend/src/pas/plugins/identity/core/services/providers/get.py. -->
+     packages/pas-plugins-identity/src/pas/plugins/identity/core/services/providers/get.py. -->
 
 The **Identity providers** control panel downloads provider configuration as a
 registry document a profile can ship.

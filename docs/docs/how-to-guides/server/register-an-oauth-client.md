@@ -20,8 +20,8 @@ All of these calls need `Manage portal`.
 
 ## Before you start
 
-<!-- source: backend/src/pas/plugins/identity/server/controlpanel/interfaces.py, IServerPanelSchema -->
-<!-- source: frontend/packages/volto-identity/src/components/ControlPanel/ClientsControlPanel.tsx -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/server/controlpanel/interfaces.py, IServerPanelSchema -->
+<!-- source: packages/volto-identity/src/components/ControlPanel/ClientsControlPanel.tsx -->
 
 Set the issuer, if you have not. Until it is set, the server signs nothing, the
 discovery document answers `503 server_not_configured`, and the client list says
@@ -99,9 +99,9 @@ is sent back to `…&action=callback&code=…&state=…`.
 
 ### Restrict a client to some groups
 
-<!-- source: backend/src/pas/plugins/identity/server/grants/membership.py -->
-<!-- source: backend/src/pas/plugins/identity/server/browser/authorize.py, _authorize -->
-<!-- source: backend/src/pas/plugins/identity/server/browser/token.py, _refresh -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/server/grants/membership.py -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/server/browser/authorize.py, _authorize -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/server/browser/token.py, _refresh -->
 
 By default, anybody with an account may sign in to a client. Pick groups in
 **Allowed groups**, or send `allowed_groups` as a list of group ids, and only

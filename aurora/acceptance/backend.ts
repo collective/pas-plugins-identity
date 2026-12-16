@@ -29,7 +29,7 @@ export const EMAIL_PROVIDER = {
 /**
  * A second provider, served by the same Dex through its second client.
  *
- * `plone-second` in `backend/tests/_resources/dex/config.yaml`, the one the
+ * `plone-second` in `packages/pas-plugins-identity/tests/_resources/dex/config.yaml`, the one the
  * backend's own linking tests use: one Dex user, two providers, so linking a
  * second identity to an account needs no second identity provider.
  */

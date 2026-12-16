@@ -26,10 +26,10 @@ catalog rebuild, the export and the consistency check all read it. No
 
 ## Steps
 
-<!-- source: backend/src/pas/plugins/identity/core/principal_types.py -->
-<!-- source: backend/src/pas/plugins/identity/core/profiles.py, ensure_profile -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/principal_types.py -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/profiles.py, ensure_profile -->
 
-<!-- source: backend/src/pas/plugins/identity/core/behaviors/configure.zcml -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/behaviors/configure.zcml -->
 
 1. Enable {guilabel}`Site user` on your type, together with the three behaviors
    `UserProfile` gets its fields from, in your type's FTI:
@@ -111,8 +111,8 @@ interface stops Dexterity from answering the defaults of other behaviors'
 
 ## When only some objects of your type are users
 
-<!-- source: backend/src/pas/plugins/identity/core/profiles.py, ensure_profile -->
-<!-- source: backend/src/pas/plugins/identity/core/indexers/configure.zcml -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/profiles.py, ensure_profile -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/indexers/configure.zcml -->
 
 A type can hold users and non-users both—a `Person` for each account and a
 `Person` for each team page. {guilabel}`Site user` does not fit there: it makes
@@ -164,7 +164,7 @@ Steps 2 to 6 still apply.
 The behaviors, the workflow, the container and the records are exercised
 together, for a user type, a user type marked one object at a time and a group
 type, by
-`backend/tests/core/principal_types/test_own_user_type.py`, which sets them up in Python. The
+`packages/pas-plugins-identity/tests/core/principal_types/test_own_user_type.py`, which sets them up in Python. The
 XML files above are the GenericSetup spelling of the same configuration and are
 not run by the test suite.
 ```

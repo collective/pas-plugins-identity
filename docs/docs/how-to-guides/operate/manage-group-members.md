@@ -12,8 +12,8 @@ myst:
 
 This guide shows you how to change who is in a group from the group's own page, rather than from the {guilabel}`Groups` control panel.
 
-<!-- source: frontend/packages/volto-identity/src/components/ManageMembers/ManageMembers.tsx -->
-<!-- source: backend/src/pas/plugins/identity/core/services/groups/get.py -->
+<!-- source: packages/volto-identity/src/components/ManageMembers/ManageMembers.tsx -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/services/groups/get.py -->
 
 ## Before you start
 
@@ -55,7 +55,7 @@ No change of members undoes that nesting; moving the group does.
 A membership a provider's group map granted can be removed here.
 The provider adds it back when the set of groups it grants that person next changes, not at every sign-in.
 
-<!-- source: backend/src/pas/plugins/identity/core/pas/plugin.py, _sync_federated_groups -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/pas/plugin.py, _sync_federated_groups -->
 
 ## Verify
 

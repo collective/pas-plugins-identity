@@ -10,8 +10,8 @@ myst:
 
 # The audit log
 
-<!-- source: backend/src/pas/plugins/identity/core/audit/ -->
-<!-- source: backend/src/pas/plugins/identity/server/subscribers/__init__.py -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/audit/ -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/server/subscribers/__init__.py -->
 
 The package records every authentication event it fires, along with the refusals
 that fire no event at all.

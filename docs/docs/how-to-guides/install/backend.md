@@ -27,7 +27,7 @@ See {doc}`/how-to-guides/install/upgrade` for the procedure and {doc}`/reference
 |---|---|
 | Plone | 6.2 |
 | Python | 3.12, 3.13, or 3.14 |
-| Frontend | Volto, for sign-in. Classic UI is not supported yet—see {doc}`/reference/stability` |
+| Frontend | Volto or Plone Aurora, for sign-in. Classic UI is not supported yet—see {doc}`/reference/stability` |
 
 ## Install the backend
 
@@ -152,7 +152,7 @@ Nothing signs in until this matches what your providers have registered.
 1. Open the **Identity providers** control panel.
 2. Set **Callback URL** to the frontend route that providers redirect back to.
 
-   The default is `/login-identity`, which is the route the Volto add-on registers.
+   The default is `/login-identity`, which is the route both frontend add-ons register.
    Most sites never change it.
 
 The value is a path, and the full redirect URI you give a provider is your frontend's base URL plus that path:
@@ -161,7 +161,7 @@ The value is a path, and the full redirect URI you give a provider is your front
 https://www.example.com/login-identity
 ```
 
-It is a route in the Volto frontend rather than a backend view, so the package cannot derive it from the portal URL.
+It is a route in the frontend rather than a backend view, so the package cannot derive it from the portal URL.
 That is why it is a setting.
 
 ## Verify
@@ -185,6 +185,6 @@ Uninstalling an add-on is a configuration change, not an instruction to delete e
 
 ## Next steps
 
-1. {doc}`/how-to-guides/install/frontend`—the Volto add-on, without which nobody can sign in.
+1. The add-on for your frontend, without which nobody can sign in: {doc}`/how-to-guides/install/frontend` for Volto, or {doc}`/how-to-guides/install/aurora` for Plone Aurora.
 2. {doc}`/how-to-guides/providers/index`—pick the provider you are adding and follow its recipe.
 3. {doc}`/how-to-guides/operate/troubleshoot`—if sign-in fails, start here rather than in the source.

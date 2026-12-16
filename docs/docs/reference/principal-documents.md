@@ -119,8 +119,8 @@ The importer makes four passes, and the order is not incidental.
 
 ## What is refused, and what is skipped
 
-<!-- source: backend/src/pas/plugins/identity/exportimport/schema.py -->
-<!-- source: backend/src/pas/plugins/identity/exportimport/importer.py -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/exportimport/schema.py -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/exportimport/importer.py -->
 
 A refusal stops the whole run and writes nothing: a malformed document, a document from a newer version, a user with no `userid`, an identity missing its provider or its subject, or a site with no identity plugin.
 

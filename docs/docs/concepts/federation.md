@@ -116,7 +116,7 @@ Clearing is at least as likely to mean that the map is being rewritten as that e
 
 The repository has two federation setups, and they are not redundant.
 
-`backend/tests/federation/docker-compose.yml` runs the same two roles headless, with published ports, asserted by `pytest -m docker`.
+`packages/pas-plugins-identity/tests/federation/docker-compose.yml` runs the same two roles headless, with published ports, asserted by `pytest -m docker`.
 It has to run in CI, so it gets no browser and no real provider.
 
 The demo stack exists for what CI cannot do.

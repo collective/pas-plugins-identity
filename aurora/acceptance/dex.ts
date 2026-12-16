@@ -4,8 +4,8 @@
 import type { Page } from '@playwright/test';
 
 /**
- * Dex's static user: `DEX_USER` in `backend/tests/conftest.py`, whose
- * password hash is in `backend/tests/_resources/dex/config.yaml`. A fixture
+ * Dex's static user: `DEX_USER` in `packages/pas-plugins-identity/tests/conftest.py`, whose
+ * password hash is in `packages/pas-plugins-identity/tests/_resources/dex/config.yaml`. A fixture
  * of an in-memory Dex that exists only for tests.
  */
 export const DEX_USER = {

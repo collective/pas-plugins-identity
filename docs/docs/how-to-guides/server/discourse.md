@@ -35,9 +35,9 @@ Capture the client secret from the response. It is shown once.
 
 ## 2. Configure Discourse
 
-<!-- source: backend/src/pas/plugins/identity/server/discovery.py, metadata -->
-<!-- source: backend/src/pas/plugins/identity/server/browser/token.py, _exchange -->
-<!-- source: backend/src/pas/plugins/identity/server/grants/codes.py, check_challenge -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/server/discovery.py, metadata -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/server/browser/token.py, _exchange -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/server/grants/codes.py, check_challenge -->
 
 As an administrator, open `/admin/config/login-and-authentication/oidc` on the
 forum, or search the site settings for `openid_connect`. Set each setting, in
@@ -82,7 +82,7 @@ discovery document.
 
 ## Known quirks
 
-<!-- source: backend/src/pas/plugins/identity/server/discovery.py, metadata -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/server/discovery.py, metadata -->
 
 - **Matching by email depends on `email_verified`.** Discourse attaches a
   sign-in to an existing forum account with the same address, unless

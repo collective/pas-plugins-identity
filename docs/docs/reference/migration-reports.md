@@ -28,7 +28,7 @@ Both migrations return a report object.
 
 ## Fields
 
-<!-- source: backend/src/pas/plugins/identity/migration/ -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/migration/ -->
 
 | Field | Type | Meaning |
 |---|---|---|

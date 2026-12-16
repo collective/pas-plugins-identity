@@ -10,7 +10,7 @@ myst:
 
 # Shipped drivers
 
-<!-- source: backend/src/pas/plugins/identity/core/drivers/ -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/drivers/ -->
 
 A driver is registered as a named ZCA utility providing `IDriver`, and the
 utility name is the driver id. Six ship with the package.
@@ -47,7 +47,7 @@ claiming any address at all. Its addresses come from the profile instead.
 
 ### Which settings each schema carries
 
-<!-- source: backend/src/pas/plugins/identity/core/drivers/settings.py -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/drivers/settings.py -->
 
 This is what decides which fields a provider's form shows. A driver on
 `IOAuth2Settings` has no `issuer` field and **no group fields at all**.
@@ -95,8 +95,8 @@ No driver maps `username`. Providers publish it; a Profile has no such field.
 
 ## Default icons
 
-<!-- source: backend/src/pas/plugins/identity/core/drivers/icons/ -->
-<!-- source: backend/src/pas/plugins/identity/core/drivers/base.py -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/drivers/icons/ -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/drivers/base.py -->
 
 Every shipped driver has a login-button icon. A provider with no icon of its own
 is drawn with its driver's, and an icon uploaded on the provider replaces it.

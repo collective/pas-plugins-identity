@@ -222,7 +222,10 @@ Two Mermaid traps, both of which cost a debugging session:
   `:config: {"flowchart": {"htmlLabels": false}}` for native SVG text.
 
 Screenshots need the demo stack running (`make demo-stack-start`) and are
-captured with `make -C docs screenshots`. `make -C docs screenshots-coverage`
+captured with `make -C docs screenshots`. The Aurora add-on's, in
+`docs/screenshots/aurora/`, need the Aurora acceptance stack instead, started
+from `aurora/`; `docs/screenshots/README.md` lists its commands. Each set skips
+when its stack is down. `make -C docs screenshots-coverage`
 fails when a page references a screenshot nothing captures, or when an image is
 referenced by nothing.
 

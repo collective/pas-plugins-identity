@@ -21,21 +21,26 @@ One canonical Plone user id maps to many external identities for the same person
 GitHub, Google, any OpenID Connect provider, another Plone site, or an emailed magic link.
 You get that mapping without running a separate identity broker, and the package never guesses it.
 
-## Two add-ons, installed separately
+## A backend add-on, and a frontend add-on of your choice
 
-This is one solution in two packages, and a working site needs both.
+A working site needs the backend add-on and one frontend add-on: the one for
+the frontend the site runs, Volto or Plone Aurora.
 
 | Package | Is | Gives you |
 |---|---|---|
 | `pas.plugins.identity` | A Plone backend add-on | The PAS plugins, the identity store, the providers control panel, the audit log, the REST API, and optionally the authorization server. |
 | `@plone-collective/volto-identity` | A Volto frontend add-on | The login page, the callback route, the sign-in methods page, the provider form, and the control panels a person actually clicks. |
+| `@plone-collective/aurora-identity` | A Plone Aurora frontend add-on | The login page, the callback route, the sign-in methods page, the email confirmation and profile pages, the applications page, and the consent screen. |
+| `@plone-collective/identity-core` | What both frontend add-ons share | Installed with either of them, never on its own. |
 
-They are versioned and released together, and neither is useful alone: the
-backend publishes the endpoints and the frontend is what calls them. Install
-{doc}`the backend </how-to-guides/install/backend>` first, then
-{doc}`the frontend </how-to-guides/install/frontend>`.
+They are versioned and released together, and neither half is useful alone:
+the backend publishes the endpoints and the frontend is what calls them.
+Install {doc}`the backend </how-to-guides/install/backend>` first, then the
+add-on for your frontend: {doc}`Volto </how-to-guides/install/frontend>` or
+{doc}`Plone Aurora </how-to-guides/install/aurora>`.
+{doc}`concepts/frontends` explains what differs between them.
 
-Volto is not optional today: Classic UI sign-in is not supported yet.
+A React frontend is not optional today: Classic UI sign-in is not supported yet.
 
 ```{image} /_static/screens/login-card.png
 :alt: A sign-in card headed "Choose how you would like to sign in", offering a GitHub button above a "Sign in with a password" button
@@ -55,7 +60,7 @@ It names the six things this package deals with, shows what a sign-in actually d
 Then, by what you came to do:
 
 - **Run something today**—{doc}`tutorials/federation-demo` starts two Plone sites in Docker and signs in to one against the other.
-- **Set it up for real**—{doc}`/how-to-guides/install/backend`, then {doc}`/how-to-guides/install/frontend`, then a recipe from {doc}`how-to-guides/providers/index`.
+- **Set it up for real**—{doc}`/how-to-guides/install/backend`, then the add-on for {doc}`Volto </how-to-guides/install/frontend>` or {doc}`Plone Aurora </how-to-guides/install/aurora>`, then a recipe from {doc}`how-to-guides/providers/index`.
 - **Write Python against it**—{doc}`reference/python-api` is the one import path, and the only one to write against.
 - **Something is broken**—{doc}`/how-to-guides/operate/troubleshoot` is organized by symptom.
 
@@ -89,14 +94,14 @@ Run two Plone sites and sign in to one against the other.
 :link: how-to-guides/index
 :link-type: doc
 
-Install the package and the frontend, configure a provider, troubleshoot a failure, migrate from another add-on, write your own driver.
+Install the package and its Volto or Aurora add-on, configure a provider, troubleshoot a failure, migrate from another add-on, write your own driver.
 ````
 
 ````{grid-item-card} 📖 Reference
 :link: reference/index
 :link-type: doc
 
-Endpoints, settings, the provider form, the frontend surface, events, claims, permissions, and the drivers that ship with the package.
+Endpoints, settings, the provider form, what each frontend add-on registers, events, claims, permissions, and the drivers that ship with the package.
 ````
 
 ````{grid-item-card} 💡 Concepts
@@ -109,8 +114,8 @@ The mental model, the threat model, and why the design works the way it does.
 ````{grid-item-card} 🎨 Storybook
 :link: https://collective.github.io/pas-plugins-identity/storybook/
 
-Every component the Volto add-on ships, rendered with its props. Built from
-this repository and published beside these pages.
+Every component the Volto add-on and the shared core ship, rendered with
+their props. Built from this repository and published beside these pages.
 ````
 `````
 
@@ -142,9 +147,9 @@ Read {doc}`concepts/layers` for what each layer buys you and what it costs.
 |---|---|
 | Plone | 6.2 |
 | Python | 3.12, 3.13, or 3.14 |
-| Frontend | Volto 19.7.0 or later, developed against 19.7.0 |
+| Frontend | Volto 19.8.0 or later, developed against 19.8.3; or Plone Aurora, developed against 1.0.0-alpha.16 |
 
-Sign-in requires the Volto frontend.
+Sign-in requires one of the two React frontends, Volto or Plone Aurora.
 Classic UI is not supported for sign-in yet; support for it is intended.
 See {doc}`reference/stability`.
 

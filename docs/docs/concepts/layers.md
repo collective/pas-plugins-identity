@@ -32,8 +32,8 @@ It shows no version beside that entry, because it is named after a package rathe
 
 ## Users as content is a profile, not a layer
 
-<!-- source: backend/src/pas/plugins/identity/profiles.zcml -->
-<!-- source: backend/src/pas/plugins/identity/core/pas/plugin.py -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/profiles.zcml -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/pas/plugin.py -->
 
 `pas.plugins.identity:default` is two profiles, and installs both.
 

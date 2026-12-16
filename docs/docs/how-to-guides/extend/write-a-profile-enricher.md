@@ -26,9 +26,9 @@ a Profile field with no code at all, it is edited in the control panel, and
 own payload, so `address.formatted` and `raw` sub-keys are already within reach.
 
 <!-- The limits below are mappable_fields and UNMAPPABLE_FIELDS in
-     backend/src/pas/plugins/identity/core/utils/propertymap.py, and
+     packages/pas-plugins-identity/src/pas/plugins/identity/core/utils/propertymap.py, and
      _field_value and sync_claims in
-     backend/src/pas/plugins/identity/core/profiles.py. -->
+     packages/pas-plugins-identity/src/pas/plugins/identity/core/profiles.py. -->
 
 The map writes any field of the site's user type, behaviors included, and it
 carries a list or a mapping to a field that accepts one. A claim that already
@@ -135,7 +135,7 @@ makes a run reproducible and is not permission to depend on each other.
 This is the rule that is easy to leave out and expensive to leave out.
 
 <!-- The package's own fence is _provider_may_write in
-     backend/src/pas/plugins/identity/core/subscribers/__init__.py. -->
+     packages/pas-plugins-identity/src/pas/plugins/identity/core/subscribers/__init__.py. -->
 
 This package never overwrites a value a user has edited since a provider wrote
 it. It decides that by remembering what it last wrote and comparing: if the
@@ -182,7 +182,7 @@ that arrive with an empty `raw`—so the check earns its place twice.
 ## Know what the payload is
 
 <!-- The id_token / userinfo branch is _claims in
-     backend/src/pas/plugins/identity/core/flows/__init__.py. -->
+     packages/pas-plugins-identity/src/pas/plugins/identity/core/flows/__init__.py. -->
 
 `claims["raw"]` is not always the same document, and an enricher that assumes
 one shape works for one provider.
@@ -206,8 +206,8 @@ so nothing downstream sees a key no provider sent.
 
 ### What a migration hands you
 
-<!-- _payload_for in backend/src/pas/plugins/identity/migration/authomatic.py
-     and _claims in backend/src/pas/plugins/identity/exportimport/authomatic.py. -->
+<!-- _payload_for in packages/pas-plugins-identity/src/pas/plugins/identity/migration/authomatic.py
+     and _claims in packages/pas-plugins-identity/src/pas/plugins/identity/exportimport/authomatic.py. -->
 
 Both authomatic paths link each identity through the plugin, which fires
 `IdentityLinked`, which runs your enricher. The payload is authomatic's own

@@ -24,7 +24,7 @@ down.
 
 ## Site-wide
 
-<!-- source: backend/src/pas/plugins/identity/core/controlpanel/interfaces.py, IIdentitySettings -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/controlpanel/interfaces.py, IIdentitySettings -->
 
 Set by the `pas.plugins.identity:core` profile.
 
@@ -32,7 +32,7 @@ Set by the `pas.plugins.identity:core` profile.
 
 | Key | Type | Default | What it does |
 |---|---|---|---|
-| `callback_url` | `TextLine` | `/login-identity` | The frontend route providers redirect back to. Matches the route the Volto add-on registers. |
+| `callback_url` | `TextLine` | `/login-identity` | The frontend route providers redirect back to. Matches the route both frontend add-ons register. |
 | `discovery_timeout` | `Int` | `10` | Seconds to wait for a discovery document. |
 
 The timeout is here rather than with the portrait one because it fails the same
@@ -62,7 +62,7 @@ one second.
 
 ## Profiles and groups
 
-<!-- source: backend/src/pas/plugins/identity/core/controlpanel/interfaces.py, IProfileSettings -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/controlpanel/interfaces.py, IProfileSettings -->
 
 Where principals are filed, which of their workflow states count, and what a
 profile must carry before its owner is let past the gate.
@@ -110,8 +110,8 @@ exempt already.
 
 ## Derived records
 
-<!-- source: backend/src/pas/plugins/identity/core/controlpanel/interfaces.py, IIdentitySettings -->
-<!-- source: backend/src/pas/plugins/identity/core/subscribers/principals.py -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/controlpanel/interfaces.py, IIdentitySettings -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/subscribers/principals.py -->
 
 The four records core reads to create users and groups. They are declared
 read-only, so the **Settings** form does not show them and a save through the
@@ -133,7 +133,7 @@ stay empty. See {doc}`user-content`.
 
 ## Server layer
 
-<!-- source: backend/src/pas/plugins/identity/server/interfaces.py, IServerSettings -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/server/interfaces.py, IServerSettings -->
 
 Present only where `pas.plugins.identity.server:default` has been applied.
 
@@ -157,7 +157,7 @@ Set `server_issuer` yourself, under **Server settings** in the OAuth clients
 control panel. See {doc}`/concepts/federation` for why it is configured rather
 than derived.
 
-<!-- source: backend/src/pas/plugins/identity/server/controlpanel/interfaces.py, IServerPanelSchema and is_issuer -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/server/controlpanel/interfaces.py, IServerPanelSchema and is_issuer -->
 
 The control panel carries five of these records: the issuer, the consent
 screen, both lifetimes and the unreleased groups. `server_clients` and
@@ -204,7 +204,7 @@ unless it names an interface that declares them.
 
 ### Fields every provider has
 
-<!-- source: backend/src/pas/plugins/identity/core/controlpanel/interfaces.py, IProviderRecords -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/controlpanel/interfaces.py, IProviderRecords -->
 
 | Key | Type | Default | What it does |
 |---|---|---|---|
@@ -232,7 +232,7 @@ Under `pas.plugins.identity.providers.<id>.config.<field>`.
 
 #### Every OAuth2 driver—`IOAuth2Settings`
 
-<!-- source: backend/src/pas/plugins/identity/core/drivers/settings.py -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/drivers/settings.py -->
 
 | Field | Type | Required | Default | Tab |
 |---|---|---|---|---|

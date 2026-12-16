@@ -137,7 +137,7 @@ Two things to notice.
 
 **The names differ on purpose.**
 Two sites in a federation do not agree on what their groups are called, which is why this is a mapping and not a name match.
-The row lives in `backend/demo/src/identitydemo/setuphandlers/rp.py`.
+The row lives in `backend/src/identitydemo/setuphandlers/rp.py`.
 
 **Being in a group at the provider is not enough.**
 Dana is in `site-editors` too, and the provider also has `foundation-members`.
@@ -239,7 +239,7 @@ Two Plone sites, one PostgreSQL holding both their databases and the provider's 
 An account, its profile fields, its avatar, and its group membership all crossed from one site to the other, and the second site decided for itself what any of it was allowed to mean.
 
 ```{important}
-Every credential in this stack is a fixed literal in `backend/demo/src/identitydemo/settings.py`, and therefore public.
+Every credential in this stack is a fixed literal in `backend/src/identitydemo/settings.py`, and therefore public.
 The `identitydemo` package is never published to PyPI, is not installed into the production image, and both of its GenericSetup profiles refuse to install unless `IDENTITY_DEMO` is set in the environment.
 ```
 

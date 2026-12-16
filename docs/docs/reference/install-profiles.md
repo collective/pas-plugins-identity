@@ -10,9 +10,9 @@ myst:
 
 # Install profiles and upgrades
 
-<!-- source: backend/src/pas/plugins/identity/profiles.zcml -->
-<!-- source: backend/src/pas/plugins/identity/server/profiles.zcml -->
-<!-- source: backend/src/pas/plugins/identity/upgrades/configure.zcml -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/profiles.zcml -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/server/profiles.zcml -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/upgrades/configure.zcml -->
 
 ## Profiles
 
@@ -37,7 +37,7 @@ It is the profile the add-ons control panel installs, and the one a policy packa
 
 ### `pas.plugins.identity:core`
 
-<!-- source: backend/src/pas/plugins/identity/profiles/core/ -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/profiles/core/ -->
 
 Authentication, without users as content:
 
@@ -53,8 +53,8 @@ See {doc}`user-content` for what the identity plugin writes there.
 
 ### `pas.plugins.identity:contenttypes`
 
-<!-- source: backend/src/pas/plugins/identity/profiles/contenttypes/ -->
-<!-- source: backend/src/pas/plugins/identity/setuphandlers/__init__.py -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/profiles/contenttypes/ -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/setuphandlers/__init__.py -->
 
 Users and groups as content:
 
@@ -116,8 +116,8 @@ object and its data exactly where it is.
 
 ## Upgrades
 
-<!-- source: backend/src/pas/plugins/identity/upgrades/configure.zcml -->
-<!-- source: backend/src/pas/plugins/identity/server/upgrades/configure.zcml -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/upgrades/configure.zcml -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/server/upgrades/configure.zcml -->
 
 `pas.plugins.identity:default` is at version 1014. `upgrades/` holds one package
 per version, each registering the steps that take a site to it, and

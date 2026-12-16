@@ -10,7 +10,7 @@ myst:
 
 # Keycloak
 
-<!-- source: backend/src/pas/plugins/identity/core/drivers/keycloak.py -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/drivers/keycloak.py -->
 
 Sign in with accounts from a Keycloak realm, and honour its groups.
 

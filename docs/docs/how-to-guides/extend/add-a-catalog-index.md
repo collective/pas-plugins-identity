@@ -11,9 +11,9 @@ myst:
 
 # Add an index to the user catalog
 
-<!-- source: backend/src/pas/plugins/identity/profiles/contenttypes/identity-catalog.xml -->
-<!-- source: backend/src/pas/plugins/identity/setuphandlers/catalogxml.py -->
-<!-- source: backend/src/pas/plugins/identity/core/indexers/profile.py -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/profiles/contenttypes/identity-catalog.xml -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/setuphandlers/catalogxml.py -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/indexers/profile.py -->
 
 The user catalog is declared in `profiles/contenttypes/identity-catalog.xml` and
 applied by the `identity-catalog` GenericSetup step. Adding an index is an edit
