@@ -16,23 +16,22 @@ export const CALLBACK_PATH = '/login-identity';
 /**
  * Where a signed-in user manages their own sign-in methods.
  *
- * `IDENTITIES_PATH` in the Volto add-on, so a link to it works on either.
+ * The account pages are `@@` paths, the convention of the CMS UI they render
+ * in, beside its `@@personal-information` and `@@personal-preferences`. The
+ * Volto add-on keeps them without the `@@`, so the backend's personal tools
+ * link here only on a site that applied its `aurora` profile.
  */
-export const IDENTITIES_PATH = '/identities';
+export const IDENTITIES_PATH = '/@@identities';
 
 /**
- * Where a user is asked which of their verified addresses stands for them.
- *
- * `CONFIRM_EMAIL_PATH` in `identity-core`, which the profile gate sends to.
+ * Where a user is asked which of their verified addresses stands for them,
+ * and where the profile gate sends them to answer. `identity-core`'s
+ * `CONFIRM_EMAIL_PATH` is the Volto add-on's.
  */
-export { CONFIRM_EMAIL_PATH } from '@plone-collective/identity-core';
+export const CONFIRM_EMAIL_PATH = '/@@confirm-email';
 
-/**
- * Where a signed-in user sees the applications they have authorized.
- *
- * `APPLICATIONS_PATH` in the Volto add-on.
- */
-export const APPLICATIONS_PATH = '/applications';
+/** Where a signed-in user sees the applications they have authorized. */
+export const APPLICATIONS_PATH = '/@@applications';
 
 /**
  * The key the root loader says whether that page has anything to show
@@ -42,10 +41,9 @@ export const APPLICATIONS_KEY = 'identityApplications';
 
 /**
  * Where the authorization server asks a user whether an application may use
- * their account: what `server_consent_url` names. `CONSENT_PATH` in the
- * Volto add-on.
+ * their account: what `server_consent_url` names on a site that runs Aurora.
  */
-export const CONSENT_PATH = '/oauth-consent';
+export const CONSENT_PATH = '/@@oauth-consent';
 
 /**
  * The authorization server's authorization endpoint: the one a user's

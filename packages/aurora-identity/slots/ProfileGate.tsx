@@ -15,7 +15,6 @@
 import { useEffect } from 'react';
 import { useLocation, useNavigate, useRouteLoaderData } from 'react-router';
 import {
-  CONFIRM_EMAIL_PATH,
   goTo,
   handedOverReturn,
   onProfile,
@@ -30,6 +29,7 @@ import {
   isHeld,
   PROFILE_KEY,
 } from '../lib/gate';
+import { CONFIRM_EMAIL_PATH } from '../lib/paths';
 
 export default function ProfileGate() {
   const root = useRouteLoaderData('root') as

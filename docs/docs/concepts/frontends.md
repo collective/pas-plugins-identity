@@ -26,7 +26,7 @@ The sign-in it offers is the same either way, because the package ships one add-
 `@plone-collective/aurora-identity`
 :   The Plone Aurora add-on.
     Sign-in: the login page, starting a sign-in with a provider, and finishing it.
-    For a signed-in user, the sign-in methods page, `/identities`, and its entry among the header's tools, the email confirmation page, the profile gate, the applications page, and the consent screen of an authorization server.
+    For a signed-in user, the sign-in methods page, `/identities` in Volto and `/@@identities` in Aurora, and its entry among the header's tools, the email confirmation page, the profile gate, the applications page, and the consent screen of an authorization server.
 
 <!-- packages/identity-core/src/index.ts, packages/aurora-identity/index.ts -->
 
@@ -129,14 +129,19 @@ A login page visited with `?choose` shows the options, whatever the second setti
 
 ## Where Aurora's other pages go
 
-A page registered at the top of Aurora's route tree renders without the site's header, and so without the user's tools that lead to it and back.
-The add-on's other pages are added under `@plone/publicui`'s layout instead, beside its search page.
+The add-on's other pages are a user's account pages, like `@plone/cmsui`'s own `@@personal-preferences`, so they are added under `@plone/cmsui`'s layout, beside its personal pages.
+That layout loads Quanta's stylesheet, which the pages need: Aurora's `IdentityUIProvider` lends the core Quanta's text field and tabs, and they are styled with Tailwind classes that only that stylesheet defines.
+A page registered at the top of Aurora's route tree would render without it.
+They follow that layout's convention too, at `@@` paths: `/@@identities`, `/@@applications`.
+The backend's user menu points at Volto's paths unless the site applies its `aurora` profile, which switches every entry to Aurora's.
 They are signed-in pages: a visitor without a session is sent to `/login`.
+The site's header still leads to them, from the user's tools.
+The CMS UI shows its toolbar only to a user who can edit, so for everybody else the pages start with a link back to the site.
 
-<!-- packages/aurora-identity/lib/routes.ts, packages/aurora-identity/routes/identities.tsx -->
+<!-- packages/aurora-identity/lib/routes.ts, packages/aurora-identity/lib/paths.ts, packages/aurora-identity/routes/identities.tsx, packages/aurora-identity/components/IdentityUI/AuroraIdentityUI.tsx, packages/aurora-identity/components/BackToSite/BackToSite.tsx, packages/pas-plugins-identity/src/pas/plugins/identity/core/frontend.py -->
 
 ```{image} /_static/screens/aurora-identities-page.png
-:alt: The sign-in methods page in Plone Aurora, inside the site's frame, listing the linked Dex identity beside a tab for email addresses, with Sign-in methods and Applications among the user's tools in the header
+:alt: The sign-in methods page in Plone Aurora, inside the CMS UI's frame with its toolbar, listing the linked Dex identity beside a tab for email addresses
 ```
 
 ## The profile gate
@@ -146,7 +151,7 @@ They decide it the same way, with the core's helpers, and hold the user differen
 
 | | Volto | Aurora |
 |---|---|---|
-| Sent to | The profile's edit form | `/complete-profile`, which names the missing fields and links to the edit form |
+| Sent to | The profile's edit form | `/@@complete-profile`, which names the missing fields and links to the edit form |
 | Told why | A toast, as it redirects | On that page |
 | The profile asked for | As an expansion of the content request Volto makes anyway | With a request of its own, on every page a signed-in user opens |
 
@@ -154,6 +159,7 @@ Aurora shows no toast that every page carries, and its edit form belongs to `@pl
 Its content request expands a fixed list an add-on cannot add to, so the profile costs one more request.
 
 The gate runs on every page that has the site's header, from the header's tools.
+The add-on's own pages are in the CMS UI's frame, without that header, so it does not run there.
 A user who completes the profile through the edit form is let go on the profile's own page, which the form saves to.
 
 <!-- packages/aurora-identity/lib/gate.ts, packages/aurora-identity/slots/ProfileGate.tsx, packages/aurora-identity/config/server.ts, packages/volto-identity/src/components/ProfileGate/ProfileGate.tsx -->
@@ -181,7 +187,7 @@ Aurora serves them itself, by passing each request on to the backend, for two re
   Aurora keeps its session in a cookie of its own, which the backend cannot read, so Aurora sends the session's token as a bearer token, on that endpoint only.
 
 A signed-out visitor reaching the authorization endpoint is sent to Plone's login challenge, which Aurora answers with its own login page, keeping the authorization request to come back to.
-The consent screen is `/oauth-consent`, in both add-ons: set `server_consent_url` to it, at the site's address.
+The consent screen is `/oauth-consent` in Volto and `/@@oauth-consent` in Aurora: set `server_consent_url` to the frontend's, at the site's address.
 
 <!-- packages/aurora-identity/lib/oauth.ts, packages/aurora-identity/routes/oauth-consent.tsx, packages/aurora-identity/routes/require-login.ts -->
 

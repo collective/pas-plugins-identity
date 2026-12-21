@@ -153,4 +153,9 @@
        .personal_tools. -->
   <subscriber handler=".personal_tools.keep_profile_condition" />
 
+  <!-- A site that runs Plone Aurora applies the aurora profile, and the
+       personal tools then link to Aurora's @@ pages. Put back after every
+       import, which would otherwise restore Volto's; see ..frontend. -->
+  <subscriber handler=".personal_tools.keep_aurora_urls" />
+
 </configure>

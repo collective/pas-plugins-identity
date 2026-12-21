@@ -255,7 +255,7 @@ export async function serveAuthorization(aurora: string): Promise<string> {
     headers,
     body: JSON.stringify({
       'pas.plugins.identity.server_issuer': aurora,
-      'pas.plugins.identity.server_consent_url': `${aurora}/oauth-consent`,
+      'pas.plugins.identity.server_consent_url': `${aurora}/@@oauth-consent`,
     }),
   });
   if (!settings.ok) {

@@ -2,7 +2,7 @@
  * What a frontend lends this package's components.
  *
  * The components here know what to draw, but not how this frontend
- * translates, links or draws an icon. Each frontend's add-on wraps them in an
+ * translates, links, draws an icon or renders a text field and tabs. Each frontend's add-on wraps them in an
  * `IdentityUIProvider` that answers those questions, and names the
  * frontend's own pages the components link to. Without one, the
  * components still work: in English, with plain links and plain icons.
@@ -11,8 +11,18 @@
 import React, { createContext, useContext } from 'react';
 import type { ComponentType, ReactNode } from 'react';
 
+import type {
+  TabListProps,
+  TabPanelProps,
+  TabProps,
+  TabsProps,
+} from 'react-aria-components';
+
 import { translateDefault } from '#i18n';
 import type { Translate } from '#i18n';
+import { Tab, TabList, TabPanel, Tabs } from '../Tabs/Tabs';
+import TextField from '../TextField/TextField';
+import type { TextFieldProps } from '../TextField/TextField';
 
 /** A link to a path inside the site. */
 export interface IdentityLinkProps {
@@ -43,6 +53,23 @@ export interface IdentityPaths {
 }
 
 /** What a frontend lends the components. */
+/**
+ * The widgets the components render, where a frontend has its own.
+ *
+ * Each takes React Aria's props, as React Aria's own and Quanta's do. The
+ * defaults are React Aria's, with the basic style `@plone/components` gave
+ * them.
+ */
+export interface IdentityComponents {
+  /** A labelled text input, as `@plone/components`' `TextField` was. */
+  TextField: ComponentType<TextFieldProps>;
+  /** The tabs, with their list, each tab and each panel. */
+  Tabs: ComponentType<TabsProps>;
+  TabList: ComponentType<TabListProps<object>>;
+  Tab: ComponentType<TabProps>;
+  TabPanel: ComponentType<TabPanelProps>;
+}
+
 export interface IdentityUI {
   /** Turn a message into text in the reader's language. */
   t: Translate;
@@ -54,6 +81,8 @@ export interface IdentityUI {
   Link: ComponentType<IdentityLinkProps>;
   icons: IdentityIcons;
   paths: IdentityPaths;
+  /** The widgets to render. */
+  components: IdentityComponents;
   /**
    * The reader's language, as a BCP 47 tag.
    *
@@ -119,6 +148,7 @@ export const defaultIdentityUI: IdentityUI = {
     passwordReset: '/passwordreset',
   },
   locale: 'en',
+  components: { TextField, Tabs, TabList, Tab, TabPanel },
 };
 
 const IdentityUIContext = createContext<IdentityUI>(defaultIdentityUI);
@@ -127,7 +157,7 @@ const IdentityUIContext = createContext<IdentityUI>(defaultIdentityUI);
  * Lend the components inside what this frontend provides.
  *
  * Anything left out keeps its default, so a frontend overrides only what it
- * has: `icons` and `paths` may be given in part, too.
+ * has: `icons`, `paths` and `components` may be given in part, too.
  *
  * @param props What to lend, and the components to lend it to.
  * @returns The provider.
@@ -138,10 +168,12 @@ export function IdentityUIProvider({
   icons,
   paths,
   locale,
+  components,
   children,
-}: Partial<Omit<IdentityUI, 'icons' | 'paths'>> & {
+}: Partial<Omit<IdentityUI, 'icons' | 'paths' | 'components'>> & {
   icons?: Partial<IdentityIcons>;
   paths?: Partial<IdentityPaths>;
+  components?: Partial<IdentityComponents>;
   children?: ReactNode;
 }) {
   const value: IdentityUI = {
@@ -149,6 +181,7 @@ export function IdentityUIProvider({
     Link: Link ?? defaultIdentityUI.Link,
     icons: { ...defaultIdentityUI.icons, ...icons },
     paths: { ...defaultIdentityUI.paths, ...paths },
+    components: { ...defaultIdentityUI.components, ...components },
     locale: locale ?? defaultIdentityUI.locale,
   };
   return (

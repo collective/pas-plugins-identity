@@ -26,7 +26,7 @@ import {
 import {
   addRouteUnder,
   AURORA_LOGIN_FILE,
-  PUBLIC_LAYOUT_FILE,
+  CMSUI_LAYOUT_FILE,
   replaceRouteFile,
 } from './lib/routes';
 import { DEFAULT_SETTINGS } from './lib/settings';
@@ -85,10 +85,10 @@ export default function install(config: ConfigType) {
     );
   }
 
-  // Inside the site's frame, with its header, so the user menu that leads
-  // here also leads back. Without publicui, at the top of the tree.
+  // Inside CMSUI's frame, beside its personal pages: its layout styles the
+  // Quanta widgets these pages render. Without cmsui, at the top of the tree.
   for (const route of USER_ROUTES) {
-    if (!addRouteUnder(config.routes ?? [], PUBLIC_LAYOUT_FILE, route)) {
+    if (!addRouteUnder(config.routes ?? [], CMSUI_LAYOUT_FILE, route)) {
       config.registerRoute(route);
     }
   }

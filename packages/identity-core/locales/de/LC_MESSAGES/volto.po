@@ -62,6 +62,11 @@ msgstr "Zurück zu Anmeldeoptionen"
 msgid "Back to the list"
 msgstr "Zurück zur Liste"
 
+#. Default: "Back to the site"
+#: components/BackLink/BackLink
+msgid "Back to the site"
+msgstr "Zurück zur Website"
+
 #. Default: "Cancel"
 #: components/ConfirmDialog/ConfirmDialog
 msgid "Cancel"

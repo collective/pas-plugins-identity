@@ -1,5 +1,5 @@
 /* The basic style of @plone/components' Tabs, which Plone Aurora
- * 1.0.0-alpha.38's @plone/components no longer has. */
+ * 1.0.0-alpha.38's @plone/components no longer has; see Tabs.tsx. */
 @layer plone-components.base {
   .react-aria-Tabs {
     display: flex;

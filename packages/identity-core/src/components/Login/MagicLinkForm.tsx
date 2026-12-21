@@ -19,7 +19,6 @@ import { Button, Container } from '@plone/components';
 import { defineMessages } from '#i18n';
 
 import { useIdentityUI } from '../IdentityUI/IdentityUI';
-import TextField from '../TextField/TextField';
 import LoginOverlay, { useDismissibleError } from './LoginOverlay';
 
 import './MagicLinkForm.css';
@@ -53,7 +52,11 @@ const MagicLinkForm: React.FC<MagicLinkFormProps> = ({
   error,
   onSend,
 }) => {
-  const { t, icons } = useIdentityUI();
+  const {
+    t,
+    icons,
+    components: { TextField },
+  } = useIdentityUI();
   const [email, setEmail] = useState('');
   const [showError, dismissError] = useDismissibleError(error);
 

@@ -2,13 +2,15 @@
  * What Aurora lends `identity-core`'s components.
  *
  * Its translations, through i18next; its router, so a link does not reload
- * the application; Quanta's icons; and its own password-reset page. The
+ * the application; Quanta's icons, text field and tabs, which CMSUI's layout
+ * styles; and its own password-reset page. The
  * stylesheet beside this maps core's tokens onto Quanta's colours.
  * @module components/IdentityUI/AuroraIdentityUI
  */
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link as RouterLink } from 'react-router';
+import { Tab, TabList, TabPanel, Tabs, TextField } from '@plone/quanta';
 import ArrowLeftSVG from '@plone/icons/svg/arrow-left.svg?react';
 import ArrowRightSVG from '@plone/icons/svg/arrow-right.svg?react';
 import BinSVG from '@plone/icons/svg/bin.svg?react';
@@ -16,6 +18,7 @@ import ChevronRightSVG from '@plone/icons/svg/chevron-right.svg?react';
 import CloseSVG from '@plone/icons/svg/close.svg?react';
 import { IdentityUIProvider } from '@plone-collective/identity-core';
 import type {
+  IdentityComponents,
   IdentityIcons,
   IdentityLinkProps,
   IdentityPaths,
@@ -46,13 +49,26 @@ const icons: IdentityIcons = {
   remove: <BinSVG aria-hidden="true" />,
 };
 
+/**
+ * Quanta's, which the add-on's pages render inside CMSUI's layout, where
+ * their Tailwind classes are styled.
+ */
+const components: Partial<IdentityComponents> = {
+  TextField,
+  Tabs,
+  TabList,
+  Tab,
+  TabPanel,
+};
+
 /** Aurora's own pages, where they are not where Volto has them. */
 const paths: Partial<IdentityPaths> = {
   passwordReset: '/reset-password',
 };
 
 /**
- * Lend the components inside Aurora's translations, router and icons.
+ * Lend the components inside Aurora's translations, router, icons and
+ * Quanta's widgets.
  *
  * @param props The components to lend them to.
  * @returns The provider.
@@ -70,6 +86,7 @@ export default function AuroraIdentityUI({
       Link={AuroraLink}
       icons={icons}
       paths={paths}
+      components={components}
     >
       {children}
     </IdentityUIProvider>

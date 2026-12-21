@@ -64,6 +64,11 @@ msgstr ""
 msgid "Back to the list"
 msgstr ""
 
+#. Default: "Back to the site"
+#: components/BackLink/BackLink
+msgid "Back to the site"
+msgstr ""
+
 #. Default: "Cancel"
 #: components/ConfirmDialog/ConfirmDialog
 msgid "Cancel"

@@ -34,19 +34,29 @@ Everything `@plone-collective/aurora-identity` adds to a Plone Aurora project.
 | `/login` | `routes/login.tsx` | Aurora's own route, given this file in place of `@plone/cmsui`'s | — |
 | `/login-identity/start/:provider` | `routes/start.ts` | Top of the route tree | — |
 | `/login-identity` | `routes/callback.tsx` | Top of the route tree | — |
-| `/identities` | `routes/identities.tsx` | Under `@plone/publicui`'s layout | signed in |
-| `/confirm-email` | `routes/confirm-email.tsx` | Under `@plone/publicui`'s layout | signed in |
-| `/complete-profile` | `routes/complete-profile.tsx` | Under `@plone/publicui`'s layout | signed in |
-| `/applications` | `routes/applications.tsx` | Under `@plone/publicui`'s layout | signed in, `server` layer |
-| `/oauth-consent` | `routes/oauth-consent.tsx` | Under `@plone/publicui`'s layout | signed in, `server` layer |
+| `/@@identities` | `routes/identities.tsx` | Under `@plone/cmsui`'s layout | signed in |
+| `/@@confirm-email` | `routes/confirm-email.tsx` | Under `@plone/cmsui`'s layout | signed in |
+| `/@@complete-profile` | `routes/complete-profile.tsx` | Under `@plone/cmsui`'s layout | signed in |
+| `/@@applications` | `routes/applications.tsx` | Under `@plone/cmsui`'s layout | signed in, `server` layer |
+| `/@@oauth-consent` | `routes/oauth-consent.tsx` | Under `@plone/cmsui`'s layout | signed in, `server` layer |
 | `/@@oauth-authorize`, `/@@oauth-token`, `/@@oauth-jwks`, `/@@oauth-userinfo`, `/.well-known/openid-configuration` | `routes/oauth.ts` | Top of the route tree | `server` layer |
 | `/acl_users/credentials_cookie_auth/require_login` | `routes/require-login.ts` | Top of the route tree | — |
 
 <!-- source: packages/aurora-identity/index.ts, packages/aurora-identity/lib/paths.ts, packages/aurora-identity/lib/gate.ts -->
 
-A route registered under `@plone/publicui`'s layout renders inside the site's
-frame, with its header. Where that layout is not installed, the route is
-registered at the top of the tree instead.
+A route registered under `@plone/cmsui`'s layout renders inside the CMS UI's
+frame, with its toolbar and Quanta's stylesheet, which styles the Quanta text
+field and tabs the add-on lends the core. Where that layout is not installed,
+the route is registered at the top of the tree instead.
+
+The CMS UI draws its toolbar only for a user who can edit the content. For
+anybody else, every account page but the consent screen starts with a link
+back to the site: to the `came_from` the page was opened with, else to the
+page of the site the browser came from, else to `/`.
+
+The backend's user menu links to these paths once the site applies the
+`pas.plugins.identity:aurora` profile. See
+{ref}`reference-install-profiles-aurora`.
 
 `/login` keeps Aurora's route and changes the file it renders. When no route
 renders `@plone/cmsui/routes/auth/login.tsx`, the add-on leaves `/login` as it is
@@ -65,8 +75,8 @@ request to come back to.
 
 | Name | Slot | Draws |
 |---|---|---|
-| `IdentityTools` | `authenticatedTools` | Links to `/identities` and, where the `server` layer is installed, to `/applications` |
-| `IdentityProfileGate` | `authenticatedTools` | Nothing. Sends a user whose profile is incomplete to `/complete-profile` |
+| `IdentityTools` | `authenticatedTools` | Links to `/@@identities` and, where the `server` layer is installed, to `/@@applications` |
+| `IdentityProfileGate` | `authenticatedTools` | Nothing. Sends a user whose profile is incomplete to `/@@complete-profile` |
 
 <!-- source: packages/aurora-identity/index.ts, packages/aurora-identity/slots/IdentityTools.tsx, packages/aurora-identity/slots/ProfileGate.tsx -->
 

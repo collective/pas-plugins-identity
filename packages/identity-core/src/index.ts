@@ -20,6 +20,8 @@ export type {
   CallbackCardProps,
   CallbackFailure,
 } from './components/Callback/CallbackCard';
+export { default as BackLink } from './components/BackLink/BackLink';
+export type { BackLinkProps } from './components/BackLink/BackLink';
 export { default as CompleteProfileCard } from './components/CompleteProfile/CompleteProfileCard';
 export type { CompleteProfileCardProps } from './components/CompleteProfile/CompleteProfileCard';
 export { default as ConfirmDialog } from './components/ConfirmDialog/ConfirmDialog';

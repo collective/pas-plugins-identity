@@ -84,7 +84,8 @@ doing so:
   `TextField`, so core builds those from `react-aria-components`, with their
   old basic CSS beside them, and never imports
   `@plone/components/src/styles/basic/*`: Aurora's published package does not
-  ship most of it.
+  ship most of it. Those are only defaults: the provider's `components` lets
+  a frontend lend its own, and Aurora lends `@plone/quanta`'s.
 - **React Aria:** the Aurora harness overrides `react-aria-components`,
   `react-aria`, `react-stately`, `@react-aria/utils`, `@react-spectrum/utils`
   and `@internationalized/date` to the ranges in
@@ -101,6 +102,16 @@ the add-on's forms cannot go. So `aurora-identity/index.ts` swaps the file
 `@plone/cmsui` registered for `/login` (`lib/routes.ts`), and warns at build
 time when that file is no longer there. Upgrading Aurora means checking that
 `AURORA_LOGIN_FILE` still names it.
+
+The add-on's account pages go under `@plone/cmsui`'s layout, whose stylesheet
+styles Quanta's widgets, at `@@` paths like the CMS UI's own
+(`aurora-identity/lib/paths.ts`). The Volto add-on keeps them without the
+`@@`. The backend's personal tools link to Volto's paths unless the site
+applies the `pas.plugins.identity:aurora` profile
+(`core/frontend.py`), so a path change on either side has to change that
+table too. The Aurora acceptance server applies it through
+`ACCEPTANCE_FRONTEND=aurora`, set by `make acceptance-backend-start` in
+`aurora/`.
 
 The Aurora version is pinned by the `configDependencies` of
 `aurora/pnpm-workspace.yaml`; upgrade with

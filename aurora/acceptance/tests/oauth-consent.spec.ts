@@ -59,7 +59,7 @@ test.describe('Authorizing an application through Aurora', () => {
     await page.goto(authorizeRequest('agreed'));
 
     // The question, in the site's own look, naming who would agree.
-    await expect(page).toHaveURL(/\/oauth-consent\?/);
+    await expect(page).toHaveURL(/\/@@oauth-consent\?/);
     await expect(
       page.getByRole('heading', {
         name: `Allow ${TEST_APP.title} to use your account?`,
@@ -99,7 +99,7 @@ test.describe('Authorizing an application through Aurora', () => {
     });
 
     // The agreement, on the user's applications page, until withdrawn.
-    await page.goto('/applications');
+    await page.goto('/@@applications');
     const row = page.locator(`[data-client="${TEST_APP.client_id}"]`);
     await expect(row).toContainText(TEST_APP.title);
     await row.getByRole('button', { name: 'Withdraw access' }).click();
@@ -133,7 +133,7 @@ test.describe('Authorizing an application through Aurora', () => {
     // only provider straight to Dex with the request kept.
     await logInAtDex(page);
 
-    await expect(page).toHaveURL(/\/oauth-consent\?/);
+    await expect(page).toHaveURL(/\/@@oauth-consent\?/);
     await expect(
       page.getByRole('heading', {
         name: `Allow ${TEST_APP.title} to use your account?`,

@@ -21,6 +21,7 @@ import type { MyProfile, ProfileEmail } from '@plone-collective/identity-core';
 import AuroraIdentityUI from '../components/IdentityUI/AuroraIdentityUI';
 import { callBackend } from '../lib/api';
 import { CONFIRM_EMAIL_PATH } from '../lib/paths';
+import BackToSite from '../components/BackToSite/BackToSite';
 
 /** What the action answers with. */
 interface ActionResult {
@@ -87,6 +88,7 @@ export default function ConfirmEmail() {
   return (
     <AuroraIdentityUI>
       <Container width="default" className="identity-confirm-email-page">
+        <BackToSite />
         <ConfirmEmailCard
           status={recorded ? 'done' : asking ? 'asking' : 'nothing'}
           emails={emails as ProfileEmail[]}

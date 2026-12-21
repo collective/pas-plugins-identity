@@ -22,7 +22,6 @@ import { Button, Container } from '@plone/components';
 import { defineMessages } from '#i18n';
 
 import { useIdentityUI } from '../IdentityUI/IdentityUI';
-import TextField from '../TextField/TextField';
 import LoginOverlay, { useDismissibleError } from './LoginOverlay';
 
 import './PasswordForm.css';
@@ -57,7 +56,13 @@ const PasswordForm: React.FC<PasswordFormProps> = ({
   error,
   onSubmit,
 }) => {
-  const { t, Link, icons, paths } = useIdentityUI();
+  const {
+    t,
+    Link,
+    icons,
+    paths,
+    components: { TextField },
+  } = useIdentityUI();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [showError, dismissError] = useDismissibleError(error);

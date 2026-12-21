@@ -14,14 +14,12 @@
  */
 import React from 'react';
 import { defineMessages } from '#i18n';
-import { Tab, TabList, TabPanel, Tabs } from 'react-aria-components';
 
 import type { Identity, LoginProvider, ProfileEmail } from '../../types';
 import { useIdentityUI } from '../IdentityUI/IdentityUI';
 import ProviderButton from '../Login/ProviderButton';
 import ProfileEmails from './ProfileEmails';
 
-import './Tabs.css';
 import './IdentitiesList.css';
 
 const messages = defineMessages({
@@ -105,7 +103,10 @@ const IdentitiesList: React.FC<IdentitiesListProps> = ({
   onPreferEmail,
   onUnlink,
 }) => {
-  const { t } = useIdentityUI();
+  const {
+    t,
+    components: { Tabs, TabList, Tab, TabPanel },
+  } = useIdentityUI();
 
   if (loading) {
     return (

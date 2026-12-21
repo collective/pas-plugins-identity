@@ -10,7 +10,7 @@ test.afterAll(() => removeProvider(SECOND_DEX.id));
 
 test.describe('Managing sign-in methods in Aurora', () => {
   test('a signed-out visitor is sent to sign in', async ({ page }) => {
-    await page.goto('/identities');
+    await page.goto('/@@identities');
 
     await expect(page).toHaveURL(/\/login/);
   });
@@ -20,17 +20,18 @@ test.describe('Managing sign-in methods in Aurora', () => {
 
     await page.getByRole('link', { name: 'Sign-in methods' }).click();
 
-    await expect(page).toHaveURL(/\/identities$/);
+    await expect(page).toHaveURL(/\/@@identities$/);
     await expect(
       page.getByRole('heading', { name: 'Sign-in methods' }),
     ).toBeVisible();
-    // The site's frame is around it: the way back out is still there.
-    await expect(page.getByRole('link', { name: 'Log out' })).toBeVisible();
+    // A member has no toolbar in the CMS UI: the page carries the way back.
+    await page.getByRole('link', { name: 'Back to the site' }).click();
+    await expect(page).toHaveURL(/\/$/);
   });
 
   test('another provider is linked, and removed again', async ({ page }) => {
     await signInWithDex(page);
-    await page.goto('/identities');
+    await page.goto('/@@identities');
 
     // The linked identities; the buttons that add one carry `data-provider`
     // too.
@@ -55,7 +56,7 @@ test.describe('Managing sign-in methods in Aurora', () => {
     await logInAtDex(page);
 
     // Back on the page, through the callback, with both identities.
-    await page.waitForURL((url) => url.pathname === '/identities');
+    await page.waitForURL((url) => url.pathname === '/@@identities');
     await expect(linked).toHaveCount(2);
 
     await second.getByRole('button', { name: 'Remove' }).click();

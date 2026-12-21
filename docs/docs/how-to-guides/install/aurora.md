@@ -78,6 +78,31 @@ Aurora also reads add-ons from the `addons` key of a `package.json`. See
 [Register an add-on](https://github.com/plone/aurora/blob/main/docs/how-to-guides/register-an-add-on.md)
 in Aurora's documentation.
 
+## Apply the backend's `aurora` profile
+
+The backend's user menu links into the frontend, and the two frontends keep
+the account pages at different paths: Volto at `/identities`, Aurora at
+`/@@identities`, beside the CMS UI's `@@personal-information`. The links are
+Volto's unless the site applies the `pas.plugins.identity:aurora` profile.
+
+Name it in your policy package's `metadata.xml`, after the add-on:
+
+```xml
+<metadata>
+  <version>1000</version>
+  <dependencies>
+    <dependency>profile-pas.plugins.identity:default</dependency>
+    <dependency>profile-pas.plugins.identity:aurora</dependency>
+  </dependencies>
+</metadata>
+```
+
+It is not offered in the add-ons control panel. On a running site, apply it
+from `portal_setup` in the Management Interface, under **Import**.
+See {ref}`reference-install-profiles-aurora`.
+
+<!-- packages/pas-plugins-identity/src/pas/plugins/identity/profiles.zcml, packages/pas-plugins-identity/src/pas/plugins/identity/core/frontend.py -->
+
 ## Verify
 
 Open `/login` on the frontend.
@@ -118,8 +143,8 @@ environment variable wins. See {ref}`reference-aurora-settings`.
 
 A site running the `server` layer needs no reverse proxy rule for the
 authorization server's endpoints: the add-on passes them on to the backend
-itself. Set the consent page, `server_consent_url`, to `/oauth-consent` at the
-site's address. See {doc}`/concepts/frontends`.
+itself. Set the consent page, `server_consent_url`, to `/@@oauth-consent` at
+the site's address. See {doc}`/concepts/frontends`.
 
 ## What the add-on registers
 
