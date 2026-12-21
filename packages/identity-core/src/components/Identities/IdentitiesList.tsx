@@ -14,18 +14,14 @@
  */
 import React from 'react';
 import { defineMessages } from '#i18n';
-import { Tabs } from '@plone/components';
-import { Tab, TabList, TabPanel } from 'react-aria-components';
-
-// `@plone/components` ships its CSS separately from its components; see the
-// note on the same import in `UserAccountPanel`.
-import '@plone/components/src/styles/basic/Tabs.css';
+import { Tab, TabList, TabPanel, Tabs } from 'react-aria-components';
 
 import type { Identity, LoginProvider, ProfileEmail } from '../../types';
 import { useIdentityUI } from '../IdentityUI/IdentityUI';
 import ProviderButton from '../Login/ProviderButton';
 import ProfileEmails from './ProfileEmails';
 
+import './Tabs.css';
 import './IdentitiesList.css';
 
 const messages = defineMessages({

@@ -16,7 +16,7 @@ server.
 
 - A Plone backend with `pas.plugins.identity` installed. The add-on renders what
   the backend serves, and does nothing without it.
-- Plone Aurora. The add-on is developed against 1.0.0-alpha.16.
+- Plone Aurora. The add-on is developed against 1.0.0-alpha.38.
 
 ## Install
 

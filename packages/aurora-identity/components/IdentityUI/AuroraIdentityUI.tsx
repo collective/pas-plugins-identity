@@ -39,11 +39,11 @@ const AuroraLink = ({ href, className, children }: IdentityLinkProps) => (
 
 /** Quanta's, the ones Aurora's own login button wears. */
 const icons: IdentityIcons = {
-  submit: <ArrowRightSVG aria-hidden="true" focusable="false" />,
-  clear: <CloseSVG aria-hidden="true" focusable="false" />,
-  back: <ArrowLeftSVG aria-hidden="true" focusable="false" />,
-  details: <ChevronRightSVG aria-hidden="true" focusable="false" />,
-  remove: <BinSVG aria-hidden="true" focusable="false" />,
+  submit: <ArrowRightSVG aria-hidden="true" />,
+  clear: <CloseSVG aria-hidden="true" />,
+  back: <ArrowLeftSVG aria-hidden="true" />,
+  details: <ChevronRightSVG aria-hidden="true" />,
+  remove: <BinSVG aria-hidden="true" />,
 };
 
 /** Aurora's own pages, where they are not where Volto has them. */

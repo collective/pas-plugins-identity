@@ -98,7 +98,7 @@ Add `@plone-collective/volto-identity` to your `package.json`.
 
 ### Plone Aurora
 
-Developed against Plone Aurora 1.0.0-alpha.16.
+Developed against Plone Aurora 1.0.0-alpha.38.
 
 Add `@plone-collective/aurora-identity` to your add-on's `dependencies`, then register it in its `registry.config.ts`, after Aurora's own add-ons:
 

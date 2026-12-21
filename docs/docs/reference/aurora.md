@@ -20,12 +20,12 @@ Everything `@plone-collective/aurora-identity` adds to a Plone Aurora project.
 | | |
 |---|---|
 | Name | `@plone-collective/aurora-identity` |
-| Developed against Plone Aurora | 1.0.0-alpha.16 |
+| Developed against Plone Aurora | 1.0.0-alpha.38 |
 | Depends on | `@plone-collective/identity-core` |
 | Peer dependencies | React 19, `react-router`, `react-aria-components`, `i18next`, `react-i18next`, `@plone/components`, `@plone/icons`, `@plone/layout`, `@plone/quanta`, `@plone/react-router`, `@plone/registry` |
 | Entry point | `index.ts`, shipped as source, the way Aurora's own add-ons are |
 
-<!-- source: packages/aurora-identity/package.json, aurora/mrs.developer.json -->
+<!-- source: packages/aurora-identity/package.json, aurora/pnpm-workspace.yaml -->
 
 ## Routes
 

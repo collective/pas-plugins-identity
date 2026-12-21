@@ -1,8 +1,4 @@
 packages:
-  - 'core/apps/aurora'
-  - 'core/packages/*'
-  - '!core/packages/volto*'
-  - '!core/packages/coresandbox'
   # The add-on and the package it shares with the Volto add-on live beside
   # this harness, not inside it: ../packages is where both frontends find
   # them.
@@ -10,34 +6,58 @@ packages:
   - '../packages/identity-core'
   # A dev-only add-on adapting Vite to that layout; see harness/vite.extend.js.
   - 'harness'
+  # The packages of a Plone Aurora checkout in `core/`, if any: see `.pnpmfile.cjs`
+  - 'core/packages/*'
+  - '!core/packages/volto*'
 
-publicHoistPattern:
-  - '*eslint*'
-  - '*prettier*'
-  - '*stylelint*'
-  - '*playwright*'
+# Plone Aurora, and its pnpm catalog, which `.pnpmfile.cjs` loads: the
+# versions of the `@plone/*` packages, React, React Router and the tools that
+# go with this release. The packages use them with `catalog:`. To upgrade:
+#
+#   pnpm add --config @plone/aurora@<version>
+#
+# Add a `catalog` here to add versions, or to change one of Plone Aurora's.
+# See https://pnpm.io/config-dependencies and https://pnpm.io/catalogs
+configDependencies:
+  '@plone/aurora': 1.0.0-alpha.38
+
+# pnpm waits a day before it installs a new release (`minimumReleaseAge`).
+# Install a Plone Aurora release, and the `@plone/*` packages that go with it,
+# as soon as it's out.
+minimumReleaseAgeExclude:
+  - '@plone/*'
 
 overrides:
-  react: ^19.2.0
-  react-dom: ^19.2.0
+  # The same overrides as Plone Aurora: one copy of React and Jotai.
+  react: ^19.2.7
+  react-dom: ^19.2.7
   jotai: ^2.12.5
-  # React Aria, the same everywhere in this harness, at the ranges of
-  # core/catalog.json. The Volto app does not override them: it holds two
+  # React Aria, the same everywhere in this harness, at the ranges of Plone
+  # Aurora's catalog. The Volto app does not override them: it holds two
   # copies of react-aria-components on purpose (#153). Until Volto's
   # @plone/components and Aurora's agree on one by themselves (#132,
   # phase 5).
-  react-aria-components: '^1.17.0'
-  react-aria: '^3.48.0'
-  react-stately: '^3.46.0'
-  '@react-aria/utils': '^3.34.0'
-  '@react-spectrum/utils': '^3.13.0'
-  '@internationalized/date': '^3.12.1'
+  react-aria-components: '^1.22.1'
+  react-aria: '^3.53.1'
+  react-stately: '^3.51.0'
+  '@react-aria/utils': '^3.34.1'
+  '@react-spectrum/utils': '^3.13.1'
+  '@internationalized/date': '^3.12.4'
   # React's types too. identity-core develops against React 18's, and
   # react-aria-components takes them as a peer, so pnpm would install it
   # twice -- once per version of the types -- and identity-core's lists would
   # find no collection from Aurora's @plone/components around them.
   '@types/react': '^19.2.0'
   '@types/react-dom': '^19.2.0'
+  # identity-core is shared with the Volto workspace, which has a Volto
+  # checkout to take `@plone/components` from with `workspace:*`. This
+  # workspace has no checkout of Plone Aurora: take Plone Aurora's release.
+  '@plone-collective/identity-core>@plone/components': 'catalog:'
+
+# Deduplicate compatible dependency versions on every install, as Plone Aurora
+# does: after an upgrade of Plone Aurora, a package that wasn't released again
+# moves to the newer versions of its dependencies, if its ranges allow them.
+autoDedupe: true
 
 allowBuilds:
   '@swc/core': true
@@ -46,8 +66,6 @@ allowBuilds:
   lightningcss-cli: true
   msgpackr-extract: true
   unrs-resolver: true
-
-# The default pnpm catalog is loaded from `core/catalog.json` using `.pnpmfile.cjs`.
-# If you want to customize the versions of the catalog, do it in there.
-# You can also add your own custom pnpm catalog using the pnpm named catalogs
-# by defining them here. See https://pnpm.io/catalogs#named-catalogs
+  # A dependency of Plone Aurora's packages, which a Plone Aurora checkout in
+  # `core/` (`make core`) installs.
+  workerd: true

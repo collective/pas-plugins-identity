@@ -80,7 +80,6 @@ export default function install(config: ConfigType) {
   // rename that file, the site keeps Aurora's page, without the providers,
   // rather than failing to start -- and says so while it is being built.
   if (!replaceRouteFile(config.routes ?? [], AURORA_LOGIN_FILE, LOGIN_FILE)) {
-    // eslint-disable-next-line no-console
     console.warn(
       `@plone-collective/aurora-identity: no route renders ${AURORA_LOGIN_FILE}, so /login is left as it is, without the identity providers.`,
     );

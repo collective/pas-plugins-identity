@@ -147,7 +147,7 @@ Read {doc}`concepts/layers` for what each layer buys you and what it costs.
 |---|---|
 | Plone | 6.2 |
 | Python | 3.12, 3.13, or 3.14 |
-| Frontend | Volto 19.8.0 or later, developed against 19.8.3; or Plone Aurora, developed against 1.0.0-alpha.16 |
+| Frontend | Volto 19.8.0 or later, developed against 19.8.3; or Plone Aurora, developed against 1.0.0-alpha.38 |
 
 Sign-in requires one of the two React frontends, Volto or Plone Aurora.
 Classic UI is not supported for sign-in yet; support for it is intended.
