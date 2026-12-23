@@ -27,13 +27,13 @@ jobs:
       - name: Setup uv
         uses: plone/meta/.github/actions/setup_uv@2.x
         with:
-          working-directory: frontend
+          working-directory: volto
 
       - name: Setup codebase
         uses: plone/meta/.github/actions/setup_frontend@2.x
         with:
           node-version: ${{ inputs.node-version }}
-          working-directory: frontend
+          working-directory: volto
 
       # Dex is the OpenID Connect provider the federated sign-in tests go
       # through. The backend shares the runner's network with it, so both the
@@ -52,19 +52,19 @@ jobs:
 
       - name: Build and start the frontend
         shell: bash
-        working-directory: frontend
+        working-directory: volto
         run: |
           nohup make acceptance-frontend-prod-start > frontend.log 2>&1 &
 
       - name: Install the browser
         shell: bash
-        working-directory: frontend
+        working-directory: volto
         run: |
           pnpm exec playwright install --with-deps chromium
 
       - name: Wait for both servers
         shell: bash
-        working-directory: frontend
+        working-directory: volto
         run: |
           # The frontend is probed as `localhost`, the host the tests browse.
           # Volto's proxy fixes the address it hands the backend on the first
@@ -76,7 +76,7 @@ jobs:
 
       - name: Run the acceptance tests
         shell: bash
-        working-directory: frontend
+        working-directory: volto
         run: |
           make ci-acceptance-test
 
@@ -93,6 +93,6 @@ jobs:
         with:
           name: acceptance-results
           path: |
-            frontend/acceptance/results
-            frontend/frontend.log
+            volto/acceptance/results
+            volto/frontend.log
           if-no-files-found: ignore

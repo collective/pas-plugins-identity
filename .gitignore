@@ -6,3 +6,7 @@ node_modules
 
 # Sphinx build output
 docs/_build/
+.*_cache
+
+# The virtual environment of the backend app and the docs
+/.venv/

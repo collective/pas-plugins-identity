@@ -30,10 +30,10 @@
 name: pas-plugins-identity-demo
 
 x-backend-build: &backend-build
-  context: ./backend
-  dockerfile: Dockerfile.demo
+  context: .
+  dockerfile: backend/Dockerfile.demo
   args:
-    - PLONE_VERSION=${PLONE_VERSION:-6.2.1}
+    - PLONE_VERSION=${PLONE_VERSION:-6.2.4}
 
 # One frontend image for both sites. They differ only in their environment
 # now: the password-form switch is read at run time through Volto's
@@ -42,7 +42,8 @@ x-backend-build: &backend-build
 x-frontend-image: &frontend-image pas-plugins-identity-demo-frontend
 
 x-frontend-build: &frontend-build
-  context: ./frontend
+  context: .
+  dockerfile: volto/Dockerfile
   args:
     - VOLTO_VERSION=${VOLTO_VERSION}
 
@@ -152,7 +153,7 @@ services:
       db:
         condition: service_healthy
     volumes:
-      - ./backend/demo/src/identitydemo/setuphandlers/idpcontent:/example-content
+      - ./backend/src/identitydemo/setuphandlers/idpcontent:/example-content
     labels:
       - traefik.enable=true
       - traefik.constraint-label=public
@@ -261,7 +262,7 @@ services:
       db:
         condition: service_healthy
     volumes:
-      - ./backend/demo/src/identitydemo/setuphandlers/rpcontent:/example-content
+      - ./backend/src/identitydemo/setuphandlers/rpcontent:/example-content
     labels:
       - traefik.enable=true
       - traefik.constraint-label=public
@@ -329,7 +330,7 @@ services:
       # exits 1 with an explanation, which `docker compose config` cannot see.
       - vol-db-data:/var/lib/postgresql
       # Read once, on first start, in filename order.
-      - ./backend/demo/postgres/create-databases.sh:/docker-entrypoint-initdb.d/10-create-databases.sh:ro
+      - ./backend/postgres/create-databases.sh:/docker-entrypoint-initdb.d/10-create-databases.sh:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U identity -d audit"]
       interval: 5s

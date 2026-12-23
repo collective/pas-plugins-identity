@@ -17,7 +17,7 @@ checklist.
 
 ## The interface
 
-<!-- source: backend/src/pas/plugins/identity/core/interfaces.py, IDriver -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/interfaces.py, IDriver -->
 
 ### Attributes
 

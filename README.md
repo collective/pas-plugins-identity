@@ -7,7 +7,8 @@
 <div align="center">
 
 [![PyPI](https://img.shields.io/pypi/v/pas.plugins.identity)](https://pypi.org/project/pas.plugins.identity/)
-[![npm](https://img.shields.io/npm/v/@plone-collective/volto-identity)](https://www.npmjs.com/package/@plone-collective/volto-identity)
+[![npm](https://img.shields.io/npm/v/@plone-collective/volto-identity?label=volto-identity)](https://www.npmjs.com/package/@plone-collective/volto-identity)
+[![npm](https://img.shields.io/npm/v/@plone-collective/aurora-identity?label=aurora-identity)](https://www.npmjs.com/package/@plone-collective/aurora-identity)
 
 [![Built with Cookieplone](https://img.shields.io/badge/built%20with-Cookieplone-0083be.svg?logo=cookiecutter)](https://github.com/plone/cookieplone-templates/)
 [![Documentation](https://img.shields.io/badge/docs-collective.github.io-0083be)](https://collective.github.io/pas-plugins-identity/)
@@ -51,15 +52,15 @@ For how this compares with `Products.membrane` — a similar problem solved a di
 
 Full documentation lives in [`docs/`](./docs) and is published at [collective.github.io/pas-plugins-identity](https://collective.github.io/pas-plugins-identity/).
 
-- **Start here:** [Install](./docs/docs/how-to-guides/install/backend.md), then [Configure a provider](./docs/docs/how-to-guides/providers/configure-a-provider.md).
+- **Start here:** [Install the backend](./docs/docs/how-to-guides/install/backend.md), then the add-on for [Volto](./docs/docs/how-to-guides/install/frontend.md) or [Plone Aurora](./docs/docs/how-to-guides/install/aurora.md), then [Configure a provider](./docs/docs/how-to-guides/providers/configure-a-provider.md).
 - **Tutorial:** [Two Plone sites, one login](./docs/docs/tutorials/federation-demo.md) — build a federation end to end.
 - **How-to guides:** [write a driver](./docs/docs/how-to-guides/extend/write-a-driver.md), [register an OAuth client](./docs/docs/how-to-guides/server/register-an-oauth-client.md), [read the audit log](./docs/docs/how-to-guides/operate/read-the-audit-log.md), [export and import principals](./docs/docs/how-to-guides/operate/export-and-import-principals.md).
-- **Concepts:** [identities](./docs/docs/concepts/identities.md), [the two layers](./docs/docs/concepts/layers.md), [users as content](./docs/docs/concepts/users-as-content.md), [secrets](./docs/docs/concepts/secrets.md), [federation](./docs/docs/concepts/federation.md).
+- **Concepts:** [identities](./docs/docs/concepts/identities.md), [the two layers](./docs/docs/concepts/layers.md), [the two frontends](./docs/docs/concepts/frontends.md), [users as content](./docs/docs/concepts/users-as-content.md), [secrets](./docs/docs/concepts/secrets.md), [federation](./docs/docs/concepts/federation.md).
 - **Reference:** [shipped drivers](./docs/docs/reference/shipped-drivers.md), [events](./docs/docs/reference/events.md), [claims](./docs/docs/reference/claims.md), [security guarantees](./docs/docs/reference/security-guarantees.md).
 
 ## Install in your project 🔧
 
-Both packages are installed separately. The backend one is enough on its own; the frontend one requires it.
+Install the backend package, then the add-on for the frontend your site runs: Volto or Plone Aurora. The backend one is enough on its own; a frontend one requires it.
 
 ### Backend
 
@@ -77,9 +78,9 @@ uv add "pas.plugins.identity[server]"
 
 Then install **pas.plugins.identity** from the add-ons control panel, and configure a provider in **Site Setup > Identity providers**.
 
-### Frontend
+### Volto
 
-Requires Volto 19.7.0 or later. The add-on is developed against 19.7.0.
+Requires Volto 19.8.0 or later. The add-on is developed against 19.8.3.
 
 Add `@plone-collective/volto-identity` to your `package.json`.
 
@@ -94,6 +95,22 @@ Add `@plone-collective/volto-identity` to your `package.json`.
 
 > [!IMPORTANT]
 > Adding the package to `dependencies` without listing it under `addons` installs the code but never registers it, so nothing is rendered.
+
+### Plone Aurora
+
+Developed against Plone Aurora 1.0.0-alpha.38.
+
+Add `@plone-collective/aurora-identity` to your add-on's `dependencies`, then register it in its `registry.config.ts`, after Aurora's own add-ons:
+
+```ts
+import { addons } from '@plone/aurora/registry.config';
+
+addons.push('@plone-collective/aurora-identity');
+
+export { addons };
+```
+
+See [Install the Aurora add-on](./docs/docs/how-to-guides/install/aurora.md).
 
 ## Quick Start 🏁
 
@@ -138,10 +155,17 @@ Add `@plone-collective/volto-identity` to your `package.json`.
     make backend-start
     ```
 
-3.  In a new shell session, start the frontend at http://localhost:3000/.
+3.  In a new shell session, start the Volto frontend at http://localhost:3000/.
 
     ```shell
-    make frontend-start
+    make volto-start
+    ```
+
+    Or, to run Plone Aurora instead, on the same port:
+
+    ```shell
+    make aurora-install
+    make aurora-start
     ```
 
 Voila! Your Plone site should be live and kicking! 🎉
@@ -177,16 +201,35 @@ Read [the tutorial](./docs/docs/tutorials/federation-demo.md) for what to click 
 
 ## Project structure 🏗️
 
-This monorepo consists of the following distinct sections:
+This monorepo follows the layout of [repoplone](https://github.com/plone/repoplone) 2.x: the packages it publishes live in `packages/`, and each app that develops them has a folder of its own.
 
-- **backend**: The Plone add-on `pas.plugins.identity`, installed with uv, plus its test suite and the demo stack's own package.
-- **frontend**: The Volto add-on `@plone-collective/volto-identity`, plus its Storybook stories.
+```
+pas-plugins-identity/
+├── packages/
+│   ├── pas-plugins-identity/  # The Plone add-on pas.plugins.identity, and its tests
+│   ├── identity-core/         # What the two frontend add-ons share
+│   ├── volto-identity/        # The Volto add-on @plone-collective/volto-identity, and its stories
+│   └── aurora-identity/       # The Plone Aurora add-on @plone-collective/aurora-identity
+├── backend/                   # The backend app: installs the add-on, and the federation demo
+├── volto/                     # The Volto app: develops the Volto add-on, and its acceptance tests
+├── aurora/                    # The Aurora app: develops the Aurora add-on, and its acceptance tests
+├── docs/                      # The documentation, built with the backend app's environment
+└── repository.toml            # The apps, the packages, and how they are released
+```
+
+- **packages/pas-plugins-identity**: The Plone add-on `pas.plugins.identity`, with its test suite.
+- **packages/identity-core**: `@plone-collective/identity-core`, what the Volto and Aurora add-ons share: the REST payload types, the endpoint table, the framework-free helpers and the shared components. A lint rule keeps Volto and Aurora out of it.
+- **packages/volto-identity**: The Volto add-on `@plone-collective/volto-identity`, with its Storybook stories.
+- **packages/aurora-identity**: The Plone Aurora add-on `@plone-collective/aurora-identity`.
+- **backend**: The Plone app the add-on is developed in. It installs the add-on, from `packages/`, and `identitydemo`, the federation demo's own package, in the virtual environment at the root of the repository, `.venv`.
+- **volto**: The Volto app the Volto add-on is developed in, with its Playwright acceptance tests.
+- **aurora**: The Plone Aurora app the Aurora add-on is developed in, with its Playwright acceptance tests. `make install` leaves it out; `make aurora-install` installs it.
 - **docs**: The Sphinx and MyST documentation published at [collective.github.io/pas-plugins-identity](https://collective.github.io/pas-plugins-identity/).
 
 ### Why this structure? 🤔
 
 - Both halves of the add-on live together, so a change to a REST API payload and the change to the component that reads it are one commit.
-- GitHub Workflows are triggered per section, so a documentation change does not rebuild the frontend (refer to .github/workflows).
+- GitHub Workflows are triggered per app, from the folders `repository.toml` gives each, so a documentation change does not rebuild the frontend (refer to .github/workflows).
 - The documentation is built from the same checkout as the code it describes, so a reference page and the source it documents cannot drift between repositories.
 
 ## Code quality assurance 🧐
@@ -207,13 +250,13 @@ make format
 
 | Section | Tool | Description | Configuration |
 | --- | --- | --- | --- |
-| backend | Ruff | Python code formatting, imports sorting  | [`backend/pyproject.toml`](./backend/pyproject.toml) |
+| backend | Ruff | Python code formatting, imports sorting  | [`packages/pas-plugins-identity/pyproject.toml`](./packages/pas-plugins-identity/pyproject.toml) |
 | backend | `zpretty` | XML and ZCML formatting  | -- |
-| frontend | ESLint | Fixes most common frontend issues | [`frontend/.eslintrc.js`](./frontend/.eslintrc.js) |
-| frontend | prettier | Format JS and Typescript code  | [`frontend/.prettierrc`](./frontend/.prettierrc) |
-| frontend | Stylelint | Format Styles (css, less, sass)  | [`frontend/.stylelintrc`](./frontend/.stylelintrc) |
+| volto | ESLint | Fixes most common frontend issues | [`volto/.eslintrc.js`](./volto/.eslintrc.js) |
+| volto | prettier | Format JS and Typescript code  | [`.prettierrc`](./.prettierrc) |
+| volto | Stylelint | Format Styles (css, less, sass)  | [`volto/.stylelintrc`](./volto/.stylelintrc) |
 
-Formatters can also be run within the `backend` or `frontend` folders.
+Formatters can also be run within the `backend` or `volto` folders, which format the packages they install.
 
 ### Linting the codebase
 
@@ -225,36 +268,44 @@ make lint
 
 | Section | Tool | Description | Configuration |
 | --- | --- | --- | --- |
-| backend | Ruff | Checks code formatting, imports sorting  | [`backend/pyproject.toml`](./backend/pyproject.toml) |
+| backend | Ruff | Checks code formatting, imports sorting  | [`packages/pas-plugins-identity/pyproject.toml`](./packages/pas-plugins-identity/pyproject.toml) |
 | backend | Pyroma | Checks Python package metadata  | -- |
 | backend | check-python-versions | Checks Python version information  | -- |
 | backend | `zpretty` | Checks XML and ZCML formatting  | -- |
-| frontend | ESLint | Checks JS / Typescript lint | [`frontend/.eslintrc.js`](./frontend/.eslintrc.js) |
-| frontend | prettier | Check JS / Typescript formatting  | [`frontend/.prettierrc`](./frontend/.prettierrc) |
-| frontend | Stylelint | Check Styles (css, less, sass) formatting  | [`frontend/.stylelintrc`](./frontend/.stylelintrc) |
+| volto | ESLint | Checks JS / Typescript lint | [`volto/.eslintrc.js`](./volto/.eslintrc.js) |
+| volto | prettier | Check JS / Typescript formatting  | [`.prettierrc`](./.prettierrc) |
+| volto | Stylelint | Check Styles (css, less, sass) formatting  | [`volto/.stylelintrc`](./volto/.stylelintrc) |
 
-Linters can be run individually within the `backend` or `frontend` folders.
+Linters can be run individually within the `backend` or `volto` folders.
+
+The Aurora add-on has its own: `make aurora-lint` runs ESLint, `tsc`, prettier and Stylelint, configured in `aurora/`.
 
 The backend also enforces its own layering. `make check-imports`, from `backend/`, runs [import-linter](https://import-linter.readthedocs.io/) contracts asserting that core never imports the optional server layer, so the no-extras install stays a tested configuration rather than a claim.
 
 ## Internationalization 🌐
 
-Generate translation files for Plone and Volto with ease:
+Generate translation files for Plone, the Volto add-on and the shared core with ease:
 
 ```shell
 make i18n
 ```
 
+The Aurora add-on's catalogues are generated from the shared core's, by `pnpm i18n` in `aurora/`.
+
 ## Packages 📦
 
-This repository holds two packages, released separately and each under its own license.
+This repository holds four packages, released together and each under its own license.
 
 | Package | Location | Registry | License |
 | ------- | -------- | -------- | ------- |
-| `pas.plugins.identity` | [backend/](./backend/) | [PyPI](https://pypi.org/project/pas.plugins.identity/) | GPL-2.0-only |
-| `@plone-collective/volto-identity` | [frontend/](./frontend/) | [npm](https://www.npmjs.com/package/@plone-collective/volto-identity) | MIT |
+| `pas.plugins.identity` | [packages/pas-plugins-identity/](./packages/pas-plugins-identity/) | [PyPI](https://pypi.org/project/pas.plugins.identity/) | GPL-2.0-only |
+| `@plone-collective/identity-core` | [packages/identity-core/](./packages/identity-core/) | [npm](https://www.npmjs.com/package/@plone-collective/identity-core) | MIT |
+| `@plone-collective/volto-identity` | [packages/volto-identity/](./packages/volto-identity/) | [npm](https://www.npmjs.com/package/@plone-collective/volto-identity) | MIT |
+| `@plone-collective/aurora-identity` | [packages/aurora-identity/](./packages/aurora-identity/) | [npm](https://www.npmjs.com/package/@plone-collective/aurora-identity) | MIT |
 
-The backend package is usable on its own: it needs no frontend to authenticate a user against an external provider, link an identity, or serve any of it over the REST API. The frontend package requires the backend, because everything it renders comes from what the backend serves.
+The backend package is usable on its own: it needs no frontend to authenticate a user against an external provider, link an identity, or serve any of it over the REST API. The frontend packages require the backend, because everything they render comes from what the backend serves. A site installs one of them, for the frontend it runs, and `identity-core` comes with it.
+
+All four are published from GitHub Actions with trusted publishing, when a release is published; see [Releasing](./docs/docs/contributing.md#releasing).
 
 ## Credits and acknowledgements 🙏
 

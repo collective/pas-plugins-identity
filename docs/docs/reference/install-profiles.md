@@ -10,9 +10,9 @@ myst:
 
 # Install profiles and upgrades
 
-<!-- source: backend/src/pas/plugins/identity/profiles.zcml -->
-<!-- source: backend/src/pas/plugins/identity/server/profiles.zcml -->
-<!-- source: backend/src/pas/plugins/identity/upgrades/configure.zcml -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/profiles.zcml -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/server/profiles.zcml -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/upgrades/configure.zcml -->
 
 ## Profiles
 
@@ -22,6 +22,7 @@ myst:
 | `pas.plugins.identity:core` | Authentication | 1000 | `plone.restapi:default` | No |
 | `pas.plugins.identity:contenttypes` | Users and groups as content | 1000 | `core`, `plone.app.dexterity:default` | No |
 | `pas.plugins.identity:rebuild-catalog` | Rebuild the user catalog |—| `contenttypes` | No |
+| `pas.plugins.identity:aurora` | Plone Aurora | 1000 | `core` | No |
 | `pas.plugins.identity:initial` | Example content |—| `contenttypes` | No |
 | `pas.plugins.identity:uninstall` | Uninstall |—|—| No |
 | `pas.plugins.identity.server:default` | Authorization server | 1002 | `default` | Yes |
@@ -37,7 +38,7 @@ It is the profile the add-ons control panel installs, and the one a policy packa
 
 ### `pas.plugins.identity:core`
 
-<!-- source: backend/src/pas/plugins/identity/profiles/core/ -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/profiles/core/ -->
 
 Authentication, without users as content:
 
@@ -51,10 +52,35 @@ Authentication, without users as content:
 A site with this profile alone keeps its users in `source_users` and `mutable_properties`.
 See {doc}`user-content` for what the identity plugin writes there.
 
+(reference-install-profiles-aurora)=
+
+### `pas.plugins.identity:aurora`
+
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/frontend.py -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/subscribers/personal_tools.py -->
+
+For a site that runs Plone Aurora. Holds no files of its own: while it is
+applied, the `personal_tools` actions link to Aurora's pages.
+
+| Action | Without the profile | With it |
+|---|---|---|
+| `profile` | `/personal-information` | `/@@personal-information` |
+| `preferences` | `preferences` | `/@@personal-preferences` |
+| `identities` | `/identities` | `/@@identities` |
+| `applications`, `server` layer | `/applications` | `/@@applications` |
+| `plone_setup` | `/controlpanel` | `/@@controlpanel` |
+
+`identity_profile` answers Aurora's `@@personal-information` on a site without
+users as content.
+
+The URLs are set again after every profile import, because an actions import
+from `core`, from the `server` profile or from `plone.volto` writes Volto's
+paths back. Uninstalling the add-on forgets the profile.
+
 ### `pas.plugins.identity:contenttypes`
 
-<!-- source: backend/src/pas/plugins/identity/profiles/contenttypes/ -->
-<!-- source: backend/src/pas/plugins/identity/setuphandlers/__init__.py -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/profiles/contenttypes/ -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/setuphandlers/__init__.py -->
 
 Users and groups as content:
 
@@ -116,8 +142,8 @@ object and its data exactly where it is.
 
 ## Upgrades
 
-<!-- source: backend/src/pas/plugins/identity/upgrades/configure.zcml -->
-<!-- source: backend/src/pas/plugins/identity/server/upgrades/configure.zcml -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/upgrades/configure.zcml -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/server/upgrades/configure.zcml -->
 
 `pas.plugins.identity:default` is at version 1014. `upgrades/` holds one package
 per version, each registering the steps that take a site to it, and

@@ -1,0 +1,63 @@
+{
+  "name": "@plone-collective/aurora-identity-dev",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Development harness running Plone Aurora with @plone-collective/aurora-identity",
+  "author": "Érico Andrei",
+  "license": "MIT",
+  "type": "module",
+  "keywords": [
+    "aurora",
+    "plone",
+    "react"
+  ],
+  "scripts": {
+    "preinstall": "npx only-allow pnpm",
+    "dev": "react-router dev",
+    "start": "react-router dev",
+    "build": "react-router build",
+    "start:prod": "node server.js ./build/server/index.js",
+    "typecheck": "react-router typegen && tsc && pnpm --filter @plone-collective/aurora-identity typecheck",
+    "i18n": "pnpm --filter @plone-collective/aurora-identity i18n",
+    "test": "pnpm --filter @plone-collective/aurora-identity exec vitest",
+    "lint": "cd .. && aurora/node_modules/.bin/eslint --config aurora/eslint.config.mjs --max-warnings=0 'packages/aurora-identity/**/*.{js,jsx,ts,tsx}'",
+    "lint:fix": "cd .. && aurora/node_modules/.bin/eslint --config aurora/eslint.config.mjs --fix 'packages/aurora-identity/**/*.{js,jsx,ts,tsx}'",
+    "prettier": "prettier --check '../packages/aurora-identity/**/*.{js,jsx,ts,tsx}'",
+    "prettier:fix": "prettier --write '../packages/aurora-identity/**/*.{js,jsx,ts,tsx}'",
+    "stylelint": "stylelint '../packages/aurora-identity/**/*.{css,scss,less}' '!../packages/aurora-identity/node_modules/**' --allow-empty-input",
+    "stylelint:fix": "stylelint '../packages/aurora-identity/**/*.{css,scss,less}' '!../packages/aurora-identity/node_modules/**' --fix --allow-empty-input",
+    "acceptance-test": "playwright test --config=acceptance/playwright.config.ts",
+    "acceptance-provider": "node acceptance/provider.mjs"
+  },
+  "dependencies": {
+    "@plone-collective/aurora-identity": "workspace:*",
+    "@plone/aurora": "catalog:",
+    "aurora-identity-harness": "workspace:*",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-router": "catalog:"
+  },
+  "devDependencies": {
+    "@playwright/test": "catalog:",
+    "@plone/react-router": "catalog:",
+    "@react-router/dev": "catalog:",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "eslint": "catalog:",
+    "eslint-config-prettier": "catalog:",
+    "eslint-plugin-jsx-a11y": "catalog:",
+    "eslint-plugin-react": "catalog:",
+    "eslint-plugin-react-hooks": "catalog:",
+    "globals": "catalog:",
+    "playwright": "catalog:",
+    "prettier": "catalog:",
+    "stylelint": "catalog:",
+    "stylelint-config-idiomatic-order": "catalog:",
+    "stylelint-prettier": "catalog:",
+    "typescript": "catalog:",
+    "typescript-eslint": "catalog:",
+    "vite": "catalog:"
+  },
+  "packageManager": "pnpm@12.14.0"
+}

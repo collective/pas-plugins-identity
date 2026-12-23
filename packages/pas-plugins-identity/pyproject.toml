@@ -1,0 +1,388 @@
+[project]
+name = "pas.plugins.identity"
+dynamic = ["version"]
+description = "Multi-provider external authentication for Plone, with identity linking"
+readme = "README.md"
+license = "GPL-2.0-only"
+requires-python = ">=3.12"
+authors = [
+    { name = "Érico Andrei", email = "ericof@plone.org" },
+]
+keywords = [
+    "CMS",
+    "Plone",
+    "Python",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Web Environment",
+    "Framework :: Plone",
+    "Framework :: Plone :: 6.2",
+    "Framework :: Plone :: Addon",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+dependencies = [
+    # The OAuth client: core/flows imports authlib.integrations.requests_client
+    # at module scope. Its ``authlib.jose`` half is deprecated in favour of
+    # joserfc and goes away at 2.0.0, so nothing here reads a token with it any
+    # more -- but the client is not deprecated and is what carries every
+    # request.
+    "Authlib>=1.3",
+    # JWTs: minting, verifying and the key ring. It arrives through Authlib
+    # today, which is exactly why it is declared -- what this package imports
+    # directly must not depend on another package's dependency graph.
+    "joserfc>=1.0",
+    # Provider icons are SVG, which is XML, and an operator pastes them in.
+    # core/svg parses one before storing it, and the entity-expansion attacks
+    # against an XML parser are older than the scripting ones. Declared rather
+    # than relied on: it arrives today through another package's graph, and
+    # what we import directly should not depend on that staying put -- which
+    # is exactly what a fresh demo image caught, refusing to start on a
+    # missing module.
+    "defusedxml",
+    "Products.CMFPlone",
+    "plone.api",
+    # Users and groups are Dexterity content, on every site that installs
+    # this. It was an extra while that was a choice a site made; it is not a
+    # choice any more, and Plone ships p.a.dexterity anyway -- declaring it is
+    # honesty about what this imports, not a new install burden.
+    "plone.app.dexterity",
+    # exportimport/cli.py imports plone.exportimport.utils.cli, so that the
+    # identity-* console scripts take the same zope.conf and site arguments
+    # as plone-exporter and plone-importer. It ships with Plone 6.1+, so this
+    # is honesty about a direct import rather than a new install burden.
+    "plone.exportimport",
+    "plone.restapi",
+    # core/flows imports authlib.integrations.requests_client at module scope,
+    # and Authlib does not pull requests in on its own. Today it arrives anyway
+    # via Products.CMFPlone (plone.app.event, plone.app.portlets and
+    # plone.cachepurging each require it unconditionally), so this is declared
+    # for honesty rather than to fix a live breakage: what we import directly
+    # should not depend on another package's dependency graph staying put.
+    "requests",
+]
+
+[project.optional-dependencies]
+server = [
+    "cryptography>=42",
+]
+# Authentication records in a relational database. SQLAlchemy and
+# zope.sqlalchemy are the integration; psycopg2 is the PostgreSQL driver.
+#
+# psycopg2 rather than psycopg 3, which was here first. RelStorage uses
+# psycopg2, and the Plone container images ship it for that reason, so asking
+# for psycopg 3 as well put two PostgreSQL drivers in every image that runs
+# both -- one compiled dependency more, and two connection URL spellings for
+# whoever writes the DSN.
+#
+# SQLite needs no driver at all, being in the standard library, which is what
+# makes it the one the test suite uses.
+sql = [
+    "SQLAlchemy>=2.0",
+    "zope.sqlalchemy>=3.1",
+    "psycopg2-binary>=2.9",
+]
+test = [
+    "collective.MockMailHost",
+    "Products.PrintingMailHost",
+    # Migration fixtures. Test-only, and deliberately real rather than
+    # synthesized: a fixture that encodes our reading of their storage would
+    # pass while the migration was wrong about it.
+    "pas.plugins.authomatic>=3.1.0",
+    "pas.plugins.oidc>=2.0.0",
+    "plone.volto",
+    "horse-with-no-namespace",
+    "import-linter",
+    "plone.app.testing",
+    "plone.restapi[test]",
+    "pytest",
+    "pytest-cov",
+    "pytest-docker",
+    "pytest-plone>=1.1.0",
+    "requests",
+    # The audit sink for a relational database is tested against SQLite, so
+    # the suite needs these even though no test needs PostgreSQL. Spelled out
+    # rather than as a self-referencing ``[sql]`` extra, and psycopg left out:
+    # a compiled driver nothing in the suite connects with is a slow install
+    # in every CI job for no test.
+    "SQLAlchemy>=2.0",
+    "zope.sqlalchemy>=3.1",
+]
+
+[project.scripts]
+identity-exporter = "pas.plugins.identity.exportimport.cli:exporter_cli"
+identity-importer = "pas.plugins.identity.exportimport.cli:importer_cli"
+
+[project.urls]
+Homepage = "https://github.com/collective/pas-plugins-identity"
+Documentation = "https://collective.github.io/pas-plugins-identity/"
+Changelog = "https://github.com/collective/pas-plugins-identity/blob/main/packages/pas-plugins-identity/CHANGELOG.md"
+PyPI = "https://pypi.org/project/pas.plugins.identity"
+Source = "https://github.com/collective/pas-plugins-identity"
+Tracker = "https://github.com/collective/pas-plugins-identity/issues"
+
+
+[project.entry-points."plone.autoinclude.plugin"]
+target = "plone"
+
+[tool.uv]
+managed = false
+
+[tool.hatch.version]
+path = "src/pas/plugins/identity/__init__.py"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build]
+strict-naming = true
+
+# The sdist is the package and its tests, not the working copy: the
+# bobtemplates marker file means nothing once unpacked somewhere else.
+[tool.hatch.build.targets.sdist]
+exclude = [
+  "/bobtemplate.cfg",
+  # These import `identitydemo`, the federation demo in the repository's
+  # `backend` app, which is never published: shipping them would be shipping
+  # a module that cannot import.
+  "/tests/demo",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pas"]
+
+[tool.towncrier]
+directory = "news/"
+filename = "CHANGELOG.md"
+start_string = "<!-- towncrier release notes start -->\n"
+title_format = "## {version} ({project_date})"
+template = "news/.changelog_template.jinja"
+issue_format = "[#{issue}](https://github.com/collective/pas-plugins-identity/issues/{issue})"
+underlines = ["", "", ""]
+
+[[tool.towncrier.type]]
+directory = "breaking"
+name = "Breaking"
+showcontent = true
+
+[[tool.towncrier.type]]
+directory = "feature"
+name = "Feature"
+showcontent = true
+
+[[tool.towncrier.type]]
+directory = "bugfix"
+name = "Bugfix"
+showcontent = true
+
+[[tool.towncrier.type]]
+directory = "internal"
+name = "Internal"
+showcontent = true
+
+[[tool.towncrier.type]]
+directory = "documentation"
+name = "Documentation"
+showcontent = true
+
+[[tool.towncrier.type]]
+directory = "tests"
+name = "Tests"
+showcontent = true
+
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+fix = true
+lint.select = [
+    # flake8-2020
+    "YTT",
+    # flake8-bandit
+    "S",
+    # flake8-bugbear
+    "B",
+    # flake8-builtins
+    "A",
+    # flake8-comprehensions
+    "C4",
+    # flake8-debugger
+    "T10",
+    # flake8-simplify
+    "SIM",
+    # mccabe
+    "C90",
+    # pycodestyle
+    "E", "W",
+    # pyflakes
+    "F",
+    # pygrep-hooks
+    "PGH",
+    # pyupgrade
+    "UP",
+    # ruff
+    "RUF",
+]
+lint.ignore = [
+    # DoNotAssignLambda
+    "E731",
+]
+
+[tool.ruff.lint.isort]
+case-sensitive = false
+no-sections = true
+force-single-line = true
+from-first = true
+lines-after-imports = 2
+lines-between-types = 1
+order-by-type = false
+
+[tool.ruff.format]
+preview = true
+
+[tool.ruff.lint.per-file-ignores]
+# S105/S106: test fixtures carry obviously-fake provider secrets.
+"tests/*" = ["E501", "RUF001", "S101", "S105", "S106"]
+# ``id`` and ``title`` are the constructor signature Zope factories expect.
+"src/pas/plugins/identity/core/pas/plugin.py" = ["A002"]
+# A002: ``object`` is CMFCore's parameter name for the indexing methods we
+# override. Renaming it would break every keyword caller in Zope.
+"src/pas/plugins/identity/core/catalog.py" = ["A002"]
+# A002: ``id``, ``login`` and friends are the IUserEnumerationPlugin
+# signature, and ``id``/``title`` the Zope factory signature.
+"src/pas/plugins/identity/core/pas/profile.py" = ["A002"]
+# A002: ``id``/``title`` are the Zope factory signature here too.
+"src/pas/plugins/identity/server/pas.py" = ["A002"]
+"src/pas/plugins/identity/server/utils/session.py" = ["A002"]
+# A002: ``id`` is the IUserEnumerationPlugin and IGroupEnumerationPlugin
+# signature. PAS calls these by keyword, so the name is the contract.
+"tests/core/pas/stubs.py" = ["A002"]
+# S311: the churn sequences are randomized for coverage of orderings, not
+# for unpredictability; the seeds are fixed precisely so they repeat.
+"tests/core/indexers/test_churn.py" = ["S311"]
+
+[tool.check-manifest]
+ignore = [
+    ".editorconfig",
+    ".flake8",
+    "dependabot.yml",
+    "mx.ini",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "docker: needs the compose stack in tests/docker-compose.yml.",
+    "no_profile_container: start without a Profile container, for the tests that create one.",
+]
+# Both principal types are versionable, so every save runs CMFEditions'
+# modifier conditions -- and one of those conditions is a TALES expression
+# shipped by CMFEditions that calls a method Plone has deprecated. Nothing
+# here can fix it at either end, and left alone it buried 45 real warnings
+# under 15,000 copies of this one. Remove when CMFEditions stops asking.
+filterwarnings = [
+    "ignore:Use method is_structural_folder from @@plone_context_state instead:DeprecationWarning",
+]
+
+[tool.coverage.run]
+source_pkgs = ["pas.plugins.identity", "tests"]
+branch = true
+parallel = true
+omit = [
+  "src/pas/plugins/identity/locales/*.py",
+]
+
+# Branch coverage, enforced rather than reported. An authentication plugin
+# has no line that is fine to leave unexercised, and the cheapest moment to
+# cover one is when it is written -- that is still the standard this package
+# holds itself to, and 100 is still the target.
+#
+# The floor was 95 while the gap was closed (Érico's call, 2026-08-31), and is
+# 97 as of 2026-09-04. Two numbers matter to whoever raises it further, both
+# measured rather than estimated -- re-measure with `pytest --cov` for the
+# first and `make test-coverage` for the second, and do not update these from
+# either one alone:
+#
+#   full suite, 2712 tests   99.16%   125 statements uncovered
+#   `make test`, 2674 tests  97.57%   499 statements uncovered
+#
+# The difference is not untested code. 374 of those statements are covered by
+# the `docker`-marked tests, which `make test-coverage` does not run because
+# they need containers and an image built from this tree. So the real
+# outstanding surface is 125 statements.
+#
+# 97 rather than 97.5: this gates the container-free job, so the floor has to
+# leave room for the measurement it actually runs against. Setting it flush
+# with 97.57 would fail an unrelated pull request over a single uncovered
+# line, which is how a ratchet stops being one and starts being lowered
+# again. It is emphatically not a declaration that the remaining 125 are
+# acceptable -- 100 is still the target, and an authentication plugin has no
+# line that is fine to leave unexercised.
+#
+# Raise this as the gap closes. It is a ratchet, not a setting.
+[tool.coverage.report]
+fail_under = 97
+show_missing = true
+skip_covered = true
+
+# The hard layer boundary. ``core`` is what ``pip install
+# pas.plugins.identity`` gives you with no extras, so it must never reach into
+# the one layer that may not be installed. There used to be two optional
+# layers and a second contract keeping them apart; ``content`` is core now,
+# and what is left is the boundary that still means something -- cryptography
+# is a compiled dependency, and a site that is not an authorization server
+# should not have to carry it.
+[tool.importlinter]
+root_packages = ["pas.plugins.identity"]
+
+[[tool.importlinter.contracts]]
+name = "Core never imports the server layer"
+type = "forbidden"
+source_modules = ["pas.plugins.identity.core"]
+forbidden_modules = ["pas.plugins.identity.server"]
+
+# The same boundary for the SQL layer, and for the same reason: a site that
+# installs no extra must not be carrying SQLAlchemy, and the only way to keep
+# that true is to have CI fail when core reaches for it.
+[[tool.importlinter.contracts]]
+name = "Core never imports the SQL layer"
+type = "forbidden"
+source_modules = ["pas.plugins.identity.core"]
+forbidden_modules = ["pas.plugins.identity.sql"]
+
+# exportimport is a leaf: it reads core and writes through it, and nothing in
+# the add-on's request path may depend on it. A tool that moves accounts in
+# bulk should be reachable from a console script and from nowhere a browser
+# can get to.
+[[tool.importlinter.contracts]]
+name = "Nothing imports the exportimport layer"
+type = "forbidden"
+source_modules = [
+    "pas.plugins.identity.core",
+    "pas.plugins.identity.server",
+    "pas.plugins.identity.migration",
+]
+forbidden_modules = ["pas.plugins.identity.exportimport"]
+
+# api is a leaf for a stronger reason than exportimport is: it spans every
+# layer, so anything here importing it would reach the optional ones
+# transitively and put cryptography back into a no-extras install -- which is
+# exactly what the first two contracts exist to prevent. The façade depends on
+# the package; the package must never depend on the façade.
+#
+# This is also how plone.api behaves: nothing in Plone core imports it.
+[[tool.importlinter.contracts]]
+name = "Nothing imports the api layer"
+type = "forbidden"
+source_modules = [
+    "pas.plugins.identity.core",
+    "pas.plugins.identity.server",
+    "pas.plugins.identity.sql",
+    "pas.plugins.identity.migration",
+    "pas.plugins.identity.exportimport",
+]
+forbidden_modules = ["pas.plugins.identity.api"]

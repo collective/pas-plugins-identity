@@ -3,14 +3,15 @@ myst:
   html_meta:
     "description": "Add the volto-identity add-on to a Volto project so users can sign in."
     "property=og:description": "Add the volto-identity add-on to a Volto project so users can sign in."
-    "property=og:title": "Install the frontend"
+    "property=og:title": "Install the Volto add-on"
 ---
 
 (how-to-install-the-frontend)=
 
-# Install the frontend
+# Install the Volto add-on
 
 Add `@plone-collective/volto-identity` to a Volto project.
+For a Plone Aurora project, see {doc}`aurora` instead.
 
 Without it the backend is installed and nobody can sign in: every sign-in route this package uses is registered by the frontend add-on.
 
@@ -20,18 +21,18 @@ Do {doc}`/how-to-guides/install/backend` first.
 
 | | |
 |---|---|
-| Volto | 19.7.0 or later, developed against 19.7.0 |
+| Volto | 19.8.0 or later, developed against 19.8.3 |
 | React | 18 |
 | Also needs | `react-redux` 8, `react-router-dom` 5, `@plone/components` |
 
 ## Add the add-on
 
 A [cookieplone](https://github.com/plone/cookieplone) project has an add-on
-package of its own under `frontend/packages/`, and that package is where a
+package of its own under `packages/`, and that package is where a
 project's add-ons are declared. Volto loads it from `volto.config.js`, and
 everything it names comes with it—so `volto.config.js` is not edited here.
 
-1. Edit `frontend/packages/<your-addon>/package.json`, naming
+1. Edit `packages/<your-addon>/package.json`, naming
    `@plone-collective/volto-identity` in **both** keys:
 
    ```json

@@ -26,7 +26,7 @@ To get a site running, work through {doc}`install/index` and then {doc}`provider
 :link: install/index
 :link-type: doc
 
-Install the backend and the frontend, and upgrade an existing site.
+Install the backend and the add-on for Volto or Plone Aurora, and upgrade an existing site.
 ````
 
 ````{grid-item-card} 🔑 Sign in with a provider

@@ -13,9 +13,9 @@ myst:
 The eleven permissions the package declares, and who holds them after a default
 install.
 
-<!-- source: backend/src/pas/plugins/identity/permissions.zcml -->
-<!-- source: backend/src/pas/plugins/identity/profiles/core/rolemap.xml -->
-<!-- source: backend/src/pas/plugins/identity/profiles/contenttypes/rolemap.xml -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/permissions.zcml -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/profiles/core/rolemap.xml -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/profiles/contenttypes/rolemap.xml -->
 
 | Permission id | Title | Roles site-wide |
 |---|---|---|
@@ -117,8 +117,8 @@ each other without publishing everybody's email address.
 
 ### Account details are their own permission
 
-<!-- source: backend/src/pas/plugins/identity/core/contents/profile.py -->
-<!-- source: backend/src/pas/plugins/identity/core/behaviors/membership.py -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/contents/profile.py -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/behaviors/membership.py -->
 
 `content.viewaccount`, titled **View Account Details**, guards `login` and
 `group_ids` on a Profile. `content.view` guards the public fields. A site that
@@ -142,7 +142,7 @@ The workflow never grants it to `Member`, in any state.
 
 ## Exporting providers is its own permission
 
-<!-- source: backend/src/pas/plugins/identity/core/services/providers/get.py -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/services/providers/get.py -->
 
 `providers.export` guards `@identity-providers/@export`,
 `@identity-providers/<id>/export`, and the control panel's export actions that

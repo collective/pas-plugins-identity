@@ -1,0 +1,161 @@
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    i18n_domain="pas.plugins.identity"
+    >
+
+  <!-- Keep the workflow state honest about what the profile carries. Bound to
+       the Profile marker rather than to the catalog one: a Group has no
+       required-information flow, and firing a transition it does not have
+       would be an error rather than a no-op.
+
+       Added as well as modified. A profile created with everything already in
+       it (by api.user.create, by @users POST, by an import) fires no
+       modification event at all, and would otherwise sit in incomplete
+       waiting for a write that never comes. -->
+  <subscriber
+      for="..interfaces.IUserProfile
+           zope.lifecycleevent.interfaces.IObjectAddedEvent"
+      handler=".on_profile_modified"
+      />
+
+  <subscriber
+      for="..interfaces.IUserProfile
+           zope.lifecycleevent.interfaces.IObjectModifiedEvent"
+      handler=".on_profile_modified"
+      />
+
+  <!-- First login and claims sync. Registered for the event contract rather
+       than called from the plugin: anything that fires these events gets
+       profile handling for free, which is what makes the events a real
+       extension point instead of an internal detail with a public name. -->
+  <subscriber
+      for="..events.IExternalIdentityAuthenticated"
+      handler=".on_authenticated"
+      />
+
+  <subscriber
+      for="..events.IIdentityLinked"
+      handler=".on_identity_linked"
+      />
+
+  <subscriber
+      for="..events.IUserClaimsRefreshed"
+      handler=".on_claims_refreshed"
+      />
+
+  <!-- A Profile's ``email`` and ``verified_emails`` are derived from the
+       identity store, and everything reads them from catalog metadata.
+       Confirming a magic link writes to the store and never touches the
+       Profile, so the derived values would be right on the object and wrong
+       everywhere they are used. See ..utils.emails. -->
+  <subscriber
+      for="..events.IIdentityLinked"
+      handler=".on_email_identity_changed"
+      />
+
+  <subscriber
+      for="..events.IIdentityUnlinked"
+      handler=".on_email_identity_changed"
+      />
+
+  <!-- Every other way of logging in. The three events above are fired only
+       by a federated sign-in, so without this the required-information flow
+       reached federated users and nobody else: a source_users account was
+       never minted a Profile and never reconciled, and the gate therefore
+       had nothing to hold it for. -->
+  <subscriber
+      for="Products.PluggableAuthService.interfaces.events.IUserLoggedInEvent"
+      handler=".on_logged_in"
+      />
+
+  <!-- The required-information gate. Registered for the publication event
+       rather than around a view, because what it enforces is that there is no
+       page to reach instead. It excludes far more than it catches, and each
+       exclusion is a way the gate would otherwise break the escape it depends
+       on; see .gate. -->
+  <subscriber
+      for="ZPublisher.interfaces.IPubAfterTraversal"
+      handler=".gate.on_after_traversal"
+      />
+
+  <!-- Where Profiles live is configurable and set late. A layered profile
+       may move the container after this package's handler has run, so the
+       core record naming it is derived and re-derived rather than written
+       once. See .principals. -->
+  <subscriber
+      for="plone.registry.interfaces.IRecordModifiedEvent"
+      handler=".principals.on_container_setting_changed"
+      />
+
+  <!-- The other half of the same problem. A container this package did not
+       create gets no add permission from the creation path, and neither the
+       install handler nor the settings subscriber ever sees it: one runs too
+       early and the other watches records rather than content. A folder
+       appearing at the configured path is the third case, and the demo hits
+       it on every fresh site. -->
+  <subscriber
+      for="Products.CMFCore.interfaces.IFolderish
+           zope.lifecycleevent.interfaces.IObjectAddedEvent"
+      handler=".principals.on_folder_added"
+      />
+
+  <!-- Group ids are unique across the site, not within a folder. Object ids
+       alone stopped guaranteeing that the moment a group could be filed
+       inside another group, and a group id is what every local role and
+       every ``group_ids`` entry is written in terms of. Refused where it
+       arrives rather than reported later; see .refuse_duplicate_group.
+
+       The move event rather than the add event, because renaming a group is
+       the other way to arrive at an id and it fires no add event. -->
+  <subscriber
+      for="..interfaces.IGroupContent
+           zope.lifecycleevent.interfaces.IObjectMovedEvent"
+      handler=".refuse_duplicate_group"
+      />
+
+  <!-- A provider icon is an SVG document inlined into the login page. The
+       field constraint that says so is enforced on the control panel form
+       and nowhere else: plone.registry stores a field without its
+       constraint, so a profile import accepted any bytes. A document that
+       was not an SVG failed the next read for every provider, and an SVG
+       carrying a script was stored as it came. Refused or sanitized as the
+       record is written instead, on both events, because a record element
+       arrives added and a records element arrives modified. See .providers. -->
+  <subscriber
+      for="plone.registry.interfaces.IRecordAddedEvent"
+      handler=".providers.sanitize_icon_record"
+      />
+
+  <subscriber
+      for="plone.registry.interfaces.IRecordModifiedEvent"
+      handler=".providers.sanitize_icon_record"
+      />
+
+  <!-- A group map naming a group this site does not have. The control panel
+       and the API refuse one; a profile's import may legitimately ship the
+       map before the group, so it is logged as it is written rather than
+       refused. Same two events, for the same reason. See .providers. -->
+  <subscriber
+      for="plone.registry.interfaces.IRecordAddedEvent"
+      handler=".providers.warn_unknown_groups"
+      />
+
+  <subscriber
+      for="plone.registry.interfaces.IRecordModifiedEvent"
+      handler=".providers.warn_unknown_groups"
+      />
+
+  <!-- plone.volto declares the profile personal tool under the same id, for
+       every member, and an actions import overwrites an action's condition
+       with its own. Importing it after this package, by installing plone.volto
+       later or by running its upgrade step 1102, gave a member with a Profile
+       two entries named Profile. Put back after every import; see
+       .personal_tools. -->
+  <subscriber handler=".personal_tools.keep_profile_condition" />
+
+  <!-- A site that runs Plone Aurora applies the aurora profile, and the
+       personal tools then link to Aurora's @@ pages. Put back after every
+       import, which would otherwise restore Volto's; see ..frontend. -->
+  <subscriber handler=".personal_tools.keep_aurora_urls" />
+
+</configure>

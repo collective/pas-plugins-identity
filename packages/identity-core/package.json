@@ -1,0 +1,53 @@
+{
+  "name": "@plone-collective/identity-core",
+  "version": "1.0.0-alpha.18",
+  "description": "Framework-agnostic core shared by the Volto and Aurora frontends of pas.plugins.identity",
+  "main": "src/index.ts",
+  "imports": {
+    "#i18n": "./src/i18n.ts"
+  },
+  "license": "MIT",
+  "keywords": [
+    "plone",
+    "volto",
+    "aurora"
+  ],
+  "author": "Érico Andrei",
+  "homepage": "https://collective.github.io/pas-plugins-identity/",
+  "bugs": {
+    "url": "https://github.com/collective/pas-plugins-identity/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/collective/pas-plugins-identity.git",
+    "directory": "packages/identity-core"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "test": "vitest",
+    "typecheck": "tsc --noEmit -p tsconfig.typecheck.json",
+    "i18n": "rm -rf build/messages && NODE_ENV=production NODE_PATH=../../volto/node_modules node ../../volto/core/packages/scripts/i18n.cjs --addon"
+  },
+  "dependencies": {},
+  "peerDependencies": {
+    "@plone/components": "^4.2.1 || ^5.0.0-alpha.4",
+    "react": "^18.2.0 || ^19.0.0",
+    "react-aria-components": "^1.17.0",
+    "react-dom": "^18.2.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@plone/components": "workspace:*",
+    "@storybook/react": "^8.0.4",
+    "@testing-library/react": "^16.2.0",
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.1",
+    "jsdom": "^28.1.0",
+    "react": "18.2.0",
+    "react-aria-components": "catalog:",
+    "react-dom": "18.2.0",
+    "typescript": "^5.7.3",
+    "vitest": "^3.1.2"
+  }
+}

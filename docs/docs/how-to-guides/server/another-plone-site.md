@@ -26,7 +26,7 @@ The examples use `https://id.example.org` as your site, the issuer, and
 
 ## 1. Register the client
 
-<!-- source: backend/src/pas/plugins/identity/core/drivers/identity.py, default_scope -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/drivers/identity.py, default_scope -->
 
 Follow {doc}`/how-to-guides/server/register-an-oauth-client` with:
 

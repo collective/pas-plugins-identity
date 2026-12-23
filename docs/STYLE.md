@@ -27,7 +27,7 @@ If a page is doing two of those, it is two pages.
    might want to check, cite the file it came from in an HTML comment:
 
    ```markdown
-   <!-- source: backend/src/pas/plugins/identity/core/drivers/settings.py -->
+   <!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/drivers/settings.py -->
    ```
 
    Put the comment under the heading of the section it supports, not at the top

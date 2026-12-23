@@ -18,8 +18,8 @@ they belong to—the case that made the third slot exist.
 
 ## The three slots
 
-<!-- source: frontend/packages/volto-identity/src/components/Views/BelowTitleSlot.tsx -->
-<!-- source: frontend/packages/volto-identity/src/config/views.ts -->
+<!-- source: packages/volto-identity/src/components/Views/BelowTitleSlot.tsx -->
+<!-- source: packages/volto-identity/src/config/views.ts -->
 
 | Slot | Renders | Rendered by |
 |---|---|---|
@@ -38,7 +38,7 @@ rather than to the page reads as part of their name.
 
 ## 1. Write the component
 
-<!-- source: frontend/packages/volto-identity/src/components/Views/BelowTitleSlot.stories.tsx -->
+<!-- source: packages/volto-identity/src/components/Views/BelowTitleSlot.stories.tsx -->
 
 A slot component is an ordinary component. It is given the `content` it is
 rendered for—the serialized `UserProfile` or `UserGroup`—along with `location`,

@@ -1,0 +1,1 @@
+The add-on now requires Volto 19.8.0 or later, and is developed against Volto 19.8.3. Its copy of Volto's toolbar takes Volto 19.8's change: the Add button shows when the folder has anything to add, translations included, as Volto's own `hasAddMenuItems` decides, which does not exist before Volto 19.8.0. @ericof

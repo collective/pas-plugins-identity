@@ -17,7 +17,7 @@ already: a Profile's `emails`.
 
 ## 1. Pick the widget
 
-<!-- source: frontend/packages/volto-identity/src/config/widgets.ts -->
+<!-- source: packages/volto-identity/src/config/widgets.ts -->
 
 | The field holds | Widget | An entry is edited with |
 |---|---|---|
@@ -26,7 +26,7 @@ already: a Profile's `emails`.
 
 ## 2. Ask for it from the field
 
-<!-- source: backend/src/pas/plugins/identity/core/behaviors/email.py -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/behaviors/email.py -->
 <!-- source: plone.restapi src/plone/restapi/types/adapters.py -->
 
 Name the widget in `frontendOptions`. This is the `emails` field:
@@ -56,7 +56,7 @@ included. `plone.restapi` serves a `Tuple` with `uniqueItems`, so the widget
 refuses an entry already on the list. It serves a `List` of text without it, and
 the widget accepts a repeated entry there.
 
-<!-- source: frontend/packages/volto-identity/src/components/Widgets/OrderedObjectListWidget/OrderedObjectListWidget.tsx -->
+<!-- source: packages/volto-identity/src/components/Widgets/OrderedObjectListWidget/OrderedObjectListWidget.tsx -->
 <!-- source: plone.restapi src/plone/restapi/types/utils.py -->
 <!-- source: @plone/volto src/components/manage/Form/Field.jsx -->
 

@@ -36,7 +36,7 @@ A module that wants both aliases one:
 
 These hold across every name below, so that one worked example teaches the rest.
 
-<!-- Source: backend/src/pas/plugins/identity/api/__init__.py -->
+<!-- Source: packages/pas-plugins-identity/src/pas/plugins/identity/api/__init__.py -->
 
 | | |
 |---|---|
@@ -54,7 +54,7 @@ A caller passing a userid read from catalog metadata that turned out to be missi
 What a policy package registers against.
 These are the same objects the layer defines, not copies, so an adapter registered through the façade is registered for what the package actually fires.
 
-<!-- Source: backend/src/pas/plugins/identity/api/__init__.py -->
+<!-- Source: packages/pas-plugins-identity/src/pas/plugins/identity/api/__init__.py -->
 
 | Kind | Names |
 |---|---|
@@ -75,7 +75,7 @@ The classes are here for the code that constructs or type-hints one.
 
 ## `api.profile`
 
-<!-- Source: backend/src/pas/plugins/identity/api/profile.py -->
+<!-- Source: packages/pas-plugins-identity/src/pas/plugins/identity/api/profile.py -->
 
 | Call | Answers |
 |---|---|
@@ -103,7 +103,7 @@ profile.absolute_url()    # where it lives
 
 Keyed by userid rather than by Profile, because a user with no Profile can still have a member portrait—so `profile.has_picture()` could not express an answer of `True`.
 
-<!-- Source: backend/src/pas/plugins/identity/api/portrait.py -->
+<!-- Source: packages/pas-plugins-identity/src/pas/plugins/identity/api/portrait.py -->
 
 | Call | Answers |
 |---|---|
@@ -128,7 +128,7 @@ A batch import learns *why* a picture was refused only from the log.
 
 ## `api.provider`
 
-<!-- Source: backend/src/pas/plugins/identity/api/provider.py -->
+<!-- Source: packages/pas-plugins-identity/src/pas/plugins/identity/api/provider.py -->
 
 | Call | Answers |
 |---|---|
@@ -141,7 +141,7 @@ Registering or editing a provider goes through the control panel or a GenericSet
 
 ## `api.plugin`
 
-<!-- Source: backend/src/pas/plugins/identity/api/plugin.py -->
+<!-- Source: packages/pas-plugins-identity/src/pas/plugins/identity/api/plugin.py -->
 
 | Call | Answers |
 |---|---|
@@ -152,7 +152,7 @@ Registering or editing a provider goes through the control panel or a GenericSet
 Only on a site running the authorization server.
 Importing `api.claims` is safe anywhere; calling into it needs `pas.plugins.identity[server]` installed and its profile applied.
 
-<!-- Source: backend/src/pas/plugins/identity/api/claims.py -->
+<!-- Source: packages/pas-plugins-identity/src/pas/plugins/identity/api/claims.py -->
 
 | Call | Answers |
 |---|---|
@@ -179,7 +179,7 @@ See {doc}`/how-to-guides/extend/serialize-a-claim`.
 Also `[server]` only.
 The one group here whose operations raise rather than answer `None`—registering a client that already exists has no sensible empty answer.
 
-<!-- Source: backend/src/pas/plugins/identity/api/clients.py -->
+<!-- Source: packages/pas-plugins-identity/src/pas/plugins/identity/api/clients.py -->
 
 | Call | Answers |
 |---|---|
@@ -198,7 +198,7 @@ It cannot be read back—not here, not from the control panel, not from the regi
 `api` spans every layer, so anything under `core` or `server` importing it would collapse the boundary those layers are kept apart by.
 An import-linter contract enforces that, and `make check-imports` runs it.
 
-<!-- Source: backend/pyproject.toml, contract "Nothing imports the api layer" -->
+<!-- Source: packages/pas-plugins-identity/pyproject.toml, contract "Nothing imports the api layer" -->
 
 The same is true of `plone.api`, which nothing in Plone core imports.
 Inside this package the layers keep importing each other directly; the façade is for consumers.

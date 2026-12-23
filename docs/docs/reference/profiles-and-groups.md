@@ -17,9 +17,9 @@ For the contract a site's own types must meet instead, read {doc}`user-content`.
 
 ## The two types
 
-<!-- source: backend/src/pas/plugins/identity/core/contents/profile.py -->
-<!-- source: backend/src/pas/plugins/identity/core/contents/group.py -->
-<!-- source: backend/src/pas/plugins/identity/profiles/contenttypes/types/ -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/contents/profile.py -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/contents/group.py -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/profiles/contenttypes/types/ -->
 
 | | `UserProfile` | `UserGroup` |
 |---|---|---|
@@ -124,7 +124,7 @@ unverified one above it, because that is what `email` is derived from.
 
 ## Workflow
 
-<!-- source: backend/src/pas/plugins/identity/profiles/contenttypes/workflows/ -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/profiles/contenttypes/workflows/ -->
 
 ### Profile states
 
@@ -221,7 +221,7 @@ Which states count is `group_enumeration_states`, `('active',)` by default.
 
 ## Where principals are stored
 
-<!-- source: backend/src/pas/plugins/identity/core/container.py -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/container.py -->
 
 Eight registry records: parent path, id, title and content type, for profiles
 and again for groups. The group records default to the profile container's, so a
@@ -229,8 +229,8 @@ site filing principals together sets none of them. See {doc}`settings`.
 
 ### The container type
 
-<!-- source: backend/src/pas/plugins/identity/core/contents/principals.py -->
-<!-- source: backend/src/pas/plugins/identity/profiles/contenttypes/types/PrincipalsContainer.xml -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/contents/principals.py -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/profiles/contenttypes/types/PrincipalsContainer.xml -->
 
 Unless a type record names another, the package creates a `PrincipalsContainer`.
 
@@ -279,7 +279,7 @@ can open each container to one kind only.
 
 ## The profile gate
 
-<!-- source: backend/src/pas/plugins/identity/core/subscribers/gate.py -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/subscribers/gate.py -->
 
 While a profile is incomplete, every page its owner asks for is answered with a
 redirect to its edit form. Subscribed to `IPubAfterTraversalEvent`.
@@ -309,7 +309,7 @@ everything the flow insists on.
 
 ### Confirming an address
 
-<!-- source: backend/src/pas/plugins/identity/core/confirmation.py -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/confirmation.py -->
 
 With `confirm_email_at_first_login` on, a profile can be incomplete with every
 field filled: its owner has not yet said which of their verified addresses
@@ -441,7 +441,7 @@ removing an edge takes effect everywhere at once.
 
 ## Finding a user
 
-<!-- source: backend/src/pas/plugins/identity/core/pas/profile.py, enumerateUsers and _exact_brains -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/pas/profile.py, enumerateUsers and _exact_brains -->
 
 User enumeration is served from the identity catalog. What a search costs
 depends on what it asks for.

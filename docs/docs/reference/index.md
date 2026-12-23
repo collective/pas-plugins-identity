@@ -94,11 +94,18 @@ install-profiles
 Every REST endpoint and browser view the package publishes.
 ````
 
-````{grid-item-card} 🖥️ Frontend
+````{grid-item-card} 🖥️ Volto add-on
 :link: frontend
 :link-type: doc
 
 The routes, settings, and components the volto-identity add-on registers.
+````
+
+````{grid-item-card} 🌅 Aurora add-on
+:link: aurora
+:link-type: doc
+
+The routes, slots, and settings the aurora-identity add-on registers.
 ````
 
 ````{grid-item-card} 📣 Events
@@ -130,6 +137,7 @@ The `IDriver` interface and the rules a driver must satisfy.
 
 endpoints
 frontend
+aurora
 events
 claims
 driver-contract

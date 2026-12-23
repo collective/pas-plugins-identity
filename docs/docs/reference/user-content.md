@@ -19,8 +19,8 @@ types this package ships on top of it, read {doc}`profiles-and-groups`.
 
 ## The site marker
 
-<!-- source: backend/src/pas/plugins/identity/core/interfaces.py, IUsersAsContent -->
-<!-- source: backend/src/pas/plugins/identity/core/principal_types.py, users_as_content -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/interfaces.py, IUsersAsContent -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/principal_types.py, users_as_content -->
 
 The `pas.plugins.identity:contenttypes` profile marks the site root with
 `IUsersAsContent`, and its uninstall removes the marker.
@@ -43,9 +43,9 @@ that does not reads the marker.
 
 ## Registry records
 
-<!-- source: backend/src/pas/plugins/identity/core/pas/plugin.py -->
-<!-- source: backend/src/pas/plugins/identity/core/principal_types.py -->
-<!-- source: backend/src/pas/plugins/identity/core/subscribers/principals.py -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/pas/plugin.py -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/principal_types.py -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/subscribers/principals.py -->
 
 Four records control the mechanism. All four are empty in the schema, which
 means the feature is off and Plone's own plugins do the work.
@@ -82,7 +82,7 @@ What an empty type record means depends on who reads it.
 
 ## The marker contracts
 
-<!-- source: backend/src/pas/plugins/identity/core/interfaces.py -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/interfaces.py -->
 
 | Interface | Attributes it promises | Declared on the interface | Object's id in its container must equal |
 |---|---|---|---|
@@ -108,8 +108,8 @@ own schema first, so an inherited `Attribute` would shadow the behavior's field.
 
 ### Marking a type of your own
 
-<!-- source: backend/src/pas/plugins/identity/core/behaviors/principal.py -->
-<!-- source: backend/src/pas/plugins/identity/core/behaviors/configure.zcml -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/behaviors/principal.py -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/behaviors/configure.zcml -->
 
 Two behaviors give a type of your own both markers it needs.
 
@@ -216,7 +216,7 @@ left where they are.
 `identity` only, and keeps its users in `source_users`; see
 {ref}`reference-users-as-content-marker`.
 
-<!-- source: backend/src/pas/plugins/identity/core/pas/profile.py, IUserIntrospection -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/pas/profile.py, IUserIntrospection -->
 
 Searching and listing are separate PAS questions, answered by separate interfaces.
 
@@ -230,7 +230,7 @@ user added through `api.user.create` has a `source_users` credential as well as
 a content object, so `source_users` lists them and `identity_profile` leaves
 them out. Each user is listed once.
 
-<!-- source: backend/src/pas/plugins/identity/core/profiles.py, ensure_profile -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/profiles.py, ensure_profile -->
 
 `identity_profile` enumerates whatever type the records name, provided its
 objects are filed in the user catalog: a user object has to provide

@@ -34,7 +34,7 @@ discovery document. An application that reads one needs nothing else.
 
 ## Before any recipe works
 
-<!-- source: backend/src/pas/plugins/identity/server/discovery.py, metadata -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/server/discovery.py, metadata -->
 <!-- source: docker-compose.demo.yml, rt-idp-oauth and rt-idp-login -->
 
 1. Set the issuer, as {doc}`/how-to-guides/server/register-an-oauth-client` describes. Until it is
@@ -58,8 +58,8 @@ discovery document. An application that reads one needs nothing else.
 
 ## What every client is given
 
-<!-- source: backend/src/pas/plugins/identity/server/discovery.py, metadata -->
-<!-- source: backend/src/pas/plugins/identity/server/browser/token.py, _authenticate_client -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/server/discovery.py, metadata -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/server/browser/token.py, _authenticate_client -->
 
 An application that reads the discovery document needs only these:
 

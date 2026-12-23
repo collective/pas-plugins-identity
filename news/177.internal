@@ -1,0 +1,1 @@
+Upgraded the backend app, its container images and the demo stack to Plone 6.2.4. The vendored container entrypoint now carries upstream's zodb-pgjsonb support, and `mx.ini` no longer overrides the pytest-plone pin, which Plone 6.2.4 sets to a release the tests accept. @ericof

@@ -20,6 +20,14 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 
 ## Build documentation
 
+The documentation builds with the virtual environment at the root of the repository, the one the `backend` app installs.
+Its requirements are the `docs` extra of `backend/pyproject.toml`.
+To install them, issue the following command.
+
+```shell
+make install
+```
+
 To build the HTML documentation, issue the following command.
 
 ```shell
@@ -45,7 +53,7 @@ You should pay attention to errors and warnings, and suggestions may get noisy.
 make vale
 ```
 
-To delete the `docs` build directory and Python virtual environment, and reinitialize Python virtual environment, issue the following command.
+To delete the `docs` build directory and sync the requirements again, issue the following command.
 This is useful to force reinstall dependencies and purge cached files in Sphinx builds.
 
 ```shell
@@ -71,22 +79,8 @@ The following sections describe customization not addressed in `docs/conf.py`.
 
 ### Manage dependencies
 
-You can configure which dependencies or requirements you want to use in your documentation using uv.
-Requirements are stored in the `dev` dependency group in the `pyproject.toml` file.
-
-To add a requirement, use the following command.
-
-```shell
-uv add --dev my-requirement
-```
-
-To remove a requirement, use the following command.
-
-```shell
-uv remove --dev my-requirement
-```
-
-See also uv's documentation [Development dependencies](https://docs.astral.sh/uv/concepts/projects/dependencies/#development-dependencies).
+The documentation's requirements are the `docs` extra of `backend/pyproject.toml`, and those of the screenshot harness its `screenshots` extra.
+To add or remove a requirement, edit that list, then run `make install`.
 
 After installing a dependency, you might need to add it to your documentation's configuration file, `conf.py`, under the `extensions` key.
 

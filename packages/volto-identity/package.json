@@ -1,0 +1,73 @@
+{
+  "name": "@plone-collective/volto-identity",
+  "version": "1.0.0-alpha.18",
+  "description": "Volto add-on for multi-provider external authentication in Plone, with identity linking",
+  "main": "src/index.ts",
+  "license": "MIT",
+  "keywords": [
+    "volto-addon",
+    "volto",
+    "plone",
+    "react"
+  ],
+  "author": "Érico Andrei",
+  "homepage": "https://collective.github.io/pas-plugins-identity/",
+  "bugs": {
+    "url": "https://github.com/collective/pas-plugins-identity/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/collective/pas-plugins-identity.git",
+    "directory": "packages/volto-identity"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.typecheck.json",
+    "i18n": "rm -rf build/messages && NODE_ENV=production i18n --addon",
+    "test": "vitest"
+  },
+  "addons": [
+    "@plone-collective/identity-core"
+  ],
+  "theme": "",
+  "dependencies": {
+    "@plone-collective/identity-core": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-redux": "^8.1.2",
+    "react-aria-components": "catalog:",
+    "react-router-dom": "^5.2.0",
+    "@plone/components": "workspace:^"
+  },
+  "peerDependenciesMeta": {
+    "react-aria-components": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@plone/registry": "workspace:*",
+    "@plone/scripts": "workspace:*",
+    "@plone/types": "workspace:*",
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.1",
+    "typescript": "^5.7.3",
+    "@testing-library/react": "^16.2.0",
+    "vitest": "^3.1.2",
+    "react-redux": "8.1.2",
+    "react-intl": "3.12.1",
+    "react-toastify": "5.5.0",
+    "semantic-ui-react": "2.1.5",
+    "react-router-dom": "5.2.0",
+    "@types/react-redux": "^7.1.34",
+    "@types/react-router-dom": "^5.3.3",
+    "@plone/components": "workspace:*",
+    "react-aria-components": "1.20.0",
+    "react-cookie": "8.1.2",
+    "@storybook/react": "^8.0.4",
+    "@plone/volto": "workspace:*"
+  }
+}

@@ -88,7 +88,7 @@ Running the same document twice writes the same site: an existing user is
 updated rather than duplicated, and an identity already pointing at the right
 userid is left alone.
 
-<!-- source: backend/src/pas/plugins/identity/exportimport/importer.py -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/exportimport/importer.py -->
 
 Each user and group the import writes to receives one modification event, after
 every record for it has been applied, identities included. A Profile is

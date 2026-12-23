@@ -10,7 +10,7 @@ myst:
 
 # Events
 
-<!-- source: backend/src/pas/plugins/identity/core/events/__init__.py -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/core/events/__init__.py -->
 
 The core layer fires six events, and the `[server]` layer one more. They are the
 public API of this package: the
@@ -112,8 +112,8 @@ def welcome(event):
 
 ## The authorization server's event
 
-<!-- source: backend/src/pas/plugins/identity/server/events.py -->
-<!-- source: backend/src/pas/plugins/identity/server/browser/authorize.py -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/server/events.py -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/server/browser/authorize.py -->
 
 A site running the `[server]` layer fires one more event, on the other side of
 a sign-in: this site is the provider, and a relying party is asking it for a

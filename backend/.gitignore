@@ -43,4 +43,10 @@ var/
 /venv/
 constraints*.txt
 requirements*.txt
-.venv-imports/
+# compiled translations, built at runtime or release time
+*.mo
+
+# Throwaway environments of `make check-imports` and `make check-clean-install`
+/.venv-imports/
+/.venv-clean/
+.import_linter_cache/

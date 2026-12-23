@@ -71,7 +71,7 @@ application's address.
 
 ## Known quirks
 
-<!-- source: backend/src/pas/plugins/identity/server/claims.py -->
+<!-- source: packages/pas-plugins-identity/src/pas/plugins/identity/server/claims.py -->
 
 - **Unverified addresses are refused.** oauth2-proxy rejects a user whose
   `email_verified` claim is `false`. This server sends `true` only for an
