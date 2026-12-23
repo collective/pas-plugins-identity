@@ -72,9 +72,7 @@ describe('CompleteProfile', () => {
     document.getElementById('toolbar')?.remove();
   });
 
-  it("gives a held user Volto's toolbar, the way to log out", () => {
-    // Held here on every route, the toolbar's personal tools are the only
-    // way out that does not go through the profile form.
+  it("gives a held user Volto's toolbar", () => {
     mount({ myProfile: { ...LOADED, data: HELD } });
 
     expect(
@@ -82,6 +80,17 @@ describe('CompleteProfile', () => {
         .getElementById('toolbar')
         ?.querySelector('[data-testid=toolbar]'),
     ).not.toBeNull();
+  });
+
+  it('offers a held user the way to sign out', () => {
+    // Held here on every route, and the toolbar draws no personal tools on
+    // a page that hides its view buttons: without this link, the only way
+    // out is through the profile form.
+    mount({ myProfile: { ...LOADED, data: HELD } });
+
+    expect(
+      screen.getByRole('link', { name: 'Log out' }).getAttribute('href'),
+    ).toBe('/logout');
   });
 
   it('asks for the profile when nobody has', () => {

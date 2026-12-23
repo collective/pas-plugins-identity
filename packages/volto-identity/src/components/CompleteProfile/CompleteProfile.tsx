@@ -29,6 +29,7 @@ import {
   CompleteProfileCard,
   editPath,
   isHeld,
+  LOGOUT_PATH,
 } from '@plone-collective/identity-core';
 import { getMyProfile } from '../../actions';
 import VoltoIdentityUI from '../IdentityUI/VoltoIdentityUI';
@@ -86,6 +87,10 @@ const CompleteProfile: React.FC<CompleteProfileProps> = ({
               (name: string) => titles[name] ?? name,
             )}
             editHref={me?.profile ? editPath(me.profile, apiPath) : null}
+            // The gate keeps a held user here on every route, and the
+            // toolbar draws no personal tools on a page that hides its view
+            // buttons, so the card is the way to sign out.
+            logoutHref={LOGOUT_PATH}
           />
         </VoltoIdentityUI>
       )}
