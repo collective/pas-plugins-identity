@@ -40,17 +40,26 @@ import { listGroups, updateGroup } from '@plone/volto/actions/groups/groups';
 import { listUsers } from '@plone/volto/actions/users/users';
 import backSVG from '@plone/volto/icons/back.svg';
 
+import {
+  CANDIDATE_LIMIT,
+  memberRemoval,
+  membersAddition,
+  toCandidates,
+} from '@plone-collective/identity-core';
 import { listDirectGroupMembers, unnestGroup } from '../../actions';
 import { useMemberQuery } from '../Views/GroupsView/MemberSearch';
 import { useMemberPage } from '../Views/GroupsView/MembersPagination';
 import ManageMembersPanel from './ManageMembersPanel';
-import type { Candidate } from './AddMembers';
+import type { Candidate } from '@plone-collective/identity-core';
 import type { GroupMember, GroupMembers } from '../../types';
 
 export { MANAGE_MEMBERS_VIEW } from '../../config/paths';
 
-/** How many people and how many groups a search for candidates offers. */
-const CANDIDATE_LIMIT = 10;
+/**
+ * Volto's search results as candidates to add: `identity-core`'s, which the
+ * Aurora add-on's members page shares.
+ */
+export { toCandidates };
 
 const messages = defineMessages({
   back: { id: 'Back', defaultMessage: 'Back' },
@@ -58,29 +67,6 @@ const messages = defineMessages({
   removed: { id: 'manage-members-removed', defaultMessage: 'Member removed' },
   error: { id: 'Error', defaultMessage: 'Error' },
 });
-
-/**
- * Turn Volto's search results into candidates to add.
- *
- * @param users `state.users.users`, from `@users?search=`.
- * @param groups `state.groups.groups`, from `@groups?query=`.
- * @returns Groups first, then people.
- */
-export function toCandidates(users: any[], groups: any[]): Candidate[] {
-  return [
-    ...(groups ?? []).slice(0, CANDIDATE_LIMIT).map((group) => ({
-      id: group.id,
-      title: group.title || group.id,
-      type: 'group' as const,
-    })),
-    ...(users ?? []).map((user) => ({
-      id: user.id,
-      title: user.fullname || user.username || user.id,
-      type: 'user' as const,
-      detail: user.username || user.email || undefined,
-    })),
-  ];
-}
 
 const ManageMembers: React.FC = () => {
   const intl = useIntl();
@@ -165,9 +151,8 @@ const ManageMembers: React.FC = () => {
         return;
       }
       setBusy(true);
-      const members = Object.fromEntries(selected.map((c) => [c.id, true]));
       send(
-        updateGroup(groupId, { users: members }),
+        updateGroup(groupId, membersAddition(selected)),
         intl.formatMessage(messages.added),
       ).finally(() => setBusy(false));
     },
@@ -180,13 +165,11 @@ const ManageMembers: React.FC = () => {
         return;
       }
       setRemoving(member.id);
+      const removal = memberRemoval(member, groupId);
       const action =
-        member.type === 'group' && member.profile_url
-          ? unnestGroup(
-              flattenToAppURL(member.profile_url),
-              member.through.filter((g) => g !== groupId),
-            )
-          : updateGroup(groupId, { users: { [member.id]: false } });
+        removal.kind === 'group'
+          ? unnestGroup(flattenToAppURL(removal.url), removal.body.group_ids)
+          : updateGroup(groupId, removal.body);
       send(action, intl.formatMessage(messages.removed)).finally(() =>
         setRemoving(null),
       );

@@ -175,11 +175,6 @@ msgstr ""
 msgid "Delete this provider?"
 msgstr ""
 
-#. Default: "Disabled"
-#: components/ControlPanel/UserAccountPanel
-msgid "Disabled"
-msgstr ""
-
 #. Default: "Disabled. Its existing access tokens are refused as well: the audience is checked against this registry on every request."
 #: components/ControlPanel/ClientsPanel
 msgid "Disabled. Its existing access tokens are refused as well."
@@ -205,11 +200,6 @@ msgstr ""
 #. Default: "Editing"
 #: components/Blocks/SignIn/schema
 msgid "Editing"
-msgstr ""
-
-#. Default: "Email addresses"
-#: components/ControlPanel/UserAccountPanel
-msgid "Email addresses"
 msgstr ""
 
 #. Default: "Enabled"
@@ -284,11 +274,6 @@ msgstr ""
 #. Default: "Last login"
 #: components/Welcome/WelcomeCard
 msgid "Last login"
-msgstr ""
-
-#. Default: "Last signed in"
-#: components/ControlPanel/UserAccountPanel
-msgid "Last signed in"
 msgstr ""
 
 #. Default: "Link"
@@ -399,11 +384,6 @@ msgstr ""
 msgid "No providers are configured yet."
 msgstr ""
 
-#. Default: "Not configured"
-#: components/ControlPanel/UserAccountPanel
-msgid "Not configured"
-msgstr ""
-
 #. Default: "OAuth clients"
 #: components/ControlPanel/ClientsControlPanel
 msgid "OAuth clients"
@@ -477,11 +457,6 @@ msgstr ""
 #. Default: "Reached {endpoint} (no key set published)"
 #: components/ControlPanel/ProvidersControlPanel
 msgid "Reached {endpoint} (no key set published)"
-msgstr ""
-
-#. Default: "Recent activity"
-#: components/ControlPanel/UserAccountPanel
-msgid "Recent activity"
 msgstr ""
 
 #. Default: "Register a client"
@@ -558,7 +533,6 @@ msgid "Sign-in"
 msgstr ""
 
 #. Default: "Sign-in methods"
-#: components/ControlPanel/UserAccountPanel
 #: components/Identities/Identities
 msgid "Sign-in methods"
 msgstr ""
@@ -638,11 +612,6 @@ msgstr ""
 #. Default: "Unregister this client? Every token already minted for it stops being accepted at once."
 #: components/ControlPanel/ClientsPanel
 msgid "Unregister this client?"
-msgstr ""
-
-#. Default: "Verified"
-#: components/ControlPanel/UserAccountPanel
-msgid "Verified"
 msgstr ""
 
 #. Default: "Welcome"
@@ -929,71 +898,6 @@ msgstr ""
 #. Default: "user avatar"
 #: components/UserMenu/UserAvatar
 msgid "user avatar"
-msgstr ""
-
-#. Default: "The provider is switched off, so this identity cannot sign anybody in."
-#: components/ControlPanel/UserAccountPanel
-msgid "user-account-disabled-help"
-msgstr ""
-
-#. Default: "That could not be read."
-#: components/ControlPanel/UserAccountPanel
-msgid "user-account-failed"
-msgstr ""
-
-#. Default: "The provider was removed while this identity was still stored against it. Nobody can sign in through it, and nothing was deleted."
-#: components/ControlPanel/UserAccountPanel
-msgid "user-account-gone-help"
-msgstr ""
-
-#. Default: "last used {date}"
-#: components/ControlPanel/UserAccountPanel
-msgid "user-account-last-used"
-msgstr ""
-
-#. Default: "linked {date}"
-#: components/ControlPanel/UserAccountPanel
-msgid "user-account-linked"
-msgstr ""
-
-#. Default: "Loading…"
-#: components/ControlPanel/UserAccountPanel
-msgid "user-account-loading"
-msgstr ""
-
-#. Default: "Not in the retained log"
-#: components/ControlPanel/UserAccountPanel
-msgid "user-account-never"
-msgstr ""
-
-#. Default: "Not the same as never: the authentication log is bounded, so an account dormant longer than the retention period has had its entries dropped."
-#: components/ControlPanel/UserAccountPanel
-msgid "user-account-never-help"
-msgstr ""
-
-#. Default: "never used"
-#: components/ControlPanel/UserAccountPanel
-msgid "user-account-never-used"
-msgstr ""
-
-#. Default: "This account has no profile, so it carries no addresses."
-#: components/ControlPanel/UserAccountPanel
-msgid "user-account-no-addresses"
-msgstr ""
-
-#. Default: "Nothing recorded."
-#: components/ControlPanel/UserAccountPanel
-msgid "user-account-no-events"
-msgstr ""
-
-#. Default: "This account signs in with a password only."
-#: components/ControlPanel/UserAccountPanel
-msgid "user-account-no-providers"
-msgstr ""
-
-#. Default: "What this account is made of"
-#: components/ControlPanel/UserAccountPanel
-msgid "user-account-sections"
 msgstr ""
 
 #. Default: "verified"

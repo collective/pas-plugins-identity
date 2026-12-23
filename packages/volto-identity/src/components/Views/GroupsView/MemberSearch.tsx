@@ -16,6 +16,11 @@ import React, { useEffect, useState } from 'react';
 import { defineMessages, useIntl } from 'react-intl';
 import { useHistory, useLocation } from 'react-router-dom';
 import { SearchField } from '@plone/components';
+import {
+  memberQueryOf,
+  QUERY_PARAMETER,
+  SEARCH_DELAY,
+} from '@plone-collective/identity-core';
 
 // `@plone/components` ships its CSS separately from its components, so a
 // SearchField rendered without this is unstyled.
@@ -23,11 +28,12 @@ import '@plone/components/src/styles/basic/SearchField.css';
 
 import './MemberSearch.scss';
 
-/** The query-string parameter the search is kept in. */
-export const QUERY_PARAMETER = 'q';
-
-/** How long typing has to pause before the search is sent. */
-export const SEARCH_DELAY = 300;
+/**
+ * The query-string parameter the search is kept in, and how long typing has
+ * to pause before it is written there: `identity-core`'s, which the Aurora
+ * add-on's members page shares.
+ */
+export { QUERY_PARAMETER, SEARCH_DELAY };
 
 const messages = defineMessages({
   search: {
@@ -47,7 +53,7 @@ const messages = defineMessages({
  */
 export function useMemberQuery(): string {
   const { search } = useLocation();
-  return (new URLSearchParams(search).get(QUERY_PARAMETER) ?? '').trim();
+  return memberQueryOf(search);
 }
 
 const MemberSearch: React.FC = () => {

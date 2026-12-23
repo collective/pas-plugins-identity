@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { fireEvent, render, screen } from '../../testing';
 import React from 'react';
 
-import UserAccountPanel, { formatDate } from './UserAccountPanel';
+import UserAccountPanel, { formatTimestamp } from './UserAccountPanel';
 import type { UserAccount } from '../../types';
 
 const ACCOUNT: UserAccount = {
@@ -42,15 +42,15 @@ function renderPanel(
   render(<UserAccountPanel account={ACCOUNT} loading={false} {...props} />);
 }
 
-describe('formatDate', () => {
+describe('formatTimestamp', () => {
   it('answers nothing for a missing timestamp', () => {
-    expect(formatDate(null)).toBeNull();
+    expect(formatTimestamp(null)).toBeNull();
   });
 
   it('answers nothing rather than "Invalid Date"', () => {
     // A backend that changed shape should not print that into a control
     // panel.
-    expect(formatDate('not a date')).toBeNull();
+    expect(formatTimestamp('not a date')).toBeNull();
   });
 });
 

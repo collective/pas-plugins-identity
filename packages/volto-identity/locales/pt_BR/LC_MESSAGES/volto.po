@@ -180,11 +180,6 @@ msgstr "Excluir"
 msgid "Delete this provider?"
 msgstr "Excluir este provedor?"
 
-#. Default: "Disabled"
-#: components/ControlPanel/UserAccountPanel
-msgid "Disabled"
-msgstr "Desativado"
-
 #. Default: "Disabled. Its existing access tokens are refused as well: the audience is checked against this registry on every request."
 #: components/ControlPanel/ClientsPanel
 msgid "Disabled. Its existing access tokens are refused as well."
@@ -211,11 +206,6 @@ msgstr "Editar {item}"
 #: components/Blocks/SignIn/schema
 msgid "Editing"
 msgstr "Editando"
-
-#. Default: "Email addresses"
-#: components/ControlPanel/UserAccountPanel
-msgid "Email addresses"
-msgstr "Endereços de e-mail"
 
 #. Default: "Enabled"
 #: components/ControlPanel/ClientsPanel
@@ -289,11 +279,6 @@ msgstr "Provedores de identidade"
 #. Default: "Last login"
 #: components/Welcome/WelcomeCard
 msgid "Last login"
-msgstr "Último login"
-
-#. Default: "Last signed in"
-#: components/ControlPanel/UserAccountPanel
-msgid "Last signed in"
 msgstr "Último login"
 
 #. Default: "Link"
@@ -404,11 +389,6 @@ msgstr "Nenhum provedor tem o id {id}."
 msgid "No providers are configured yet."
 msgstr "Nenhum provedor configurado ainda."
 
-#. Default: "Not configured"
-#: components/ControlPanel/UserAccountPanel
-msgid "Not configured"
-msgstr "Não configurado"
-
 #. Default: "OAuth clients"
 #: components/ControlPanel/ClientsControlPanel
 msgid "OAuth clients"
@@ -484,11 +464,6 @@ msgstr "Alcançou {endpoint}"
 msgid "Reached {endpoint} (no key set published)"
 msgstr "Alcançou {endpoint} (nenhum conjunto de chaves publicado)"
 
-#. Default: "Recent activity"
-#: components/ControlPanel/UserAccountPanel
-msgid "Recent activity"
-msgstr "Atividade recente"
-
 #. Default: "Register a client"
 #: components/ControlPanel/ClientsControlPanel
 #: components/ControlPanel/ClientsPanel
@@ -563,7 +538,6 @@ msgid "Sign-in"
 msgstr "Acesso"
 
 #. Default: "Sign-in methods"
-#: components/ControlPanel/UserAccountPanel
 #: components/Identities/Identities
 msgid "Sign-in methods"
 msgstr "Métodos de acesso"
@@ -644,11 +618,6 @@ msgstr "Desregistrar"
 #: components/ControlPanel/ClientsPanel
 msgid "Unregister this client?"
 msgstr "Desregistrar este cliente?"
-
-#. Default: "Verified"
-#: components/ControlPanel/UserAccountPanel
-msgid "Verified"
-msgstr "Verificado"
 
 #. Default: "Welcome"
 #: components/Welcome/WelcomeCard
@@ -935,71 +904,6 @@ msgstr "assinatura"
 #: components/UserMenu/UserAvatar
 msgid "user avatar"
 msgstr "avatar do usuário"
-
-#. Default: "The provider is switched off, so this identity cannot sign anybody in."
-#: components/ControlPanel/UserAccountPanel
-msgid "user-account-disabled-help"
-msgstr "O provedor está desativado, portanto esta identidade não pode entrar em ninguém."
-
-#. Default: "That could not be read."
-#: components/ControlPanel/UserAccountPanel
-msgid "user-account-failed"
-msgstr "Isso não pôde ser lido."
-
-#. Default: "The provider was removed while this identity was still stored against it. Nobody can sign in through it, and nothing was deleted."
-#: components/ControlPanel/UserAccountPanel
-msgid "user-account-gone-help"
-msgstr "O provedor foi removido enquanto esta identidade ainda estava armazenada nele. Ninguém pode entrar através dele e nada foi excluído."
-
-#. Default: "last used {date}"
-#: components/ControlPanel/UserAccountPanel
-msgid "user-account-last-used"
-msgstr "último uso {date}"
-
-#. Default: "linked {date}"
-#: components/ControlPanel/UserAccountPanel
-msgid "user-account-linked"
-msgstr "vinculado {date}"
-
-#. Default: "Loading…"
-#: components/ControlPanel/UserAccountPanel
-msgid "user-account-loading"
-msgstr "Carregando…"
-
-#. Default: "Not in the retained log"
-#: components/ControlPanel/UserAccountPanel
-msgid "user-account-never"
-msgstr "Não no log retido"
-
-#. Default: "Not the same as never: the authentication log is bounded, so an account dormant longer than the retention period has had its entries dropped."
-#: components/ControlPanel/UserAccountPanel
-msgid "user-account-never-help"
-msgstr "Não é o mesmo que nunca: o log de autenticação é limitado, então uma conta inativa mais tempo que o período de retenção teve suas entradas descartadas."
-
-#. Default: "never used"
-#: components/ControlPanel/UserAccountPanel
-msgid "user-account-never-used"
-msgstr "nunca usado"
-
-#. Default: "This account has no profile, so it carries no addresses."
-#: components/ControlPanel/UserAccountPanel
-msgid "user-account-no-addresses"
-msgstr "Esta conta não tem perfil, portanto não carrega endereços."
-
-#. Default: "Nothing recorded."
-#: components/ControlPanel/UserAccountPanel
-msgid "user-account-no-events"
-msgstr "Nada registrado."
-
-#. Default: "This account signs in with a password only."
-#: components/ControlPanel/UserAccountPanel
-msgid "user-account-no-providers"
-msgstr "Esta conta entra apenas com uma senha."
-
-#. Default: "What this account is made of"
-#: components/ControlPanel/UserAccountPanel
-msgid "user-account-sections"
-msgstr "Do que esta conta é feita"
 
 #. Default: "verified"
 #: components/Welcome/WelcomeCard

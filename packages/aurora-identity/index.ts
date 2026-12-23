@@ -6,7 +6,8 @@
  * browser back to. And for a signed-in user: the page that manages their
  * sign-in methods, with its entry among their tools, and the profile gate,
  * which holds them until their profile is complete. And for a Manager: the
- * identity providers and OAuth clients control panels.
+ * identity providers and OAuth clients control panels, one user's account,
+ * and a group's members.
  * @module aurora-identity
  */
 import type { ConfigType } from '@plone/registry';
@@ -25,6 +26,7 @@ import {
   FALLBACK_LOGIN_PATH,
   FIRST_LOGIN_PATH,
   HANDOFF_PATH,
+  MANAGE_MEMBERS_PATH,
   SIGN_IN_METHODS_PATH,
   OAUTH_ROUTES,
   PROVIDER_ADD_PATH,
@@ -32,6 +34,7 @@ import {
   PROVIDERS_SETTINGS_PATH,
   REQUIRE_LOGIN_PATH,
   START_PATH,
+  USER_ACCOUNT_PATH,
 } from './lib/paths';
 import {
   addRouteUnder,
@@ -139,6 +142,28 @@ const CONTROLPANEL_ROUTES = [
     file: '@plone-collective/aurora-identity/routes/clients-controlpanel.tsx',
     options: { id: 'identity-clients-controlpanel' },
   },
+  // Static segments around the userid, so it wins over CMS UI's
+  // `@@controlpanel/:id` as the panels above do.
+  {
+    type: 'route' as const,
+    path: USER_ACCOUNT_PATH.slice(1),
+    file: '@plone-collective/aurora-identity/routes/user-account.tsx',
+    options: { id: 'identity-user-account' },
+  },
+];
+
+/**
+ * The pages in front of an item's path, the way CMS UI registers `@@sharing`:
+ * the splat is the item's path, so Aurora loads that item as the page's
+ * content.
+ */
+const CONTENT_ROUTES = [
+  {
+    type: 'route' as const,
+    path: MANAGE_MEMBERS_PATH.slice(1),
+    file: '@plone-collective/aurora-identity/routes/manage-members.tsx',
+    options: { id: 'identity-manage-members' },
+  },
 ];
 
 export default function install(config: ConfigType) {
@@ -159,7 +184,11 @@ export default function install(config: ConfigType) {
 
   // Inside CMSUI's frame, beside its personal pages: its layout styles the
   // Quanta widgets these pages render. Without cmsui, at the top of the tree.
-  for (const route of [...USER_ROUTES, ...CONTROLPANEL_ROUTES]) {
+  for (const route of [
+    ...USER_ROUTES,
+    ...CONTROLPANEL_ROUTES,
+    ...CONTENT_ROUTES,
+  ]) {
     if (!addRouteUnder(config.routes ?? [], CMSUI_LAYOUT_FILE, route)) {
       config.registerRoute(route);
     }

@@ -4,7 +4,7 @@ import UserAccountPanel from './UserAccountPanel';
 import { USER_ACCOUNT } from '../../stories/fixtures';
 
 const meta: Meta<typeof UserAccountPanel> = {
-  title: 'Identity/ControlPanel/UserAccountPanel',
+  title: 'Identity/UserAccount/UserAccountPanel',
   component: UserAccountPanel,
   args: { account: USER_ACCOUNT, loading: false },
 };

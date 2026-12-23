@@ -39,6 +39,8 @@ import type {
 } from '../types';
 import { LOADED } from '@plone-collective/identity-core/stories/fixtures';
 
+export { USER_ACCOUNT } from '@plone-collective/identity-core/stories/fixtures';
+
 export {
   EMAIL,
   EMAIL_OPTION,
@@ -723,62 +725,6 @@ export const UNCONFIGURED_SERVER_SETTINGS: ServerSettingsPanel = {
  * @param state The store's whole state, as the component's selectors read it.
  * @returns A Storybook decorator.
  */
-/**
- * One account as `@user-account` serves it.
- *
- * Shared, because two stories show it: the panel on its own, and the control
- * panel page that fetches it.
- */
-export const USER_ACCOUNT: UserAccount = {
-  '@id': '/@user-account/erico',
-  userid: 'erico',
-  fullname: 'Érico Andrei',
-  profile_url: '/identity-profiles/erico',
-  identities: [
-    {
-      provider: 'github',
-      title: 'GitHub',
-      subject: '99',
-      created: '2026-03-02T11:40:00+00:00',
-      last_login: '2026-08-21T18:03:00+00:00',
-      provider_configured: true,
-      provider_enabled: true,
-      groups: ['site-editors'],
-    },
-    {
-      provider: 'email',
-      title: 'Email',
-      subject: 'erico@plone.org',
-      created: '2026-01-14T09:12:00+00:00',
-      last_login: null,
-      provider_configured: true,
-      provider_enabled: true,
-      groups: [],
-    },
-  ],
-  emails: [
-    { address: 'erico@plone.org', verified: true, preferred: true },
-    { address: 'erico@example.com', verified: false, preferred: false },
-  ],
-  last_authenticated: '2026-08-21T18:03:00+00:00',
-  events_total: 2,
-  events: [
-    {
-      event: 'authenticated',
-      provider: 'github',
-      success: true,
-      timestamp: '2026-08-21T18:03:00+00:00',
-      detail: {},
-    },
-    {
-      event: 'magic-link-sent',
-      provider: 'email',
-      success: true,
-      timestamp: '2026-08-20T09:00:00+00:00',
-      detail: {},
-    },
-  ],
-};
 
 /**
  * The store slices Volto's own chrome reads, which no story is about.

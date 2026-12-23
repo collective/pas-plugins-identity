@@ -15,22 +15,15 @@
  * opening this page has one of them in mind, not all three. The same tabs the
  * sign-in methods page wears, since that page is this question asked by the
  * account's owner.
- * @module components/ControlPanel/UserAccountPanel
+ * @module components/UserAccount/UserAccountPanel
  */
 import React from 'react';
-import { defineMessages, useIntl } from 'react-intl';
-import { Tabs } from '@plone/components';
-import { Tab, TabList, TabPanel } from 'react-aria-components';
-
-// `@plone/components` ships its CSS separately from its components, so a Tabs
-// rendered without this is unstyled -- the same split `PasswordForm` documents
-// for TextField.css. `.identity-tabs` in the root stylesheet adds the add-on's
-// own colours on top.
-import '@plone/components/src/styles/basic/Tabs.css';
+import { defineMessages } from '#i18n';
 
 import type { UserAccount } from '../../types';
+import { useIdentityUI } from '../IdentityUI/IdentityUI';
 
-import './UserAccountPanel.scss';
+import './UserAccountPanel.css';
 
 const messages = defineMessages({
   loading: { id: 'user-account-loading', defaultMessage: 'Loading…' },
@@ -107,7 +100,9 @@ const messages = defineMessages({
  * @param value An ISO 8601 timestamp, or null.
  * @returns The formatted date, or null.
  */
-export function formatDate(value: string | null | undefined): string | null {
+export function formatTimestamp(
+  value: string | null | undefined,
+): string | null {
   if (!value) {
     return null;
   }
@@ -117,7 +112,7 @@ export function formatDate(value: string | null | undefined): string | null {
   return Number.isNaN(parsed.getTime()) ? null : parsed.toLocaleString();
 }
 
-interface UserAccountPanelProps {
+export interface UserAccountPanelProps {
   account?: UserAccount | null;
   loading: boolean;
   error?: unknown;
@@ -128,41 +123,42 @@ const UserAccountPanel: React.FC<UserAccountPanelProps> = ({
   loading,
   error,
 }) => {
-  const intl = useIntl();
+  const {
+    t,
+    components: { Tabs, TabList, Tab, TabPanel },
+  } = useIdentityUI();
 
   if (loading) {
     return (
       <div className="identity-account" role="status">
-        {intl.formatMessage(messages.loading)}
+        {t(messages.loading)}
       </div>
     );
   }
   if (error || !account) {
     return (
       <div className="identity-account" role="alert">
-        {intl.formatMessage(messages.failed)}
+        {t(messages.failed)}
       </div>
     );
   }
 
-  const lastSeen = formatDate(account.last_authenticated);
+  const lastSeen = formatTimestamp(account.last_authenticated);
 
   return (
     <div className="identity-account">
       <p className="identity-account__last">
-        <strong>{intl.formatMessage(messages.lastAuthenticated)}: </strong>
+        <strong>{t(messages.lastAuthenticated)}: </strong>
         {lastSeen ?? (
-          <span title={intl.formatMessage(messages.neverHelp)}>
-            {intl.formatMessage(messages.never)}
-          </span>
+          <span title={t(messages.neverHelp)}>{t(messages.never)}</span>
         )}
       </p>
 
       <Tabs className="identity-tabs">
-        <TabList aria-label={intl.formatMessage(messages.sections)}>
-          <Tab id="providers">{intl.formatMessage(messages.providers)}</Tab>
-          <Tab id="addresses">{intl.formatMessage(messages.addresses)}</Tab>
-          <Tab id="events">{intl.formatMessage(messages.events)}</Tab>
+        <TabList aria-label={t(messages.sections)}>
+          <Tab id="providers">{t(messages.providers)}</Tab>
+          <Tab id="addresses">{t(messages.addresses)}</Tab>
+          <Tab id="events">{t(messages.events)}</Tab>
         </TabList>
 
         <TabPanel id="providers">
@@ -177,37 +173,38 @@ const UserAccountPanel: React.FC<UserAccountPanelProps> = ({
                     <span
                       className="identity-account__badge"
                       data-state="gone"
-                      title={intl.formatMessage(messages.goneHelp)}
+                      title={t(messages.goneHelp)}
                     >
-                      {intl.formatMessage(messages.gone)}
+                      {t(messages.gone)}
                     </span>
                   ) : !identity.provider_enabled ? (
                     <span
                       className="identity-account__badge"
                       data-state="disabled"
-                      title={intl.formatMessage(messages.disabledHelp)}
+                      title={t(messages.disabledHelp)}
                     >
-                      {intl.formatMessage(messages.disabled)}
+                      {t(messages.disabled)}
                     </span>
                   ) : null}
                   <span className="identity-note">
-                    {intl.formatMessage(messages.linked, {
-                      date: formatDate(identity.created) ?? identity.created,
+                    {t(messages.linked, {
+                      date:
+                        formatTimestamp(identity.created) ?? identity.created,
                     })}
                     {', '}
                     {identity.last_login
-                      ? intl.formatMessage(messages.lastUsed, {
-                          date: formatDate(identity.last_login),
+                      ? t(messages.lastUsed, {
+                          date:
+                            formatTimestamp(identity.last_login) ??
+                            identity.last_login,
                         })
-                      : intl.formatMessage(messages.neverUsed)}
+                      : t(messages.neverUsed)}
                   </span>
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="identity-note">
-              {intl.formatMessage(messages.noProviders)}
-            </p>
+            <p className="identity-note">{t(messages.noProviders)}</p>
           )}
         </TabPanel>
 
@@ -224,16 +221,14 @@ const UserAccountPanel: React.FC<UserAccountPanelProps> = ({
                       className="identity-account__badge"
                       data-state="verified"
                     >
-                      {intl.formatMessage(messages.verified)}
+                      {t(messages.verified)}
                     </span>
                   ) : null}
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="identity-note">
-              {intl.formatMessage(messages.noAddresses)}
-            </p>
+            <p className="identity-note">{t(messages.noAddresses)}</p>
           )}
         </TabPanel>
 
@@ -254,15 +249,13 @@ const UserAccountPanel: React.FC<UserAccountPanelProps> = ({
                   <span className="identity-note">
                     {event.provider}
                     {' · '}
-                    {formatDate(event.timestamp) ?? event.timestamp}
+                    {formatTimestamp(event.timestamp) ?? event.timestamp}
                   </span>
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="identity-note">
-              {intl.formatMessage(messages.noEvents)}
-            </p>
+            <p className="identity-note">{t(messages.noEvents)}</p>
           )}
         </TabPanel>
       </Tabs>

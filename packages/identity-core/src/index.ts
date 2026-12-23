@@ -37,6 +37,7 @@ export { default as HandoffPanel } from './components/Handoff/HandoffPanel';
 export type { HandoffPanelProps } from './components/Handoff/HandoffPanel';
 export { default as IdentitiesList } from './components/Identities/IdentitiesList';
 export { default as ProfileEmails } from './components/Identities/ProfileEmails';
+export * from './components/ManageMembers/messages';
 export { default as LoginCard } from './components/Login/LoginCard';
 export type { LoginCardProps } from './components/Login/LoginCard';
 export { default as LoginForm } from './components/Login/LoginForm';
@@ -49,6 +50,11 @@ export { default as MagicLinkForm } from './components/Login/MagicLinkForm';
 export { default as PasswordForm } from './components/Login/PasswordForm';
 export { default as ProviderButton } from './components/Login/ProviderButton';
 export * from './components/IdentityUI/IdentityUI';
+export {
+  default as UserAccountPanel,
+  formatTimestamp,
+} from './components/UserAccount/UserAccountPanel';
+export type { UserAccountPanelProps } from './components/UserAccount/UserAccountPanel';
 export * from './constants/vocabularies';
 export * from './endpoints';
 export * from './helpers/avatar';
@@ -62,6 +68,7 @@ export * from './helpers/handoff';
 export * from './helpers/iconEnvelope';
 export * from './helpers/identities';
 export * from './helpers/loginSettings';
+export * from './helpers/members';
 export * from './helpers/navigate';
 export * from './helpers/orderedList';
 export * from './helpers/pages';
@@ -73,6 +80,7 @@ export * from './helpers/providerOrder';
 export * from './helpers/returnUrl';
 export * from './helpers/rowmap';
 export * from './helpers/token';
+export * from './helpers/userAccount';
 export * from './helpers/welcome';
 export * from './i18n';
 export * from './types';

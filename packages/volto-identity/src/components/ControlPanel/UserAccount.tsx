@@ -25,30 +25,18 @@ import Icon from '@plone/volto/components/theme/Icon/Icon';
 import Toolbar from '@plone/volto/components/manage/Toolbar/Toolbar';
 import backSVG from '@plone/volto/icons/back.svg';
 
+import {
+  decodeUserid,
+  UserAccountPanel,
+} from '@plone-collective/identity-core';
 import { getUserAccount } from '../../actions';
-import UserAccountPanel from './UserAccountPanel';
+import VoltoIdentityUI from '../IdentityUI/VoltoIdentityUI';
 
 /**
- * The userid a route match carries, as the userid it names.
- *
- * `useParams` hands back a segment react-router has only half decoded: it
- * turns `%20` into a space but leaves `%2F` alone, since a decoded slash
- * would no longer be one segment. `getUserAccount` escapes what it is given,
- * so passing that through unchanged encodes the `%` a second time and asks
- * the backend for a userid nobody has.
- *
- * @param value The raw route parameter.
- * @returns The userid, or the value unchanged when it is not valid escaping
- *   -- a userid may legitimately contain a bare `%`, and refusing to render
- *   the page over it would be worse than asking for it verbatim.
+ * The userid a route match carries, as the userid it names: `identity-core`'s
+ * `decodeUserid`, which the Aurora add-on's account page shares.
  */
-export function decodeUserid(value: string): string {
-  try {
-    return decodeURIComponent(value);
-  } catch {
-    return value;
-  }
-}
+export { decodeUserid };
 
 const messages = defineMessages({
   title: { id: 'Account', defaultMessage: 'Account' },
@@ -93,11 +81,13 @@ const UserAccount: React.FC = () => {
       <Segment.Group raised>
         <Segment className="primary">{heading}</Segment>
         <Segment>
-          <UserAccountPanel
-            account={account}
-            loading={loading}
-            error={request?.error}
-          />
+          <VoltoIdentityUI>
+            <UserAccountPanel
+              account={account}
+              loading={loading}
+              error={request?.error}
+            />
+          </VoltoIdentityUI>
         </Segment>
       </Segment.Group>
       {isClient &&

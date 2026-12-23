@@ -23,6 +23,11 @@ msgstr ""
 msgid "Access withdrawn"
 msgstr "Acceso retirado"
 
+#. Default: "Account"
+#: components/ManageMembers/messages
+msgid "Account"
+msgstr "Cuenta"
+
 #. Default: "Actions"
 #: components/Applications/ApplicationsPanel
 #: components/ControlPanel/messages
@@ -214,6 +219,11 @@ msgstr "Denegar"
 msgid "Details"
 msgstr "Detalles"
 
+#. Default: "Disabled"
+#: components/UserAccount/UserAccountPanel
+msgid "Disabled"
+msgstr "Deshabilitado"
+
 #. Default: "Disabled. Its existing access tokens are refused as well: the audience is checked against this registry on every request."
 #: components/ControlPanel/messages
 msgid "Disabled. Its existing access tokens are refused as well."
@@ -243,6 +253,7 @@ msgstr "Dirección de correo"
 
 #. Default: "Email addresses"
 #: components/Identities/IdentitiesList
+#: components/UserAccount/UserAccountPanel
 msgid "Email addresses"
 msgstr "Direcciones de correo"
 
@@ -258,6 +269,7 @@ msgstr "Habilitado"
 
 #. Default: "Error"
 #: components/ControlPanel/messages
+#: components/ManageMembers/messages
 msgid "Error"
 msgstr "Error"
 
@@ -321,6 +333,11 @@ msgstr "Puede leer:"
 msgid "It will be able to read:"
 msgstr "Podrá leer:"
 
+#. Default: "Last signed in"
+#: components/UserAccount/UserAccountPanel
+msgid "Last signed in"
+msgstr "Último inicio de sesión"
+
 #. Default: "Loading sign-in options…"
 #: components/Login/LoginForm
 msgid "Loading sign-in options"
@@ -371,6 +388,11 @@ msgstr "Hacer preferido"
 msgid "Mapping"
 msgstr "Mapeo"
 
+#. Default: "Next page"
+#: components/ManageMembers/messages
+msgid "Next page"
+msgstr "Página siguiente"
+
 #. Default: "No"
 #: components/ControlPanel/messages
 msgid "No"
@@ -411,6 +433,11 @@ msgstr "Ningún proveedor tiene el ID {id}."
 msgid "No providers are configured yet."
 msgstr "Ningún proveedor está configurado aún."
 
+#. Default: "Not configured"
+#: components/UserAccount/UserAccountPanel
+msgid "Not configured"
+msgstr "No configurado"
+
 #. Default: "Nothing"
 #: components/Applications/ApplicationsPanel
 msgid "Nothing"
@@ -436,6 +463,11 @@ msgstr "Las claves antiguas permanecen en el anillo para que los tokens ya emiti
 msgid "Only allow it if you started the sign-in from that application yourself."
 msgstr "Permítalo solo si usted mismo inició el acceso desde esa aplicación. Podrá hacer todo lo que usted puede hacer en este sitio."
 
+#. Default: "Page"
+#: components/ManageMembers/messages
+msgid "Page"
+msgstr "Página"
+
 #. Default: "Password"
 #: components/Login/PasswordForm
 msgid "Password"
@@ -450,6 +482,11 @@ msgstr "Complete {fields} antes de que pueda continuar."
 #: components/Identities/ProfileEmails
 msgid "Preferred"
 msgstr "Preferido"
+
+#. Default: "Previous page"
+#: components/ManageMembers/messages
+msgid "Previous page"
+msgstr "Página anterior"
 
 #. Default: "Profile field"
 #: helpers/providerForm
@@ -505,6 +542,11 @@ msgstr "Se llegó a {endpoint} (no se publicó el conjunto de claves)"
 #: components/Applications/ApplicationsPanel
 msgid "Reads"
 msgstr "Lee"
+
+#. Default: "Recent activity"
+#: components/UserAccount/UserAccountPanel
+msgid "Recent activity"
+msgstr "Actividad reciente"
 
 #. Default: "Register a client"
 #: components/ControlPanel/messages
@@ -590,6 +632,7 @@ msgstr "Inicie sesión con una contraseña"
 
 #. Default: "Sign-in methods"
 #: components/Identities/IdentitiesList
+#: components/UserAccount/UserAccountPanel
 msgid "Sign-in methods"
 msgstr "Métodos de inicio de sesión"
 
@@ -737,6 +780,7 @@ msgstr "¿Anular el registro de este cliente?"
 
 #. Default: "Verified"
 #: components/Identities/ProfileEmails
+#: components/UserAccount/UserAccountPanel
 msgid "Verified"
 msgstr "Verificado"
 
@@ -857,10 +901,125 @@ msgstr "No hay dirección de correo esperando ser confirmada."
 msgid "confirm-email-submit"
 msgstr "Confirmar"
 
+#. Default: "Loading members…"
+#: components/ManageMembers/messages
+msgid "group-view-loading"
+msgstr "Cargando miembros…"
+
+#. Default: "Nobody in this group matches “{query}”."
+#: components/ManageMembers/messages
+msgid "group-view-no-match"
+msgstr "Nadie en este grupo coincide con “{query}”."
+
+#. Default: "Pages of members"
+#: components/ManageMembers/messages
+msgid "group-view-pages"
+msgstr "Páginas de miembros"
+
+#. Default: "Search members"
+#: components/ManageMembers/messages
+msgid "group-view-search"
+msgstr "Buscar miembros"
+
+#. Default: "Name or login"
+#: components/ManageMembers/messages
+msgid "group-view-search-placeholder"
+msgstr "Nombre o nombre de usuario"
+
+#. Default: "Searching…"
+#: components/ManageMembers/messages
+msgid "group-view-searching"
+msgstr "Buscando…"
+
 #. Default: "How you sign in"
 #: components/Identities/IdentitiesList
 msgid "identities-sections"
 msgstr "Cómo inicia sesión"
+
+#. Default: "Add members"
+#: components/ManageMembers/messages
+msgid "manage-members-add"
+msgstr "Añadir miembros"
+
+#. Default: "{count, plural, =0 {Add} one {Add # member} other {Add # members}}"
+#: components/ManageMembers/messages
+msgid "manage-members-add-button"
+msgstr "{count, plural, =0 {Añadir} one {Añadir # miembro} other {Añadir # miembros}}"
+
+#. Default: "Nobody matches “{query}”."
+#: components/ManageMembers/messages
+msgid "manage-members-add-nothing"
+msgstr "Nadie coincide con «{query}»."
+
+#. Default: "Name, login or group"
+#: components/ManageMembers/messages
+msgid "manage-members-add-placeholder"
+msgstr "Nombre, login o grupo"
+
+#. Default: "Find people or groups"
+#: components/ManageMembers/messages
+msgid "manage-members-add-search"
+msgstr "Buscar personas o grupos"
+
+#. Default: "To add"
+#: components/ManageMembers/messages
+msgid "manage-members-add-selected"
+msgstr "Para añadir"
+
+#. Default: "Do not add {name}"
+#: components/ManageMembers/messages
+msgid "manage-members-add-unselect"
+msgstr "No añadir a {name}"
+
+#. Default: "Members added"
+#: components/ManageMembers/messages
+msgid "manage-members-added"
+msgstr "Miembros añadidos"
+
+#. Default: "Back to the group"
+#: components/ManageMembers/messages
+msgid "manage-members-back"
+msgstr "Volver al grupo"
+
+#. Default: "Direct members"
+#: components/ManageMembers/messages
+msgid "manage-members-direct"
+msgstr "Miembros directos"
+
+#. Default: "People who are in this group through a nested group are removed from that group."
+#: components/ManageMembers/messages
+msgid "manage-members-direct-help"
+msgstr "Quien está en este grupo a través de un grupo anidado se elimina de ese grupo."
+
+#. Default: "Nobody is in this group itself yet."
+#: components/ManageMembers/messages
+msgid "manage-members-empty"
+msgstr "Todavía no hay nadie directamente en este grupo."
+
+#. Default: "Group"
+#: components/ManageMembers/messages
+msgid "manage-members-group"
+msgstr "Grupo"
+
+#. Default: "You cannot change who is in this group. That needs permission to manage users and groups."
+#: components/ManageMembers/messages
+msgid "manage-members-refused"
+msgstr "No puede cambiar quién está en este grupo. Para ello hace falta permiso para gestionar usuarios y grupos."
+
+#. Default: "Remove {name} from this group"
+#: components/ManageMembers/messages
+msgid "manage-members-remove-label"
+msgstr "Eliminar a {name} de este grupo"
+
+#. Default: "Member removed"
+#: components/ManageMembers/messages
+msgid "manage-members-removed"
+msgstr "Miembro eliminado"
+
+#. Default: "Members of {group}"
+#: components/ManageMembers/messages
+msgid "manage-members-title"
+msgstr "Miembros de {group}"
 
 #. Default: "nothing beyond the fact that you signed in"
 #: components/Consent/ConsentPanel
@@ -946,6 +1105,71 @@ msgstr "Probar la conexión con {title}"
 #: components/ControlPanel/messages
 msgid "signing"
 msgstr "firma"
+
+#. Default: "The provider is switched off, so this identity cannot sign anybody in."
+#: components/UserAccount/UserAccountPanel
+msgid "user-account-disabled-help"
+msgstr "El proveedor está desactivado, por lo que esta identidad no puede iniciar sesión a nadie."
+
+#. Default: "That could not be read."
+#: components/UserAccount/UserAccountPanel
+msgid "user-account-failed"
+msgstr "Eso no pudo ser leído."
+
+#. Default: "The provider was removed while this identity was still stored against it. Nobody can sign in through it, and nothing was deleted."
+#: components/UserAccount/UserAccountPanel
+msgid "user-account-gone-help"
+msgstr "El proveedor fue removido mientras esta identidad aún estaba almacenada contra él. Nadie puede iniciar sesión a través de él, y nada fue eliminado."
+
+#. Default: "last used {date}"
+#: components/UserAccount/UserAccountPanel
+msgid "user-account-last-used"
+msgstr "usado por última vez {date}"
+
+#. Default: "linked {date}"
+#: components/UserAccount/UserAccountPanel
+msgid "user-account-linked"
+msgstr "vinculado {date}"
+
+#. Default: "Loading…"
+#: components/UserAccount/UserAccountPanel
+msgid "user-account-loading"
+msgstr "Cargando…"
+
+#. Default: "Not in the retained log"
+#: components/UserAccount/UserAccountPanel
+msgid "user-account-never"
+msgstr "No en el registro retenido"
+
+#. Default: "Not the same as never: the authentication log is bounded, so an account dormant longer than the retention period has had its entries dropped."
+#: components/UserAccount/UserAccountPanel
+msgid "user-account-never-help"
+msgstr "No es lo mismo que nunca: el registro de autenticación está limitado, por lo que una cuenta inactiva más tiempo que el período de retención ha tenido sus entradas descartadas."
+
+#. Default: "never used"
+#: components/UserAccount/UserAccountPanel
+msgid "user-account-never-used"
+msgstr "nunca usado"
+
+#. Default: "This account has no profile, so it carries no addresses."
+#: components/UserAccount/UserAccountPanel
+msgid "user-account-no-addresses"
+msgstr "Esta cuenta no tiene perfil, por lo que no lleva direcciones."
+
+#. Default: "Nothing recorded."
+#: components/UserAccount/UserAccountPanel
+msgid "user-account-no-events"
+msgstr "Nada grabado."
+
+#. Default: "This account signs in with a password only."
+#: components/UserAccount/UserAccountPanel
+msgid "user-account-no-providers"
+msgstr "Esta cuenta inicia sesión solo con contraseña."
+
+#. Default: "What this account is made of"
+#: components/UserAccount/UserAccountPanel
+msgid "user-account-sections"
+msgstr "De qué se hace esta cuenta"
 
 #. Default: "verifying only"
 #: components/ControlPanel/messages
