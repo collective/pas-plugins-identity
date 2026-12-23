@@ -1,12 +1,10 @@
 import type { ConfigType } from '@plone/registry';
 import GroupView from '../components/Views/GroupsView/GroupView';
 import ProfileView from '../components/Views/ProfileView';
+import { GROUP_TYPE, PROFILE_TYPE } from '@plone-collective/identity-core';
 
-/** Portal type of a user's Profile. */
-export const PROFILE_TYPE = 'UserProfile';
-
-/** Portal type of a group. */
-export const GROUP_TYPE = 'UserGroup';
+/** The portal types, which `identity-core` names for both frontends. */
+export { GROUP_TYPE, PROFILE_TYPE };
 
 /**
  * Give the two principal types views of their own.

@@ -46,7 +46,7 @@
  */
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { defineMessages, useIntl } from 'react-intl';
+import { useIntl } from 'react-intl';
 import { Link } from 'react-router-dom';
 import { Container } from 'semantic-ui-react';
 
@@ -55,41 +55,19 @@ import { flattenToAppURL } from '@plone/volto/helpers/Url/Url';
 
 import { listGroupMembers, searchGroupMembers } from '../../../actions';
 import BelowTitleSlot from '../BelowTitleSlot';
-import GroupLinks from './GroupLinks';
+import {
+  GroupLinks,
+  groupViewMessages as messages,
+  MembersCount,
+} from '@plone-collective/identity-core';
+import VoltoIdentityUI from '../../IdentityUI/VoltoIdentityUI';
 import MemberResults from './MemberResults';
 import MemberSearch, { useMemberQuery } from './MemberSearch';
-import MembersCount from './MembersCount';
 import { useMemberPage } from './MembersPagination';
 import { MANAGE_MEMBERS_VIEW } from '../../ManageMembers/ManageMembers';
 import type { GroupContent, GroupMembers } from '../../../types';
 
 import './GroupView.scss';
-
-const messages = defineMessages({
-  nested: {
-    id: 'Groups in this group',
-    defaultMessage: 'Groups in this group',
-  },
-  nestedHelp: {
-    id: 'group-view-nested-help',
-    defaultMessage:
-      'Everybody in these groups is in this one as well, at any depth.',
-  },
-  partOf: { id: 'Part of', defaultMessage: 'Part of' },
-  members: { id: 'Members', defaultMessage: 'Members' },
-  noMembers: {
-    id: 'group-view-no-members',
-    defaultMessage: 'Nobody is in this group yet.',
-  },
-  refused: {
-    id: 'group-view-refused',
-    defaultMessage:
-      'You can see this group but not who is in it. A membership list is ' +
-      'visible to its own members and to somebody who manages users.',
-  },
-  loading: { id: 'group-view-loading', defaultMessage: 'Loading members…' },
-  manage: { id: 'group-view-manage', defaultMessage: 'Manage members' },
-});
 
 interface GroupViewProps {
   content: GroupContent;
@@ -146,10 +124,12 @@ const GroupView: React.FC<GroupViewProps> = ({ content }) => {
   } else {
     members = (
       <>
-        <MembersCount
-          total={summary.members_total}
-          direct={summary.direct_members_total}
-        />
+        <VoltoIdentityUI>
+          <MembersCount
+            total={summary.members_total}
+            direct={summary.direct_members_total}
+          />
+        </VoltoIdentityUI>
         <MemberSearch />
         <MemberResults groupId={groupId} query={query} result={result} />
       </>
@@ -165,17 +145,19 @@ const GroupView: React.FC<GroupViewProps> = ({ content }) => {
         <p className="documentDescription">{content.description}</p>
       ) : null}
 
-      <GroupLinks
-        className="identity-group-view__parents"
-        title={intl.formatMessage(messages.partOf)}
-        groups={summary?.parent_groups ?? []}
-      />
-      <GroupLinks
-        className="identity-group-view__nested"
-        title={intl.formatMessage(messages.nested)}
-        help={intl.formatMessage(messages.nestedHelp)}
-        groups={summary?.nested_groups ?? []}
-      />
+      <VoltoIdentityUI>
+        <GroupLinks
+          className="identity-group-view__parents"
+          title={intl.formatMessage(messages.partOf)}
+          groups={summary?.parent_groups ?? []}
+        />
+        <GroupLinks
+          className="identity-group-view__nested"
+          title={intl.formatMessage(messages.nested)}
+          help={intl.formatMessage(messages.nestedHelp)}
+          groups={summary?.nested_groups ?? []}
+        />
+      </VoltoIdentityUI>
 
       <section className="identity-group-view__members">
         <div className="identity-group-view__members-header">

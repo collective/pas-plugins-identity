@@ -11,7 +11,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useHistory, useLocation } from 'react-router-dom';
-import { defineMessages, useIntl } from 'react-intl';
+import { useIntl } from 'react-intl';
 
 import {
   listLoginOptions,
@@ -22,22 +22,15 @@ import { login } from '@plone/volto/actions/userSession/userSession';
 
 import { withHandoff } from '@plone-collective/identity-core';
 import { HANDOFF_PATH } from '../../config/paths';
-import { goTo, returnUrl } from '@plone-collective/identity-core';
+import {
+  goTo,
+  loginCardDescription,
+  loginCardMessages as messages,
+  returnUrl,
+} from '@plone-collective/identity-core';
 import { showPloneLogin } from '../../helpers/showPloneLogin';
 import type { LoginOption } from '../../types';
 import type { LoginFormProps } from '@plone-collective/identity-core';
-
-const messages = defineMessages({
-  title: { id: 'Log in', defaultMessage: 'Log in' },
-  chooseHow: {
-    id: 'Choose how you would like to sign in.',
-    defaultMessage: 'Choose how you would like to sign in.',
-  },
-  signInLocally: {
-    id: 'Sign in with your account on this site.',
-    defaultMessage: 'Sign in with your account on this site.',
-  },
-});
 
 /** What the login card is given, as `useLogin` answers it. */
 export interface LoginState {
@@ -176,11 +169,11 @@ export function useLogin(): LoginState {
   // is nothing below to name, so the strip is left out rather than guessing
   // -- guessing means the wrong sentence on screen and then a second one
   // replacing it.
-  const description = answered
-    ? intl.formatMessage(
-        providers?.data?.length ? messages.chooseHow : messages.signInLocally,
-      )
-    : undefined;
+  const description = loginCardDescription(
+    answered,
+    Boolean(providers?.data?.length),
+    (message, values) => intl.formatMessage(message, values),
+  );
 
   return {
     form: {

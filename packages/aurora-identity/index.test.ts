@@ -2,7 +2,12 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import config from '@plone/registry';
 import type { ConfigType } from '@plone/registry';
 import type { ReactRouterRouteEntry } from '@plone/types';
-import { IDENTITY_PAGES } from '@plone-collective/identity-core';
+import {
+  IDENTITY_BLOCKS,
+  IDENTITY_CONTENT_TYPES,
+  IDENTITY_PAGES,
+  IDENTITY_WIDGETS,
+} from '@plone-collective/identity-core';
 
 import install from './index';
 import ProviderIconWidget from './components/Widgets/ProviderIconWidget';
@@ -80,6 +85,14 @@ describe('installing the add-on', () => {
       } as unknown as ReactRouterRouteEntry,
     ];
     config.widgets = { ...config.widgets, widget: {} } as typeof config.widgets;
+    config.blocks = {
+      ...config.blocks,
+      blocksConfig: {},
+    } as typeof config.blocks;
+    config.views = {
+      ...config.views,
+      contentTypesViews: {},
+    } as typeof config.views;
   });
 
   it("puts the control panels inside CMS UI's frame, each with its own id", () => {
@@ -103,6 +116,29 @@ describe('installing the add-on', () => {
 
     const paths = routePaths(config.routes!).map((route) => route.path);
     expect(paths).toContain(PATHS[page]);
+  });
+
+  // The same rule for what is not a page (#181, D7): every block, content
+  // type view and widget the Volto add-on registers, this one registers too.
+  it.each(IDENTITY_BLOCKS)('registers the %s block', (id) => {
+    install(config as unknown as ConfigType);
+
+    expect(
+      (config.blocks.blocksConfig as Record<string, { view?: unknown }>)[id]
+        ?.view,
+    ).toBeTruthy();
+  });
+
+  it.each(IDENTITY_CONTENT_TYPES)('gives %s a view', (portalType) => {
+    install(config as unknown as ConfigType);
+
+    expect(config.views.contentTypesViews[portalType]).toBeTruthy();
+  });
+
+  it.each(IDENTITY_WIDGETS)('registers the %s widget', (name) => {
+    install(config as unknown as ConfigType);
+
+    expect(config.getWidget(name, 'widget')).toBeTruthy();
   });
 
   it("renders its own login page at CMS UI's /login", () => {

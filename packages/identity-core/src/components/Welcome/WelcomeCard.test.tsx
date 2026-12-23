@@ -20,7 +20,10 @@ const EVERYTHING = {
 function summary(): Record<string, string> {
   const terms = Array.from(document.querySelectorAll('dt'));
   return Object.fromEntries(
-    terms.map((dt) => [dt.textContent, dt.nextElementSibling?.textContent]),
+    terms.map((dt) => [
+      dt.textContent ?? '',
+      dt.nextElementSibling?.textContent ?? '',
+    ]),
   );
 }
 

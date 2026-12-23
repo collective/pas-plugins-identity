@@ -1,0 +1,62 @@
+/**
+ * The Profile and group pages: the rhythm the Volto add-on's views have,
+ * around `identity-core`'s parts, which style themselves.
+ */
+.identity-group-view section {
+  margin-top: var(--identity-gap);
+}
+
+.identity-group-view h2 {
+  margin-bottom: 4px;
+  font-size: 1.15em;
+}
+
+.identity-group-view__members-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.identity-member-results ul {
+  padding: 0;
+  margin: 8px 0 0;
+  list-style: none;
+}
+
+.identity-members-pagination {
+  margin-top: 1rem;
+}
+
+/* The search box: a label over an outlined field and its button. */
+.identity-member-search {
+  display: flex;
+  max-width: 28em;
+  flex-direction: column;
+  margin: var(--identity-gap) 0 4px;
+  gap: 6px;
+}
+
+.identity-member-search label {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.identity-member-search__field {
+  display: flex;
+  gap: 8px;
+}
+
+.identity-member-search input {
+  min-width: 0;
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid var(--identity-field-border);
+  border-radius: var(--identity-radius);
+  font-size: 1rem;
+}
+
+.identity-profile-view__account {
+  margin: 0 0 var(--identity-gap);
+}

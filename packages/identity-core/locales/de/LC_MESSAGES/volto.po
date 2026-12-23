@@ -78,6 +78,11 @@ msgstr "Anwendung"
 msgid "Applications"
 msgstr "Anwendungen"
 
+#. Default: "Authenticated with"
+#: components/Welcome/messages
+msgid "Authenticated with"
+msgstr "Authentifiziert mit"
+
 #. Default: "Authorized"
 #: components/Applications/ApplicationsPanel
 msgid "Authorized"
@@ -124,6 +129,11 @@ msgstr "Änderungen gespeichert"
 #: components/ControlPanel/messages
 msgid "Choose a file"
 msgstr "Wählen Sie eine Datei"
+
+#. Default: "Choose how you would like to sign in."
+#: components/Login/messages
+msgid "Choose how you would like to sign in."
+msgstr "Wählen Sie, wie Sie sich anmelden möchten."
 
 #. Default: "Claim"
 #: helpers/providerForm
@@ -191,6 +201,11 @@ msgstr "Kopiert"
 msgid "Copy"
 msgstr "Kopieren"
 
+#. Default: "Default"
+#: components/Welcome/messages
+msgid "Default"
+msgstr "Standard"
+
 #. Default: "Delete"
 #: components/ControlPanel/messages
 msgid "Delete"
@@ -238,6 +253,11 @@ msgstr "Bearbeiten"
 #: components/Identities/ProfileEmails
 msgid "Edit your profile"
 msgstr "Bearbeiten Sie Ihr Profil"
+
+#. Default: "Editing"
+#: components/Welcome/messages
+msgid "Editing"
+msgstr "Bearbeitung"
 
 #. Default: "Email address"
 #: components/Login/MagicLinkForm
@@ -291,6 +311,16 @@ msgstr "Gruppe"
 msgid "Group map"
 msgstr "Gruppenzuordnung"
 
+#. Default: "Groups in this group"
+#: components/GroupView/messages
+msgid "Groups in this group"
+msgstr "Gruppen in dieser Gruppe"
+
+#. Default: "Hello {fullname}!"
+#: components/Welcome/messages
+msgid "Hello {fullname}!"
+msgstr "Hallo {fullname}!"
+
 #. Default: "I have saved it"
 #: components/ControlPanel/messages
 msgid "I have saved it"
@@ -326,10 +356,20 @@ msgstr "Es kann lesen:"
 msgid "It will be able to read:"
 msgstr "Es wird lesen können:"
 
+#. Default: "Last login"
+#: components/Welcome/messages
+msgid "Last login"
+msgstr "Letzte Anmeldung"
+
 #. Default: "Last signed in"
 #: components/UserAccount/UserAccountPanel
 msgid "Last signed in"
 msgstr "Zuletzt angemeldet"
+
+#. Default: "Link to their profile"
+#: components/Welcome/messages
+msgid "Link to their profile"
+msgstr "Verknüpfung zu ihrem Profil"
 
 #. Default: "Loading sign-in options…"
 #: components/Login/LoginForm
@@ -358,6 +398,7 @@ msgstr "Lokale Gruppe"
 
 #. Default: "Log in"
 #: components/Callback/CallbackCard
+#: components/Login/messages
 msgid "Log in"
 msgstr "Anmelden"
 
@@ -380,6 +421,11 @@ msgstr "Als bevorzugt einstellen"
 #: helpers/providerForm
 msgid "Mapping"
 msgstr "Zuordnung"
+
+#. Default: "Members"
+#: components/GroupView/messages
+msgid "Members"
+msgstr "Mitglieder"
 
 #. Default: "Next page"
 #: components/ManageMembers/messages
@@ -461,10 +507,20 @@ msgstr "Erlauben Sie dies nur, wenn Sie die Anmeldung selbst in dieser Anwendung
 msgid "Page"
 msgstr "Seite"
 
+#. Default: "Part of"
+#: components/GroupView/messages
+msgid "Part of"
+msgstr "Teil von"
+
 #. Default: "Password"
 #: components/Login/PasswordForm
 msgid "Password"
 msgstr "Passwort"
+
+#. Default: "Plain text. {username} is the name the user signs in with, and {fullname} their full name."
+#: components/Welcome/messages
+msgid "Plain text. {username} is the name the user signs in with, and {fullname} their full name."
+msgstr "Nur Text. {username} ist der Name, mit dem sich der Benutzer anmeldet, und {fullname} sein vollständiger Name."
 
 #. Default: "Please fill in {fields} before you can continue."
 #: components/CompleteProfile/CompleteProfileCard
@@ -475,6 +531,16 @@ msgstr "Bitte füllen Sie {fields} aus, bevor Sie fortfahren können."
 #: components/Identities/ProfileEmails
 msgid "Preferred"
 msgstr "Bevorzugt"
+
+#. Default: "Preferred email"
+#: components/Welcome/messages
+msgid "Preferred email"
+msgstr "Bevorzugte E-Mail"
+
+#. Default: "Preview the sign-in options"
+#: components/Welcome/messages
+msgid "Preview the sign-in options"
+msgstr "Vorschau der Anmeldeoptionen"
 
 #. Default: "Previous page"
 #: components/ManageMembers/messages
@@ -623,6 +689,16 @@ msgstr "Anmelden"
 msgid "Sign in with a password"
 msgstr "Mit einem Passwort anmelden"
 
+#. Default: "Sign in with your account on this site."
+#: components/Login/messages
+msgid "Sign in with your account on this site."
+msgstr "Melden Sie sich mit Ihrem Konto auf dieser Website an."
+
+#. Default: "Sign-in"
+#: components/Welcome/messages
+msgid "Sign-in"
+msgstr "Anmeldung"
+
 #. Default: "Sign-in methods"
 #: components/Identities/IdentitiesList
 #: components/UserAccount/UserAccountPanel
@@ -721,6 +797,11 @@ msgstr "Die Servereinstellungen konnten nicht gelesen werden und können daher h
 msgid "The site settings could not be read"
 msgstr "Die Website-Einstellungen konnten nicht gelesen werden, daher können sie hier nicht bearbeitet werden. Die wahrscheinlichste Ursache ist ein Einstellungsfeld ohne Registrierungsdatensatz, was passiert, wenn das Add-on einen erhielt und sein Profil seitdem nicht erneut angewendet wurde."
 
+#. Default: "Their preferred email"
+#: components/Welcome/messages
+msgid "Their preferred email"
+msgstr "Ihre bevorzugte E-Mail"
+
 #. Default: "This application is disabled and is being refused already."
 #: components/Applications/ApplicationsPanel
 msgid "This application is disabled and is being refused already."
@@ -782,6 +863,31 @@ msgstr "Verifiziert"
 msgid "Verify"
 msgstr "Verifizieren"
 
+#. Default: "Welcome"
+#: components/Welcome/messages
+msgid "Welcome"
+msgstr "Willkommen"
+
+#. Default: "Welcome message"
+#: components/Welcome/messages
+msgid "Welcome message"
+msgstr "Willkommensnachricht"
+
+#. Default: "What they signed in with"
+#: components/Welcome/messages
+msgid "What they signed in with"
+msgstr "Womit sie sich anmeldeten"
+
+#. Default: "When they last signed in"
+#: components/Welcome/messages
+msgid "When they last signed in"
+msgstr "Wann sie sich zuletzt anmeldeten"
+
+#. Default: "While editing only: show what a visitor who is not signed in sees."
+#: components/Welcome/messages
+msgid "While editing only: show what a visitor who is not signed in sees."
+msgstr "Nur beim Bearbeiten: Zeigen Sie, was ein nicht angemeldeter Besucher sieht."
+
 #. Default: "Withdraw access"
 #: components/Applications/ApplicationsPanel
 #: components/Applications/messages
@@ -827,6 +933,11 @@ msgstr "Sie haben keine Anwendung autorisiert. Alles, bei dem Sie sich mit diese
 #: components/Identities/ProfileEmails
 msgid "Your email addresses"
 msgstr "Ihre E-Mail-Adressen"
+
+#. Default: "Your profile"
+#: components/Welcome/messages
+msgid "Your profile"
+msgstr "Ihr Profil"
 
 #. Default: "Your profile needs a few more details before you can continue."
 #: components/CompleteProfile/CompleteProfileCard
@@ -894,20 +1005,57 @@ msgstr "Es gibt keine E-Mail-Adresse, die auf Bestätigung wartet."
 msgid "confirm-email-submit"
 msgstr "Bestätigen"
 
+#. Default: "directly"
+#: components/GroupView/messages
+msgid "group-view-direct-total"
+msgstr "direkt"
+
+#. Default: "through nested groups"
+#: components/GroupView/messages
+msgid "group-view-inherited-total"
+msgstr "durch verschachtelte Gruppen"
+
 #. Default: "Loading members…"
+#: components/GroupView/messages
 #: components/ManageMembers/messages
 msgid "group-view-loading"
 msgstr "Mitglieder werden geladen…"
 
+#. Default: "Manage members"
+#: components/GroupView/messages
+msgid "group-view-manage"
+msgstr "Mitglieder verwalten"
+
+#. Default: "{count, plural, one {member} other {members}}"
+#: components/GroupView/messages
+msgid "group-view-members-total"
+msgstr "{count, plural, one {Mitglied} other {Mitglieder}}"
+
+#. Default: "Everybody in these groups is in this one as well, at any depth."
+#: components/GroupView/messages
+msgid "group-view-nested-help"
+msgstr "Jeder in diesen Gruppen ist auch in dieser, in beliebiger Tiefe."
+
 #. Default: "Nobody in this group matches “{query}”."
+#: components/GroupView/messages
 #: components/ManageMembers/messages
 msgid "group-view-no-match"
 msgstr "Niemand in dieser Gruppe passt zu „{query}“."
+
+#. Default: "Nobody is in this group yet."
+#: components/GroupView/messages
+msgid "group-view-no-members"
+msgstr "Bisher niemand in dieser Gruppe."
 
 #. Default: "Pages of members"
 #: components/ManageMembers/messages
 msgid "group-view-pages"
 msgstr "Seiten der Mitglieder"
+
+#. Default: "You can see this group but not who is in it. A membership list is visible to its own members and to somebody who manages users."
+#: components/GroupView/messages
+msgid "group-view-refused"
+msgstr "Sie können diese Gruppe sehen, aber nicht wer darin ist. Eine Mitgliederliste ist sichtbar für ihre eigenen Mitglieder und für jemanden, der Benutzer verwaltet."
 
 #. Default: "Search members"
 #: components/ManageMembers/messages
@@ -920,9 +1068,15 @@ msgid "group-view-search-placeholder"
 msgstr "Name oder Anmeldename"
 
 #. Default: "Searching…"
+#: components/GroupView/messages
 #: components/ManageMembers/messages
 msgid "group-view-searching"
 msgstr "Suche läuft…"
+
+#. Default: "through {groups}"
+#: components/GroupView/messages
+msgid "group-view-through"
+msgstr "durch {groups}"
 
 #. Default: "How you sign in"
 #: components/Identities/IdentitiesList
@@ -1014,10 +1168,20 @@ msgstr "Mitglied entfernt"
 msgid "manage-members-title"
 msgstr "Mitglieder von {group}"
 
+#. Default: "not verified"
+#: components/Welcome/messages
+msgid "not verified"
+msgstr "nicht verifiziert"
+
 #. Default: "nothing beyond the fact that you signed in"
 #: components/Consent/ConsentPanel
 msgid "nothing beyond the fact that you signed in"
 msgstr "nichts außer der Tatsache, dass Sie sich anmeldeten"
+
+#. Default: "{value} is already on the list."
+#: helpers/stringList
+msgid "ordered-list-duplicate"
+msgstr "{value} ist bereits in der Liste."
 
 #. Default: "Move an address to the top to make it the one this site uses for you."
 #: components/Identities/ProfileEmails
@@ -1048,6 +1212,11 @@ msgstr "Die Adresse, die diese Website für Sie verwendet: die erste verifiziert
 #: components/Identities/ProfileEmails
 msgid "profile-emails-sent"
 msgstr "Überprüfen Sie dieses Postfach. Der Link bestätigt die Adresse; es meldet niemanden an."
+
+#. Default: "Unnamed user"
+#: components/ProfileView/messages
+msgid "profile-view-unnamed"
+msgstr "Unbenannter Benutzer"
 
 #. Default: "Which service this provider talks to. It decides the rest of the form, and it cannot be changed afterwards."
 #: helpers/providerForm
@@ -1163,6 +1332,11 @@ msgstr "Dieses Konto meldet sich nur mit einem Passwort an."
 #: components/UserAccount/UserAccountPanel
 msgid "user-account-sections"
 msgstr "Woraus dieses Konto besteht"
+
+#. Default: "verified"
+#: components/Welcome/messages
+msgid "verified"
+msgstr "verifiziert"
 
 #. Default: "verifying only"
 #: components/ControlPanel/messages

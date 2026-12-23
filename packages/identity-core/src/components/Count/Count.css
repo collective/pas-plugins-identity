@@ -42,9 +42,9 @@
 .identity-count--secondary {
   border-top: var(--identity-count-border);
   background: var(--identity-count-secondary-bg);
+}
 
-  .identity-count__value {
-    color: var(--identity-count-secondary-value-color);
-    font-weight: var(--identity-count-secondary-value-weight);
-  }
+.identity-count--secondary .identity-count__value {
+  color: var(--identity-count-secondary-value-color);
+  font-weight: var(--identity-count-secondary-value-weight);
 }

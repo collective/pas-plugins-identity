@@ -22,6 +22,7 @@ import { translateDefault } from '#i18n';
 import type { Translate } from '#i18n';
 import { Tab, TabList, TabPanel, Tabs } from '../Tabs/Tabs';
 import TextField from '../TextField/TextField';
+import { toAppPath } from '../../helpers/firstLogin';
 import type { TextFieldProps } from '../TextField/TextField';
 
 /** A link to a path inside the site. */
@@ -90,6 +91,15 @@ export interface IdentityUI {
    * of a message.
    */
   locale: string;
+  /**
+   * Turn a URL the backend answered with into a path inside the site.
+   *
+   * The backend names content by its own absolute URL, which in a split
+   * deployment is not one the browser can route to. The default strips the
+   * origin; Volto lends its `flattenToAppURL`, which also strips a
+   * configured API path.
+   */
+  toPath: (url: string) => string;
 }
 
 /**
@@ -148,6 +158,7 @@ export const defaultIdentityUI: IdentityUI = {
     passwordReset: '/passwordreset',
   },
   locale: 'en',
+  toPath: (url) => toAppPath(url),
   components: { TextField, Tabs, TabList, Tab, TabPanel },
 };
 
@@ -169,6 +180,7 @@ export function IdentityUIProvider({
   paths,
   locale,
   components,
+  toPath,
   children,
 }: Partial<Omit<IdentityUI, 'icons' | 'paths' | 'components'>> & {
   icons?: Partial<IdentityIcons>;
@@ -183,6 +195,7 @@ export function IdentityUIProvider({
     paths: { ...defaultIdentityUI.paths, ...paths },
     components: { ...defaultIdentityUI.components, ...components },
     locale: locale ?? defaultIdentityUI.locale,
+    toPath: toPath ?? defaultIdentityUI.toPath,
   };
   return (
     <IdentityUIContext.Provider value={value}>

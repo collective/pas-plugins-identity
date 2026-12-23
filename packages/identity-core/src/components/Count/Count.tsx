@@ -11,9 +11,10 @@
  * @module components/Count/Count
  */
 import React from 'react';
-import { useIntl } from 'react-intl';
 
-import './Count.scss';
+import { useIdentityUI } from '../IdentityUI/IdentityUI';
+
+import './Count.css';
 
 export interface CountProps {
   /** The figure. */
@@ -24,8 +25,24 @@ export interface CountProps {
   secondary?: boolean;
 }
 
+/**
+ * Format a number for a locale, falling back to English for a tag the
+ * runtime does not know.
+ *
+ * @param value The number.
+ * @param locale A BCP 47 tag.
+ * @returns The formatted number.
+ */
+export function formatCount(value: number, locale: string): string {
+  try {
+    return new Intl.NumberFormat(locale).format(value);
+  } catch {
+    return new Intl.NumberFormat('en').format(value);
+  }
+}
+
 const Count: React.FC<CountProps> = ({ value, label, secondary = false }) => {
-  const intl = useIntl();
+  const { locale } = useIdentityUI();
   return (
     <div
       className={
@@ -34,7 +51,9 @@ const Count: React.FC<CountProps> = ({ value, label, secondary = false }) => {
           : 'identity-count'
       }
     >
-      <span className="identity-count__value">{intl.formatNumber(value)}</span>{' '}
+      <span className="identity-count__value">
+        {formatCount(value, locale)}
+      </span>{' '}
       <span className="identity-count__label">{label}</span>
     </div>
   );

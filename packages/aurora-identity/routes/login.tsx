@@ -32,7 +32,6 @@ import {
   LoginForm,
   returnUrl,
 } from '@plone-collective/identity-core';
-import type { LoginOption } from '@plone-collective/identity-core';
 import type { GetSlotArgs } from '@plone/types';
 import { useTranslation } from 'react-i18next';
 import {
@@ -51,6 +50,7 @@ import { backendUrl } from '../lib/backend';
 import { landingFor, loginHandoff } from '../lib/handoff';
 import { afterSignIn, HANDOFF_PATH, startPath } from '../lib/paths';
 import { loginSettings } from '../lib/settings';
+import { listOptions } from '../lib/signIn';
 import type { IdentitySettings } from '../lib/settings';
 
 import './login.css';
@@ -62,37 +62,6 @@ interface ActionResult {
   sent?: boolean;
   /** The backend's status, when it refused. */
   error?: number;
-}
-
-/**
- * Ask the backend for this add-on's ways in, among `GET @login`'s options.
- *
- * Other PAS plugins may list options there too; only this add-on's carry
- * what `LoginForm` draws, so the rest are left out, as the Volto add-on does.
- *
- * @param request The request for the page.
- * @returns The options, or none when the backend could not say.
- */
-async function listOptions(request: Request): Promise<LoginOption[]> {
-  try {
-    const answer = await fetch(
-      backendUrl(config.settings.apiPath, request.url, endpoints.login()),
-      { headers: { Accept: 'application/json' } },
-    );
-    if (!answer.ok) {
-      return [];
-    }
-    const listing = (await answer.json()) as {
-      options?: { plugin?: string }[];
-    };
-    return (listing.options ?? []).filter(
-      (option): option is LoginOption => option?.plugin === 'identity',
-    );
-  } catch {
-    // No providers is a page with the password form on it: an unreachable
-    // backend costs the buttons, not the way in.
-    return [];
-  }
 }
 
 /**

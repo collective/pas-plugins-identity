@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { render, screen } from '../../../testing';
+import { render, screen } from '../../testing';
 import React from 'react';
 
 import GroupLinks from './GroupLinks';
-import type { NestedGroup } from '../../../types';
+import type { NestedGroup } from '../../types';
 
 const DEVELOPERS: NestedGroup = {
   '@id': '/@group-members/developers',

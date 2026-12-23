@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import MembersCount from './MembersCount';
 
 const meta: Meta<typeof MembersCount> = {
-  title: 'Identity/Views/GroupsView/MembersCount',
+  title: 'Identity/GroupView/MembersCount',
   component: MembersCount,
   args: { total: 42, direct: 12 },
 };

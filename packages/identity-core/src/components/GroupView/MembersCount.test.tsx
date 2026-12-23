@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { render } from '../../../testing';
+import { render } from '../../testing';
 import React from 'react';
 
 import MembersCount from './MembersCount';

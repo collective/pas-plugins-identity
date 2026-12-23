@@ -5,7 +5,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import MemberRow from './MemberRow';
 
 const meta: Meta<typeof MemberRow> = {
-  title: 'Identity/Views/GroupsView/MemberRow',
+  title: 'Identity/GroupView/MemberRow',
   component: MemberRow,
   args: {
     groupId: 'staff',

@@ -13,14 +13,14 @@
   /* An address is one unbroken word, and the card is 350px wide. Without this
      a long one widens its column past the card's edge instead of wrapping. */
   overflow-wrap: anywhere;
+}
 
-  dt {
-    font-weight: 600;
-  }
+.identity-welcome__summary dt {
+  font-weight: 600;
+}
 
-  dd {
-    margin: 0;
-  }
+.identity-welcome__summary dd {
+  margin: 0;
 }
 
 .identity-welcome__verified {

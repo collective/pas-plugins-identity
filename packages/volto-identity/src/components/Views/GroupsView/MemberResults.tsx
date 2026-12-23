@@ -12,22 +12,18 @@
  * @module components/Views/GroupsView/MemberResults
  */
 import React from 'react';
-import { defineMessages, useIntl } from 'react-intl';
+import { useIntl } from 'react-intl';
 
-import MemberRow from './MemberRow';
+import {
+  groupViewMessages as messages,
+  MemberRow,
+} from '@plone-collective/identity-core';
+
+import VoltoIdentityUI from '../../IdentityUI/VoltoIdentityUI';
 import MembersPagination from './MembersPagination';
 import type { GroupMembers } from '../../../types';
 
 import './MemberResults.scss';
-
-const messages = defineMessages({
-  loading: { id: 'group-view-loading', defaultMessage: 'Loading members…' },
-  searching: { id: 'group-view-searching', defaultMessage: 'Searching…' },
-  noMatch: {
-    id: 'group-view-no-match',
-    defaultMessage: 'Nobody in this group matches “{query}”.',
-  },
-});
 
 export interface MemberResultsProps {
   /** The group whose page this is. */
@@ -64,9 +60,11 @@ const MemberResults: React.FC<MemberResultsProps> = ({
   return (
     <div className="identity-member-results">
       <ul>
-        {result.items.map((member) => (
-          <MemberRow key={member.id} member={member} groupId={groupId} />
-        ))}
+        <VoltoIdentityUI>
+          {result.items.map((member) => (
+            <MemberRow key={member.id} member={member} groupId={groupId} />
+          ))}
+        </VoltoIdentityUI>
       </ul>
       <MembersPagination total={result.items_total} />
     </div>

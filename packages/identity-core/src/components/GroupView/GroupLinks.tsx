@@ -7,16 +7,14 @@
  *
  * Renders nothing for an empty list: a group with nothing above it has no
  * "Part of" section rather than an empty one.
- * @module components/Views/GroupsView/GroupLinks
+ * @module components/GroupView/GroupLinks
  */
 import React from 'react';
-import { Link } from 'react-router-dom';
 
-import { flattenToAppURL } from '@plone/volto/helpers/Url/Url';
+import { useIdentityUI } from '../IdentityUI/IdentityUI';
+import type { NestedGroup } from '../../types';
 
-import type { NestedGroup } from '../../../types';
-
-import './GroupLinks.scss';
+import './GroupLinks.css';
 
 export interface GroupLinksProps {
   /** The section heading, translated. */
@@ -34,6 +32,7 @@ const GroupLinks: React.FC<GroupLinksProps> = ({
   groups,
   className,
 }) => {
+  const { Link, toPath } = useIdentityUI();
   if (!groups.length) {
     return null;
   }
@@ -53,7 +52,7 @@ const GroupLinks: React.FC<GroupLinksProps> = ({
               {/* A stored membership of a group the site holds no entry for
                   has nowhere to send the reader. */}
               {group.group_url ? (
-                <Link to={flattenToAppURL(group.group_url)}>{label}</Link>
+                <Link href={toPath(group.group_url)}>{label}</Link>
               ) : (
                 <span>{label}</span>
               )}

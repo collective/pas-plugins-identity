@@ -8,21 +8,15 @@
  * A person who is in the group through another one says which: a list that
  * silently mixes direct members with inherited ones is a list nobody can
  * account for.
- * @module components/Views/GroupsView/MemberRow
+ * @module components/GroupView/MemberRow
  */
 import React from 'react';
-import { defineMessages, useIntl } from 'react-intl';
-import { Link } from 'react-router-dom';
 
-import { flattenToAppURL } from '@plone/volto/helpers/Url/Url';
+import { useIdentityUI } from '../IdentityUI/IdentityUI';
+import type { GroupMember } from '../../types';
+import { groupViewMessages as messages } from './messages';
 
-import type { GroupMember } from '../../../types';
-
-import './MemberRow.scss';
-
-const messages = defineMessages({
-  through: { id: 'group-view-through', defaultMessage: 'through {groups}' },
-});
+import './MemberRow.css';
 
 export interface MemberRowProps {
   member: GroupMember;
@@ -31,19 +25,17 @@ export interface MemberRowProps {
 }
 
 const MemberRow: React.FC<MemberRowProps> = ({ member, groupId }) => {
-  const intl = useIntl();
+  const { t, Link, toPath } = useIdentityUI();
   return (
     <li className="identity-member-row" data-userid={member.id}>
       {member.profile_url ? (
-        <Link to={flattenToAppURL(member.profile_url)}>{member.fullname}</Link>
+        <Link href={toPath(member.profile_url)}>{member.fullname}</Link>
       ) : (
         <span>{member.fullname}</span>
       )}
       {member.through.includes(groupId) ? null : (
         <span className="identity-note">
-          {intl.formatMessage(messages.through, {
-            groups: member.through.join(', '),
-          })}
+          {t(messages.through, { groups: member.through.join(', ') })}
         </span>
       )}
     </li>

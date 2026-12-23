@@ -7,12 +7,25 @@
  * sign-in methods, with its entry among their tools, and the profile gate,
  * which holds them until their profile is complete. And for a Manager: the
  * identity providers and OAuth clients control panels, one user's account,
- * and a group's members.
+ * and a group's members. And outside the routes: the sign-in block, the
+ * Profile and group views, and the widgets the backend's fields ask for.
  * @module aurora-identity
  */
 import type { ConfigType } from '@plone/registry';
+import {
+  GROUP_TYPE,
+  PROFILE_TYPE,
+  SIGN_IN_BLOCK,
+} from '@plone-collective/identity-core';
 
+import SignInBlockInfo from './blocks/SignIn';
+import {
+  IdentityObjectListWidget,
+  IdentityStringListWidget,
+} from './components/Widgets/ListWidgets';
 import ProviderIconWidget from './components/Widgets/ProviderIconWidget';
+import GroupView from './views/GroupView';
+import ProfileView from './views/ProfileView';
 import IdentityTools from './slots/IdentityTools';
 import ProfileGate from './slots/ProfileGate';
 import {
@@ -193,12 +206,46 @@ export default function install(config: ConfigType) {
       config.registerRoute(route);
     }
   }
-  // The widget the provider form's icon field asks for by name. The other
-  // widgets its fields name -- `object_list`, `token` -- are CMS UI's.
+  // The widgets the backend's fields ask for by name: the provider form's
+  // icon, a Profile's addresses, and a list of objects. The other widgets
+  // the provider form names -- `object_list`, `token` -- are CMS UI's.
   config.registerWidget({
     key: 'widget',
-    definition: { provider_icon: ProviderIconWidget },
+    definition: {
+      provider_icon: ProviderIconWidget,
+      identity_string_list: IdentityStringListWidget,
+      identity_object_list: IdentityObjectListWidget,
+    },
   });
+
+  // The sign-in block, and inside a grid too, where a project has one.
+  config.blocks.blocksConfig[SIGN_IN_BLOCK] = SignInBlockInfo;
+  const gridBlock = (
+    config.blocks.blocksConfig as Record<
+      string,
+      { allowedBlocks?: string[]; blocksConfig?: Record<string, unknown> }
+    >
+  ).gridBlock;
+  if (
+    gridBlock?.allowedBlocks &&
+    !gridBlock.allowedBlocks.includes(SIGN_IN_BLOCK)
+  ) {
+    gridBlock.allowedBlocks = [...gridBlock.allowedBlocks, SIGN_IN_BLOCK];
+  }
+  if (gridBlock?.blocksConfig) {
+    gridBlock.blocksConfig = {
+      ...gridBlock.blocksConfig,
+      [SIGN_IN_BLOCK]: SignInBlockInfo,
+    };
+  }
+
+  // The Profile and group views, by portal type, so a site filing its
+  // users under a type of its own keeps its own view.
+  config.views.contentTypesViews = {
+    ...config.views.contentTypesViews,
+    [PROFILE_TYPE]: ProfileView,
+    [GROUP_TYPE]: GroupView,
+  };
   config.registerSlotComponent({
     name: 'IdentityTools',
     slot: 'authenticatedTools',

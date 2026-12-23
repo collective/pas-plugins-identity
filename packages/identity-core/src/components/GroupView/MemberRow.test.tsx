@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { render, screen } from '../../../testing';
+import { render, screen } from '../../testing';
 import React from 'react';
 
 import MemberRow from './MemberRow';
-import type { GroupMember } from '../../../types';
+import type { GroupMember } from '../../types';
 
 const ALICE: GroupMember = {
   '@id': '/identity-profiles/alice',

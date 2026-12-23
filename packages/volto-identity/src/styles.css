@@ -3,7 +3,7 @@
  *
  * The tokens and base classes the Volto add-on's own pages use on top of
  * identity-core's, which defines the rest in `identity-core/src/styles.css`:
- * the stats boxes and the search boxes. Everything that styles one
+ * the search boxes. Everything that styles one
  * component lives next to it, in a `.scss` that component imports itself.
  */
 
@@ -13,32 +13,6 @@
      and height and needs no `!important` to win. `--toolbar-avatar-size` is
      the name sites already set to enlarge it, and it still does. */
   --identity-toolbar-avatar-size: var(--toolbar-avatar-size, 50px);
-
-  /* Stats boxes: a figure over what it counts, as on a group page's
-     `42 members · 12 directly`. A box is at least this wide and grows for a
-     long label rather than breaking it -- a translated label is often longer
-     than the English one. */
-  --identity-count-min-width: 150px;
-  --identity-count-min-height: 120px;
-  --identity-count-padding: 16px 12px;
-  --identity-count-gap: var(--identity-gap);
-  --identity-count-bg: var(--identity-surface-bg);
-  --identity-count-border: 1px solid var(--identity-surface-border);
-  --identity-count-radius: var(--identity-radius);
-  /* The primary box is marked along its top edge, so the total reads first
-     in a row of them. */
-  --identity-count-accent: 3px solid var(--identity-accent);
-  --identity-count-value-size: 2rem;
-  --identity-count-value-weight: 600;
-  --identity-count-value-color: var(--identity-accent);
-  --identity-count-label-size: 0.9em;
-  --identity-count-label-color: var(--identity-muted);
-  /* A secondary box qualifies the one beside it. It steps back by surface
-     and colour rather than by opacity, which would take the text below a
-     readable contrast along with the box. */
-  --identity-count-secondary-bg: var(--identity-surface-header-bg);
-  --identity-count-secondary-value-color: inherit;
-  --identity-count-secondary-value-weight: 400;
 
   /* Search boxes. `@plone/components`' SearchField.css draws every one of
      these with a custom property from a theme.css this add-on never loads

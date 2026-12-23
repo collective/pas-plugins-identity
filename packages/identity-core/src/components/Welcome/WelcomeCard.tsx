@@ -10,23 +10,13 @@
  * @module components/Welcome/WelcomeCard
  */
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { defineMessages, useIntl } from 'react-intl';
 
-import { LoginCard } from '@plone-collective/identity-core';
+import { useIdentityUI } from '../IdentityUI/IdentityUI';
+import LoginCard from '../Login/LoginCard';
 import type { ProfileEmail } from '../../types';
+import { welcomeMessages as messages } from './messages';
 
-import './WelcomeCard.scss';
-
-const messages = defineMessages({
-  welcome: { id: 'Welcome', defaultMessage: 'Welcome' },
-  profile: { id: 'Your profile', defaultMessage: 'Your profile' },
-  email: { id: 'Preferred email', defaultMessage: 'Preferred email' },
-  verified: { id: 'verified', defaultMessage: 'verified' },
-  unverified: { id: 'not verified', defaultMessage: 'not verified' },
-  provider: { id: 'Authenticated with', defaultMessage: 'Authenticated with' },
-  lastLogin: { id: 'Last login', defaultMessage: 'Last login' },
-});
+import './WelcomeCard.css';
 
 export interface WelcomeCardProps {
   /**
@@ -53,30 +43,30 @@ const WelcomeCard: React.FC<WelcomeCardProps> = ({
   provider,
   lastLogin,
 }) => {
-  const intl = useIntl();
+  const { t, Link } = useIdentityUI();
   const summary = Boolean(profile || email || provider || lastLogin);
 
   return (
     <div className="identity-welcome">
-      <LoginCard title={greeting || intl.formatMessage(messages.welcome)}>
+      <LoginCard title={greeting || t(messages.welcome)}>
         {summary ? (
           <dl className="identity-welcome__summary">
             {profile ? (
               <>
-                <dt>{intl.formatMessage(messages.profile)}</dt>
+                <dt>{t(messages.profile)}</dt>
                 <dd>
-                  <Link to={profile.to}>{profile.label}</Link>
+                  <Link href={profile.to}>{profile.label}</Link>
                 </dd>
               </>
             ) : null}
             {email ? (
               <>
-                <dt>{intl.formatMessage(messages.email)}</dt>
+                <dt>{t(messages.email)}</dt>
                 <dd>
                   {email.address}{' '}
                   <span className="identity-welcome__verified">
                     (
-                    {intl.formatMessage(
+                    {t(
                       email.verified ? messages.verified : messages.unverified,
                     )}
                     )
@@ -86,13 +76,13 @@ const WelcomeCard: React.FC<WelcomeCardProps> = ({
             ) : null}
             {provider ? (
               <>
-                <dt>{intl.formatMessage(messages.provider)}</dt>
+                <dt>{t(messages.provider)}</dt>
                 <dd>{provider}</dd>
               </>
             ) : null}
             {lastLogin ? (
               <>
-                <dt>{intl.formatMessage(messages.lastLogin)}</dt>
+                <dt>{t(messages.lastLogin)}</dt>
                 <dd>{lastLogin}</dd>
               </>
             ) : null}

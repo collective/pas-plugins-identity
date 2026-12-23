@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import GroupLinks from './GroupLinks';
 
 const meta: Meta<typeof GroupLinks> = {
-  title: 'Identity/Views/GroupsView/GroupLinks',
+  title: 'Identity/GroupView/GroupLinks',
   component: GroupLinks,
   args: {
     title: 'Groups in this group',

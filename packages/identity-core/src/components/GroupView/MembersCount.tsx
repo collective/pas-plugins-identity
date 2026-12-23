@@ -9,29 +9,15 @@
  * The split only says something when there is one: in a group with nothing
  * nested in it everybody is a direct member, and `8 members · 8 directly`
  * repeats itself.
- * @module components/Views/GroupsView/MembersCount
+ * @module components/GroupView/MembersCount
  */
 import React from 'react';
-import { defineMessages, useIntl } from 'react-intl';
 
-import Count from '../../Count/Count';
+import Count from '../Count/Count';
+import { useIdentityUI } from '../IdentityUI/IdentityUI';
+import { groupViewMessages as messages } from './messages';
 
-import './MembersCount.scss';
-
-const messages = defineMessages({
-  members: {
-    id: 'group-view-members-total',
-    defaultMessage: '{count, plural, one {member} other {members}}',
-  },
-  direct: {
-    id: 'group-view-direct-total',
-    defaultMessage: 'directly',
-  },
-  inherited: {
-    id: 'group-view-inherited-total',
-    defaultMessage: 'through nested groups',
-  },
-});
+import './MembersCount.css';
 
 export interface MembersCountProps {
   /** Everybody in the group, nested memberships included. */
@@ -41,23 +27,16 @@ export interface MembersCountProps {
 }
 
 const MembersCount: React.FC<MembersCountProps> = ({ total, direct }) => {
-  const intl = useIntl();
+  const { t } = useIdentityUI();
   return (
     <p className="identity-members-count">
-      <Count
-        value={total}
-        label={intl.formatMessage(messages.members, { count: total })}
-      />
+      <Count value={total} label={t(messages.membersTotal, { count: total })} />
       {direct !== total ? (
         <>
-          <Count
-            value={direct}
-            label={intl.formatMessage(messages.direct)}
-            secondary
-          />
+          <Count value={direct} label={t(messages.directTotal)} secondary />
           <Count
             value={total - direct}
-            label={intl.formatMessage(messages.inherited)}
+            label={t(messages.inheritedTotal)}
             secondary
           />
         </>
