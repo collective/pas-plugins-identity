@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { MyProfile } from '@plone-collective/identity-core';
 
 import { COMPLETE_PROFILE_PATH, gateTarget, profileEditPath } from './gate';
+import { CONFIRM_EMAIL_PATH, CONSENT_PATH } from './paths';
 
 const HELD: MyProfile = {
   '@id': 'http://localhost:3000/@my-profile',
@@ -32,7 +33,7 @@ describe('gateTarget', () => {
   });
 
   it('never holds them on the way in or out', () => {
-    for (const path of ['/login', '/logout', '/login-identity']) {
+    for (const path of ['/login', '/logout', '/login-identity', CONSENT_PATH]) {
       expect(gateTarget(HELD, path)).toBeNull();
     }
   });
@@ -40,10 +41,10 @@ describe('gateTarget', () => {
   it('asks for the address first when that is all that is missing', () => {
     const confirming = { ...HELD, missing: [], confirm_email: true };
 
-    expect(gateTarget(confirming, '/news')).toBe('/confirm-email');
+    expect(gateTarget(confirming, '/news')).toBe(CONFIRM_EMAIL_PATH);
     // Even from the profile, whose form cannot answer it.
-    expect(gateTarget(confirming, '/profiles/alice')).toBe('/confirm-email');
-    expect(gateTarget(confirming, '/confirm-email')).toBeNull();
+    expect(gateTarget(confirming, '/profiles/alice')).toBe(CONFIRM_EMAIL_PATH);
+    expect(gateTarget(confirming, CONFIRM_EMAIL_PATH)).toBeNull();
   });
 });
 

@@ -28,6 +28,7 @@ from pas.plugins.identity.core.catalog import query_catalog
 from pas.plugins.identity.core.container import grant_add_permissions
 from pas.plugins.identity.core.controlpanel.interfaces import IIdentitySettings
 from pas.plugins.identity.core.controlpanel.interfaces import IProfileSettings
+from pas.plugins.identity.core.frontend import AURORA_PROFILE
 from pas.plugins.identity.core.interfaces import IUsersAsContent
 from pas.plugins.identity.core.subscribers.principals import seed_type_records
 from pas.plugins.identity.core.subscribers.principals import sync_core_records
@@ -69,13 +70,15 @@ class HiddenProfiles:
         ``core`` and ``contenttypes`` are hidden as well as the uninstall
         profiles. ``default`` is the two of them, and listing all three would
         offer a button that installs half the add-on next to one that installs
-        all of it, under the same package name.
+        all of it, under the same package name. ``aurora`` is hidden because a
+        site names it in its own metadata.
 
         :returns: Profile ids to hide.
         """
         return [
             CORE_PROFILE,
             CONTENTTYPES_PROFILE,
+            AURORA_PROFILE,
             f"{PACKAGE_NAME}:initial",
             f"{PACKAGE_NAME}:uninstall",
             f"{PACKAGE_NAME}.server:uninstall",
@@ -229,7 +232,9 @@ def post_uninstall(context: SetupTool) -> None:
     unregister_modifier(api.portal.get_tool("portal_modifier"))
     noLongerProvides(api.portal.get(), IUsersAsContent)
     setup = api.portal.get_tool("portal_setup")
-    for profile_id in LAYER_PROFILES:
+    # ``aurora`` as well: left marked, the personal tools of a reinstall would
+    # point at Aurora's pages on a site that never asked for them again.
+    for profile_id in (*LAYER_PROFILES, AURORA_PROFILE):
         setup.unsetLastVersionForProfile(profile_id)
     # The records naming the user and group types are removed declaratively,
     # by this profile's ``registry.xml``. Blanking them here as well would run

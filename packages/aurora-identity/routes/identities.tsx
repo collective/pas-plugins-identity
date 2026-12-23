@@ -37,6 +37,7 @@ import AuroraIdentityUI from '../components/IdentityUI/AuroraIdentityUI';
 import { callBackend } from '../lib/api';
 import { relayFlowCookie } from '../lib/backend';
 import { IDENTITIES_PATH } from '../lib/paths';
+import BackToSite from '../components/BackToSite/BackToSite';
 
 const messages = defineMessages({
   title: { id: 'Sign-in methods', defaultMessage: 'Sign-in methods' },
@@ -215,6 +216,7 @@ export default function Identities() {
   return (
     <AuroraIdentityUI>
       <Container width="default" className="identity-identities-page">
+        <BackToSite />
         <Heading />
         <IdentitiesList
           identities={data.identities}

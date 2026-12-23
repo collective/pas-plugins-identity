@@ -31,6 +31,7 @@ import type { OAuthGrants } from '@plone-collective/identity-core';
 import AuroraIdentityUI from '../components/IdentityUI/AuroraIdentityUI';
 import { callBackend } from '../lib/api';
 import { APPLICATIONS_PATH } from '../lib/paths';
+import BackToSite from '../components/BackToSite/BackToSite';
 
 /** What the action answers with. */
 interface ActionResult {
@@ -102,6 +103,7 @@ function Page() {
 
   return (
     <Container width="default" className="identity-applications-page">
+      <BackToSite />
       <h1 className="documentFirstHeading">{t(applicationsMessages.title)}</h1>
       {fetcher.state === 'idle' && result?.withdrawn ? (
         <p className="identity-note" role="status">

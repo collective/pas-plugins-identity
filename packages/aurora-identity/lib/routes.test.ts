@@ -4,7 +4,7 @@ import type { ReactRouterRouteEntry } from '@plone/types';
 import {
   addRouteUnder,
   AURORA_LOGIN_FILE,
-  PUBLIC_LAYOUT_FILE,
+  CMSUI_LAYOUT_FILE,
   replaceRouteFile,
 } from './routes';
 
@@ -20,7 +20,7 @@ function cmsuiRoutes(): ReactRouterRouteEntry[] {
   return [
     {
       type: 'layout',
-      file: '@plone/cmsui/routes/layout.tsx',
+      file: CMSUI_LAYOUT_FILE,
       children: [
         {
           type: 'prefix',
@@ -83,7 +83,7 @@ function siteRoutes(): ReactRouterRouteEntry[] {
     ...cmsuiRoutes(),
     {
       type: 'layout',
-      file: PUBLIC_LAYOUT_FILE,
+      file: '@plone/publicui/routes/index.tsx',
       children: [
         {
           type: 'route',
@@ -107,27 +107,29 @@ const PAGE: ReactRouterRouteEntry = {
 };
 
 describe('addRouteUnder', () => {
-  it("adds the page to the site's layout, beside its own pages", () => {
+  it("adds the page to CMSUI's layout, beside its own pages", () => {
     const routes = siteRoutes();
+    const before = (routes[0] as { children: ReactRouterRouteEntry[] }).children
+      .length;
 
-    expect(addRouteUnder(routes, PUBLIC_LAYOUT_FILE, PAGE)).toBe(true);
-    const layout = routes[1] as { children: ReactRouterRouteEntry[] };
+    expect(addRouteUnder(routes, CMSUI_LAYOUT_FILE, PAGE)).toBe(true);
+    const layout = routes[0] as { children: ReactRouterRouteEntry[] };
     expect(layout.children).toContainEqual(PAGE);
-    expect(layout.children).toHaveLength(3);
+    expect(layout.children).toHaveLength(before + 1);
   });
 
-  it('leaves every other route alone', () => {
+  it("leaves every other route alone, the site's layout among them", () => {
     const routes = siteRoutes();
 
-    addRouteUnder(routes, PUBLIC_LAYOUT_FILE, PAGE);
+    addRouteUnder(routes, CMSUI_LAYOUT_FILE, PAGE);
 
-    expect(routes[0]).toEqual(cmsuiRoutes()[0]);
+    expect(routes[1]).toEqual(siteRoutes()[1]);
   });
 
   it('says so when the layout is not there', () => {
-    const routes = cmsuiRoutes();
+    const routes = siteRoutes().slice(1);
 
-    expect(addRouteUnder(routes, PUBLIC_LAYOUT_FILE, PAGE)).toBe(false);
-    expect(routes).toEqual(cmsuiRoutes());
+    expect(addRouteUnder(routes, CMSUI_LAYOUT_FILE, PAGE)).toBe(false);
+    expect(routes).toEqual(siteRoutes().slice(1));
   });
 });

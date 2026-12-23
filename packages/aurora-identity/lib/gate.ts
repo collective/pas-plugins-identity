@@ -11,15 +11,23 @@
  */
 import {
   awaitingConfirmation,
-  CONFIRM_EMAIL_PATH,
   EXEMPT_PATHS,
   onProfile,
   toAppPath,
 } from '@plone-collective/identity-core';
 import type { MyProfile } from '@plone-collective/identity-core';
 
+import { CONFIRM_EMAIL_PATH, CONSENT_PATH } from './paths';
+
+/**
+ * Routes never gated: `identity-core`'s, and Aurora's consent screen, which
+ * is at an `@@` path here. Answering an application that is waiting cannot
+ * wait for the profile form.
+ */
+const AURORA_EXEMPT_PATHS = [...EXEMPT_PATHS, CONSENT_PATH];
+
 /** The page a held user is sent to, explaining why. */
-export const COMPLETE_PROFILE_PATH = '/complete-profile';
+export const COMPLETE_PROFILE_PATH = '/@@complete-profile';
 
 /**
  * The key the root loader carries the user's `@my-profile` answer under.
@@ -66,7 +74,7 @@ export function gateTarget(
   const current = pathname || '/';
   const under = (path: string) =>
     current === path || current.startsWith(`${path}/`);
-  if (EXEMPT_PATHS.some(under)) {
+  if (AURORA_EXEMPT_PATHS.some(under)) {
     return null;
   }
   // Ahead of every other exemption: the profile and its form are exactly

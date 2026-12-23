@@ -14,12 +14,6 @@
  */
 import React from 'react';
 import { defineMessages } from '#i18n';
-import { Tabs } from '@plone/components';
-import { Tab, TabList, TabPanel } from 'react-aria-components';
-
-// `@plone/components` ships its CSS separately from its components; see the
-// note on the same import in `UserAccountPanel`.
-import '@plone/components/src/styles/basic/Tabs.css';
 
 import type { Identity, LoginProvider, ProfileEmail } from '../../types';
 import { useIdentityUI } from '../IdentityUI/IdentityUI';
@@ -109,7 +103,10 @@ const IdentitiesList: React.FC<IdentitiesListProps> = ({
   onPreferEmail,
   onUnlink,
 }) => {
-  const { t } = useIdentityUI();
+  const {
+    t,
+    components: { Tabs, TabList, Tab, TabPanel },
+  } = useIdentityUI();
 
   if (loading) {
     return (

@@ -15,7 +15,7 @@ def test_aurora_login_page(anonymous_page, shot) -> None:
 
 
 def test_aurora_identities_page(page_signed_in, shot) -> None:
-    """A signed-in user's sign-in methods, inside the site's frame."""
-    page_signed_in.goto(f"{AURORA}/identities")
+    """A signed-in user's sign-in methods, inside the CMS UI's frame."""
+    page_signed_in.goto(f"{AURORA}/@@identities")
     page_signed_in.get_by_role("heading", name="Sign-in methods").wait_for()
     shot.capture("aurora-identities-page")

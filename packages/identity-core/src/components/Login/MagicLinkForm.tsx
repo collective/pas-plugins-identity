@@ -15,13 +15,8 @@
  */
 import React, { useState } from 'react';
 import type { FormEvent } from 'react';
-import { Button, Container, TextField } from '@plone/components';
+import { Button, Container } from '@plone/components';
 import { defineMessages } from '#i18n';
-
-// The widget's own stylesheet, for the same reason `PasswordForm` imports it:
-// `@plone/components` ships its CSS separately from its components, so a
-// TextField rendered without this is unstyled.
-import '@plone/components/src/styles/basic/TextField.css';
 
 import { useIdentityUI } from '../IdentityUI/IdentityUI';
 import LoginOverlay, { useDismissibleError } from './LoginOverlay';
@@ -57,7 +52,11 @@ const MagicLinkForm: React.FC<MagicLinkFormProps> = ({
   error,
   onSend,
 }) => {
-  const { t, icons } = useIdentityUI();
+  const {
+    t,
+    icons,
+    components: { TextField },
+  } = useIdentityUI();
   const [email, setEmail] = useState('');
   const [showError, dismissError] = useDismissibleError(error);
 

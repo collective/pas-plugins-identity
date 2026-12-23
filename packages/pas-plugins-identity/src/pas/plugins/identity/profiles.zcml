@@ -44,6 +44,21 @@
       post_handler=".setuphandlers.post_install_contenttypes"
       />
 
+  <!-- For a site that runs Plone Aurora rather than Volto: the personal
+       tools link to Aurora's @@ pages. Volto's paths are the default, and a
+       site that runs Aurora names this profile in its own metadata.xml, next
+       to default. Hidden from the add-ons control panel, like core, because
+       which frontend the site runs is not a button to press. The profile
+       holds no files: the URLs are set from core.subscribers, after every
+       import, because any later actions import would put Volto's back. -->
+  <genericsetup:registerProfile
+      name="aurora"
+      title="pas.plugins.identity: Plone Aurora"
+      description="Point the personal tools at Plone Aurora's pages."
+      provides="Products.GenericSetup.interfaces.EXTENSION"
+      directory="profiles/aurora"
+      />
+
   <!-- A profile rather than a site-wide import step. An import step is
        registered once for the whole site and runs during *every* add-on
        installation, so keeping it from clearing an innocent catalog needed

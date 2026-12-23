@@ -52,8 +52,11 @@ add-on's `locales/*/common.json` are generated from them by `pnpm i18n` in
 ### Two apps share `packages/`
 
 `volto/` is the Volto app and `aurora/` the Aurora one. Each is its own pnpm
-workspace, with its own `mrs.developer` checkout in `core/`, its
-own React (18 and 19) and its own pnpm (10 and 11). Both install
+workspace, with its own React (18 and 19) and its own pnpm (10 and 12). Volto
+comes from an `mrs.developer` checkout in `volto/core/`; Aurora is installed
+from npm, as `@plone/aurora` in the `configDependencies` of
+`aurora/pnpm-workspace.yaml`, whose catalog gives the versions of the
+`@plone/*` packages and the tools. Both install
 `identity-core`, so its `node_modules` points at whichever harness installed
 last. Each harness corrects for that, and a change touching it has to keep
 doing so:
@@ -73,11 +76,20 @@ doing so:
   follows `aurora-identity`'s `node_modules` into Aurora's own stories.
 - **Catalogues:** a package used by both workspaces may use `catalog:` only for
   entries both catalogues define, and `workspace:*` only for packages both
-  workspaces have.
+  workspaces have. `identity-core`'s `@plone/components: workspace:*` is the
+  one exception: the Aurora workspace has no checkout to take it from, so an
+  override in `aurora/pnpm-workspace.yaml` gives it Aurora's catalog version.
+- **`@plone/components`:** core uses only what both frontends' versions have
+  (`Button`, `Container`, `Link`). Aurora's 5.x dropped `Tabs` and
+  `TextField`, so core builds those from `react-aria-components`, with their
+  old basic CSS beside them, and never imports
+  `@plone/components/src/styles/basic/*`: Aurora's published package does not
+  ship most of it. Those are only defaults: the provider's `components` lets
+  a frontend lend its own, and Aurora lends `@plone/quanta`'s.
 - **React Aria:** the Aurora harness overrides `react-aria-components`,
   `react-aria`, `react-stately`, `@react-aria/utils`, `@react-spectrum/utils`
   and `@internationalized/date` to the ranges in
-  `aurora/core/catalog.json`, in `overrides` of
+  Aurora's catalog, in `overrides` of
   `aurora/pnpm-workspace.yaml`. The Volto harness does not: its
   install holds two copies of `react-aria-components` on purpose (#153), and
   `razzle.extend.js` resolves the add-on's imports as `@plone/components`
@@ -91,11 +103,28 @@ the add-on's forms cannot go. So `aurora-identity/index.ts` swaps the file
 time when that file is no longer there. Upgrading Aurora means checking that
 `AURORA_LOGIN_FILE` still names it.
 
-The Aurora version is pinned by `aurora/mrs.developer.json`. Aurora's upgrade
-guides live in its checkout, at `aurora/core/docs/upgrade-guide/`.
+The add-on's account pages go under `@plone/cmsui`'s layout, whose stylesheet
+styles Quanta's widgets, at `@@` paths like the CMS UI's own
+(`aurora-identity/lib/paths.ts`). The Volto add-on keeps them without the
+`@@`. The backend's personal tools link to Volto's paths unless the site
+applies the `pas.plugins.identity:aurora` profile
+(`core/frontend.py`), so a path change on either side has to change that
+table too. The Aurora acceptance server applies it through
+`ACCEPTANCE_FRONTEND=aurora`, set by `make acceptance-backend-start` in
+`aurora/`.
 
-`volto/core` and `aurora/core` are **not ours**. They are `mrs.developer`
-checkouts of Volto and Aurora, excluded by their app's `.gitignore`. Never edit them, never cite them as this project's convention,
+The Aurora version is pinned by the `configDependencies` of
+`aurora/pnpm-workspace.yaml`; upgrade with
+`pnpm add --config @plone/aurora@<version>` from `aurora/`, and keep the React
+Aria overrides at the new catalog's ranges. Aurora's upgrade guides are in its
+repository, at `docs/upgrade-guide/`. The harness follows the Cookieplone
+`aurora_addon` template, so a template change is the reference for the next
+scaffold change. `make core` in `aurora/` checks out unreleased Aurora to
+develop against.
+
+`volto/core` and `aurora/core` are **not ours**. They are checkouts of Volto
+(`mrs.developer`) and of Aurora (`make core`), excluded by their app's
+`.gitignore`. Never edit them, never cite them as this project's convention,
 and ignore any `AGENTS.md` found inside them.
 
 ## Setup

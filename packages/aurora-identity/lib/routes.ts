@@ -10,10 +10,11 @@
  *   `<Form>`, and a form inside a form is not HTML. So the add-on swaps the
  *   file the login route renders, keeping the route itself -- its path, its
  *   place under Aurora's layout -- as it was.
- * - **Its other pages inside the site's frame.** A page registered at the
- *   top renders without the header, and with it the user menu that leads
- *   back. So they go under `@plone/publicui`'s layout, beside its search
- *   page.
+ * - **Its other pages inside CMSUI's frame.** They are a user's account
+ *   pages, like CMSUI's `@@personal-preferences`, and they render Quanta's
+ *   widgets, which only CMSUI's layout styles. A page registered at the top
+ *   renders without that layout, its toolbar and its stylesheet. So they go
+ *   under `@plone/cmsui`'s layout, beside its personal pages.
  * @module lib/routes
  */
 import type { ReactRouterRouteEntry } from '@plone/types';
@@ -21,8 +22,8 @@ import type { ReactRouterRouteEntry } from '@plone/types';
 /** The file Aurora's `@plone/cmsui` renders `/login` with. */
 export const AURORA_LOGIN_FILE = '@plone/cmsui/routes/auth/login.tsx';
 
-/** The layout `@plone/publicui` renders the site's pages in. */
-export const PUBLIC_LAYOUT_FILE = '@plone/publicui/routes/index.tsx';
+/** The layout `@plone/cmsui` renders its pages in, with Quanta's styles. */
+export const CMSUI_LAYOUT_FILE = '@plone/cmsui/routes/layout.tsx';
 
 /**
  * Make every route rendered by one file render another instead.

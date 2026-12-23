@@ -121,10 +121,18 @@ class AcceptanceLayer(PloneSandboxLayer):
             "ACCEPTANCE_BACKEND_URL", "http://localhost:55001/plone"
         )
         api.portal.set_registry_record(ISSUER_RECORD, backend.rstrip("/"))
+        # The same server runs the Volto app's tests and the Aurora app's,
+        # and the two keep their pages at different paths. The Aurora app
+        # says which it is, and the site then applies the profile a site
+        # that runs Aurora applies.
+        consent = "oauth-consent"
+        if os.environ.get("ACCEPTANCE_FRONTEND") == "aurora":
+            applyProfile(portal, "pas.plugins.identity:aurora")
+            consent = "@@oauth-consent"
         # Without a frontend route the server asks for consent on a page of
-        # its own; a Volto site sends the question to the add-on's screen.
+        # its own; a site with a frontend sends the question to its screen.
         api.portal.set_registry_record(
-            CONSENT_URL_RECORD, f"{frontend.rstrip('/')}/oauth-consent"
+            CONSENT_URL_RECORD, f"{frontend.rstrip('/')}/{consent}"
         )
 
 

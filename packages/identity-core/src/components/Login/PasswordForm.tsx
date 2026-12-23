@@ -18,14 +18,8 @@
  */
 import React, { useState } from 'react';
 import type { FormEvent } from 'react';
-import { Button, Container, TextField } from '@plone/components';
+import { Button, Container } from '@plone/components';
 import { defineMessages } from '#i18n';
-
-// The widget's own stylesheet. `@plone/components` ships its CSS separately
-// from its components, so a TextField rendered without this is unstyled --
-// which is what made this form look unlike volto-authomatic's despite the
-// markup and the class names matching it exactly.
-import '@plone/components/src/styles/basic/TextField.css';
 
 import { useIdentityUI } from '../IdentityUI/IdentityUI';
 import LoginOverlay, { useDismissibleError } from './LoginOverlay';
@@ -62,7 +56,13 @@ const PasswordForm: React.FC<PasswordFormProps> = ({
   error,
   onSubmit,
 }) => {
-  const { t, Link, icons, paths } = useIdentityUI();
+  const {
+    t,
+    Link,
+    icons,
+    paths,
+    components: { TextField },
+  } = useIdentityUI();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [showError, dismissError] = useDismissibleError(error);

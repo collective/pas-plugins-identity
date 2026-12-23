@@ -22,6 +22,7 @@ import type { MyProfile } from '@plone-collective/identity-core';
 import AuroraIdentityUI from '../components/IdentityUI/AuroraIdentityUI';
 import { callBackend } from '../lib/api';
 import { COMPLETE_PROFILE_PATH, isHeld, profileEditPath } from '../lib/gate';
+import BackToSite from '../components/BackToSite/BackToSite';
 
 export async function loader({ request }: LoaderFunctionArgs) {
   const token = await requireAuthCookie(request);
@@ -46,6 +47,7 @@ export default function CompleteProfile() {
   return (
     <AuroraIdentityUI>
       <Container width="default" className="identity-complete-profile-page">
+        <BackToSite />
         <CompleteProfileCard
           held={held}
           missing={missing}
