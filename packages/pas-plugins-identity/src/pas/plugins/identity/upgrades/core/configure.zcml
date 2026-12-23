@@ -1,0 +1,9 @@
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    xmlns:genericsetup="http://namespaces.zope.org/genericsetup"
+    >
+  <!-- The core profile's steps, one package per version. The add-ons control
+       panel upgrades default and nothing else, so each version here comes
+       with a step of default's that runs this profile's upgrades. -->
+  <include package=".v1001" />
+</configure>

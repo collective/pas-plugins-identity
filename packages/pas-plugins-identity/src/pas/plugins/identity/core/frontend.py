@@ -1,11 +1,12 @@
 """Which frontend a site runs, for the links the backend hands out.
 
 The personal tools are links into the frontend, and the frontends do not keep
-their pages at the same paths: Volto's are ``/identities`` and
+their pages at the same paths: Volto's are ``/identity/sign-in-methods`` and
 ``/personal-information``, Plone Aurora's follow the ``@@`` convention of its
-CMS UI, ``/@@identities`` and ``/@@personal-information``. The actions carry
-Volto's, which is what a site gets by default. A site that runs Aurora also
-applies the ``aurora`` profile, and the actions then carry Aurora's.
+CMS UI, ``/@@identity/sign-in-methods`` and ``/@@personal-information``. The
+actions carry Volto's, which is what a site gets by default. A site that runs
+Aurora also applies the ``aurora`` profile, and the actions then carry
+Aurora's.
 
 The profile changes nothing itself: an actions import would replace the
 actions' properties with what its own XML says, and so would every later
@@ -37,8 +38,8 @@ CATEGORY = "personal_tools"
 AURORA_URLS = {
     "profile": "string:/@@personal-information",
     "preferences": "string:/@@personal-preferences",
-    "identities": "string:/@@identities",
-    "applications": "string:/@@applications",
+    "identities": "string:/@@identity/sign-in-methods",
+    "applications": "string:/@@identity/applications",
     "plone_setup": "string:/@@controlpanel",
 }
 

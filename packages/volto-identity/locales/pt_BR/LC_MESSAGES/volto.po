@@ -161,7 +161,7 @@ msgid "Collection"
 msgstr "Coleção"
 
 #. Default: "Complete your profile"
-#: components/ProfileGate/ProfileGate
+#: components/CompleteProfile/CompleteProfile
 msgid "Complete your profile"
 msgstr "Complete seu perfil"
 
@@ -172,7 +172,6 @@ msgstr "Confidencial"
 
 #. Default: "Confirm your email address"
 #: components/ConfirmEmail/ConfirmEmail
-#: components/ProfileGate/ProfileGate
 msgid "Confirm your email address"
 msgstr "Confirme seu endereço de email"
 
@@ -512,11 +511,6 @@ msgstr "Ferramentas pessoais"
 msgid "Plain text. {username} is the name the user signs in with, and {fullname} their full name."
 msgstr "Texto simples. {username} é o nome com o qual o usuário entra, e {fullname} seu nome completo."
 
-#. Default: "Please fill in {fields} before you can continue."
-#: components/ProfileGate/ProfileGate
-msgid "Please fill in {fields} before you can continue."
-msgstr "Preencha {fields} antes de continuar."
-
 #. Default: "Preferred email"
 #: components/Welcome/WelcomeCard
 msgid "Preferred email"
@@ -795,11 +789,6 @@ msgstr "Sim"
 msgid "Your profile"
 msgstr "Seu perfil"
 
-#. Default: "Your profile needs a few more details before you can continue."
-#: components/ProfileGate/ProfileGate
-msgid "Your profile needs a few more details before you can continue."
-msgstr "Seu perfil precisa de alguns detalhes a mais antes de continuar."
-
 #. Default: "Permanent. It is what every token already issued is bound to, so it cannot be changed afterwards."
 #: helpers/clientSchema
 msgid "client-id-help"
@@ -999,11 +988,6 @@ msgstr "Editar {title}"
 #: components/Widgets/OrderedListTable/OrderedListTable
 msgid "ordered-list-empty"
 msgstr "Nada foi adicionado ainda."
-
-#. Default: "You have more than one verified email address. Choose the one this site should use for you before you continue."
-#: components/ProfileGate/ProfileGate
-msgid "profile-gate-confirm-email"
-msgstr "Você tem mais de um endereço de email verificado. Escolha o que este site deve usar para você antes de continuar."
 
 #. Default: "Unnamed user"
 #: components/Views/ProfileView

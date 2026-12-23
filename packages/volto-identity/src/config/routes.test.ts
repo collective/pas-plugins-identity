@@ -1,18 +1,27 @@
 import { describe, expect, it } from 'vitest';
 import { matchPath } from 'react-router-dom';
 
+import {
+  IDENTITY_PAGES,
+  NAMESPACED_PAGES,
+} from '@plone-collective/identity-core';
+import type { NamespacedPage } from '@plone-collective/identity-core';
+
+import { movedTo } from '../components/LegacyRedirect/LegacyRedirect';
 import install, {
-  CALLBACK_PATH,
   CLIENTS_CONTROLPANEL_PATH,
-  CONFIRM_EMAIL_PATH,
   CONSENT_PATH,
   CONTROLPANEL_PATH,
   FALLBACK_LOGIN_PATH,
+  IDENTITY_PREFIX,
+  LEGACY_PATHS,
   MANAGE_MEMBERS_PATH,
+  PATHS,
   PROVIDER_ADD_PATH,
   PROVIDER_EDIT_PATH,
   PROVIDERS_SETTINGS_PATH,
   providerEditUrl,
+  SIGN_IN_METHODS_PATH,
   USER_ACCOUNT_PATH,
   userAccountUrl,
 } from './routes';
@@ -27,31 +36,84 @@ function emptyConfig(): any {
 }
 
 describe('the routes install step', () => {
-  it('registers a route per page this add-on serves', () => {
+  it.each(IDENTITY_PAGES)('registers a route for the %s page', (page) => {
+    // The parity guard (#181): the Aurora add-on registers every one of these
+    // too, so a page only one frontend has fails one of the two suites.
     const config = emptyConfig();
 
     install(config);
 
     const paths = config.addonRoutes.map((route: any) => route.path);
-    expect(paths).toContain(CALLBACK_PATH);
-    expect(paths).toContain(CONSENT_PATH);
-    expect(paths).toContain(CONTROLPANEL_PATH);
-    expect(paths).toContain(USER_ACCOUNT_PATH);
-    expect(paths).toContain(CONFIRM_EMAIL_PATH);
+    expect(PATHS[page]).toBeTruthy();
+    expect(paths).toContain(PATHS[page]);
   });
 
-  it('keeps the address confirmation page out of the content routes', () => {
-    // Otherwise Volto asks the backend for content at `/confirm-email`, and
-    // the page renders as a 404 around the question.
+  it('keeps the routes of one page apart', () => {
+    // Two pages at one path would pass the check above for both.
+    expect(new Set(Object.values(PATHS)).size).toBe(IDENTITY_PAGES.length);
+  });
+
+  it.each(Object.keys(NAMESPACED_PAGES) as NamespacedPage[])(
+    'puts the %s page under the namespace',
+    (page) => {
+      expect(PATHS[page].startsWith(`${IDENTITY_PREFIX}/`)).toBe(true);
+    },
+  );
+
+  it.each(Object.keys(NAMESPACED_PAGES) as NamespacedPage[])(
+    'keeps the %s page out of the content routes',
+    (page) => {
+      // Otherwise Volto asks the backend for content at the page's path, and
+      // renders a 404 around the page.
+      const config = emptyConfig();
+
+      install(config);
+
+      expect(
+        config.settings.nonContentRoutes.some((route: RegExp) =>
+          route.test(PATHS[page]),
+        ),
+      ).toBe(true);
+    },
+  );
+
+  it('keeps the namespace itself apart from content that starts the same', () => {
     const config = emptyConfig();
 
     install(config);
 
     expect(
       config.settings.nonContentRoutes.some((route: RegExp) =>
-        route.test(CONFIRM_EMAIL_PATH),
+        route.test('/identity-profiles/alice'),
       ),
-    ).toBe(true);
+    ).toBe(false);
+  });
+
+  describe('the alpha releases’ paths', () => {
+    it.each(LEGACY_PATHS)('redirects %s to %s', (from, to) => {
+      const config = emptyConfig();
+
+      install(config);
+
+      const route = config.addonRoutes.find((each: any) => each.path === from);
+      expect(route?.component).toBeTruthy();
+      expect(route.exact).toBe(true);
+      expect(movedTo(from)).toBe(to);
+      expect(
+        config.settings.nonContentRoutes.some((pattern: RegExp) =>
+          pattern.test(from),
+        ),
+      ).toBe(true);
+    });
+
+    it('moves nothing else', () => {
+      expect(movedTo('/identities-and-more')).toBeNull();
+      expect(movedTo('/news')).toBeNull();
+    });
+
+    it('takes a trailing slash as the same path', () => {
+      expect(movedTo('/identities/')).toBe(SIGN_IN_METHODS_PATH);
+    });
   });
 
   describe('the user account route', () => {

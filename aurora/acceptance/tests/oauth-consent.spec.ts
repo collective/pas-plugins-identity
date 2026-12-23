@@ -99,7 +99,7 @@ test.describe('Authorizing an application through Aurora', () => {
     });
 
     // The agreement, on the user's applications page, until withdrawn.
-    await page.goto('/@@applications');
+    await page.goto('/@@identity/applications');
     const row = page.locator(`[data-client="${TEST_APP.client_id}"]`);
     await expect(row).toContainText(TEST_APP.title);
     await row.getByRole('button', { name: 'Withdraw access' }).click();

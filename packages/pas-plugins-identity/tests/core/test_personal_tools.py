@@ -82,7 +82,7 @@ class TestTheMenu:
         [
             ["profile", "bob", "/personal-information", "plone-user"],
             ["preferences", "bob", "preferences", "plone-user"],
-            ["identities", "bob", "/identities", "plone-login"],
+            ["identities", "bob", "/identity/sign-in-methods", "plone-login"],
             ["plone_setup", "boss", "/controlpanel", "plone-controlpanel"],
         ],
     )

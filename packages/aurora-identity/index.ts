@@ -18,7 +18,7 @@ import {
   CALLBACK_PATH,
   CONFIRM_EMAIL_PATH,
   CONSENT_PATH,
-  IDENTITIES_PATH,
+  SIGN_IN_METHODS_PATH,
   OAUTH_ROUTES,
   REQUIRE_LOGIN_PATH,
   START_PATH,
@@ -39,7 +39,7 @@ const LOGIN_FILE = '@plone-collective/aurora-identity/routes/login.tsx';
 const USER_ROUTES = [
   {
     type: 'route' as const,
-    path: IDENTITIES_PATH.slice(1),
+    path: SIGN_IN_METHODS_PATH.slice(1),
     file: '@plone-collective/aurora-identity/routes/identities.tsx',
     options: { id: 'identity-identities' },
   },

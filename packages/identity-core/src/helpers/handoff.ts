@@ -12,13 +12,16 @@
  * emailed magic link opens in another tab, where `sessionStorage` is empty.
  * It never reaches the backend as `came_from`.
  *
+ * Both frontends follow it. Volto keeps the cookie in the browser; Aurora
+ * reads and writes it in its loaders, from the request's `Cookie` header and
+ * with a `Set-Cookie` one, which is what `parseHandoffCookie` and
+ * `handoffCookie` are for. The page that asks is each frontend's
+ * `loginHandoff`.
+ *
  * Pure apart from the cookie, because every branch here decides whether a
  * session token leaves the site.
  * @module helpers/handoff
  */
-
-/** The route that asks whether to hand the token over. */
-export const HANDOFF_PATH = '/login-handoff';
 
 /** The cookie holding the pending request. */
 export const HANDOFF_COOKIE = 'identity_handoff';
@@ -113,10 +116,26 @@ export function storeHandoff(request: HandoffRequest): void {
   if (typeof document === 'undefined') {
     return;
   }
+  document.cookie = handoffCookie(request);
+}
+
+/**
+ * The cookie that keeps a handoff request, or forgets the pending one.
+ *
+ * As `document.cookie` takes it, and as a `Set-Cookie` header carries it.
+ *
+ * @param request The request to keep; none to forget the pending one.
+ * @returns The cookie.
+ */
+export function handoffCookie(request?: HandoffRequest): string {
+  if (!request) {
+    return `${HANDOFF_COOKIE}=; Path=/; Max-Age=0; SameSite=Lax`;
+  }
   const value = encodeURIComponent(JSON.stringify(request));
-  document.cookie =
+  return (
     `${HANDOFF_COOKIE}=${value}; Path=/; Max-Age=${HANDOFF_MAX_AGE}; ` +
-    'SameSite=Lax';
+    'SameSite=Lax'
+  );
 }
 
 /** Forget any pending handoff request. */
@@ -124,7 +143,7 @@ export function clearHandoff(): void {
   if (typeof document === 'undefined') {
     return;
   }
-  document.cookie = `${HANDOFF_COOKIE}=; Path=/; Max-Age=0; SameSite=Lax`;
+  document.cookie = handoffCookie();
 }
 
 /**
@@ -139,8 +158,20 @@ export function pendingHandoff(): HandoffRequest | null {
   if (typeof document === 'undefined') {
     return null;
   }
+  return parseHandoffCookie(document.cookie);
+}
+
+/**
+ * Read the pending handoff request out of a cookie string.
+ *
+ * @param cookies `document.cookie`, or a request's `Cookie` header.
+ * @returns The request, or null when none is pending or it is not valid.
+ */
+export function parseHandoffCookie(
+  cookies: string | null | undefined,
+): HandoffRequest | null {
   const prefix = `${HANDOFF_COOKIE}=`;
-  const raw = document.cookie
+  const raw = (cookies ?? '')
     .split(';')
     .map((part) => part.trim())
     .find((part) => part.startsWith(prefix));
@@ -167,8 +198,9 @@ export function pendingHandoff(): HandoffRequest | null {
  * already had.
  *
  * @param target Where the sign-in would otherwise land.
+ * @param handoffPath The frontend's `loginHandoff` page.
  * @returns The path to go to.
  */
-export function afterSignIn(target: string): string {
-  return pendingHandoff() ? HANDOFF_PATH : target;
+export function withHandoff(target: string, handoffPath: string): string {
+  return pendingHandoff() ? handoffPath : target;
 }

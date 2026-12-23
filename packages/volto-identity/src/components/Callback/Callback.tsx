@@ -31,8 +31,8 @@ import {
 } from '@plone-collective/identity-core';
 import type { CallbackFailure } from '@plone-collective/identity-core';
 import { CHOOSE_LOGIN_PATH } from '../../helpers/redirectToSoleProvider';
-import { IDENTITIES_PATH } from '../../config/routes';
-import { afterSignIn } from '../../helpers/handoff';
+import { HANDOFF_PATH, SIGN_IN_METHODS_PATH } from '../../config/paths';
+import { withHandoff } from '@plone-collective/identity-core';
 import VoltoIdentityUI from '../IdentityUI/VoltoIdentityUI';
 
 const messages = defineMessages({
@@ -95,7 +95,7 @@ const Callback: React.FC<CallbackProps> = ({ onToken }) => {
     // which is what the full page load this used to do was really for, at the
     // cost of throwing the whole application away to get it.
     dispatch(listIdentities());
-    goTo(IDENTITIES_PATH, push);
+    goTo(SIGN_IN_METHODS_PATH, push);
   }, [linked, dispatch, push]);
 
   useEffect(() => {
@@ -124,8 +124,9 @@ const Callback: React.FC<CallbackProps> = ({ onToken }) => {
     // that was rendered for an anonymous user, which is what the page load
     // this used to do was standing in for. `came_from` arrives in a query
     // string, so `goTo` is also what stops it being an open redirect.
-    // A pending handoff (`helpers/handoff`) goes to its consent page instead.
-    goTo(afterSignIn(cameFrom || '/'), push);
+    // A pending handoff (`identity-core`'s `helpers/handoff`) goes to its
+    // consent page instead.
+    goTo(withHandoff(cameFrom || '/', HANDOFF_PATH), push);
   }, [answered, onToken, dispatch, push]);
 
   // Every backend refusal reads the same on purpose: expired, replayed,

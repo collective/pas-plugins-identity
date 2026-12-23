@@ -42,8 +42,16 @@ function routes(): Route[] {
   return [
     { name: 'the login page', path: '/login', as: 'anonymous' },
     { name: 'the fallback login', path: '/fallback_login', as: 'anonymous' },
-    { name: 'a sign-in methods page', path: '/identities', as: 'member' },
-    { name: 'the applications page', path: '/applications', as: 'member' },
+    {
+      name: 'a sign-in methods page',
+      path: '/identity/sign-in-methods',
+      as: 'member',
+    },
+    {
+      name: 'the applications page',
+      path: '/identity/applications',
+      as: 'member',
+    },
     {
       name: 'the providers control panel',
       path: '/controlpanel/identity-providers',

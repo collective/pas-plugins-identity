@@ -8,6 +8,11 @@
  * means the backend gate never fires for a Volto site and this is where the
  * same rule lives.
  *
+ * Both frontends follow this rule, with their own paths: a held user is sent
+ * to the `completeProfile` page, which says what is missing and links to the
+ * edit form, or to `confirmEmail` when an address confirmation is all that
+ * holds them.
+ *
  * Pure and separate from the component for the reason `firstLogin` is: the
  * decision is small, every branch of it is a way to trap somebody in a
  * redirect loop, and each one deserves a test that needs no store.
@@ -15,33 +20,47 @@
  */
 
 import { toAppPath } from './firstLogin';
+import { isUnder } from './pages';
+import type { PagePaths } from './pages';
 
 import type { MyProfile } from '../types';
+
+/** The pages the gate sends people to, or lets them through to. */
+export type GatePaths = Pick<
+  PagePaths,
+  | 'login'
+  | 'callback'
+  | 'firstLogin'
+  | 'oauthConsent'
+  | 'confirmEmail'
+  | 'completeProfile'
+>;
+
+/** Where both frontends sign a user out. */
+export const LOGOUT_PATH = '/logout';
 
 /**
  * Routes never gated, whatever state the profile is in.
  *
  * Signing in has to be able to finish, and signing out has to be possible for
- * somebody who would rather leave than fill the form in. `/first-login` is
+ * somebody who would rather leave than fill the form in. `firstLogin` is
  * here because it is the route that decides where to send them: gating it
  * would replace its answer with this one before it had a chance to give it.
- */
-export const EXEMPT_PATHS = [
-  '/login',
-  '/login-identity',
-  '/logout',
-  '/first-login',
-  '/oauth-consent',
-];
-
-/**
- * Where a user is asked which of their verified addresses stands for them.
+ * The consent screen, because an application waiting for an answer cannot
+ * wait for the profile form.
  *
- * Here rather than in `config/routes` with the other paths because the gate
- * has to name it, and `config/routes` imports every component this add-on
- * routes to -- including the ones that import this module.
+ * @param paths The frontend's pages.
+ * @returns The paths, each exempt with everything beneath it.
  */
-export const CONFIRM_EMAIL_PATH = '/confirm-email';
+export function exemptPaths(paths: GatePaths): string[] {
+  return [
+    paths.login,
+    paths.callback,
+    LOGOUT_PATH,
+    paths.firstLogin,
+    paths.oauthConsent,
+  ];
+}
 
 /**
  * Where the pending destination is kept while the user fills the form in.
@@ -148,7 +167,7 @@ export function takeReturn(): string | null {
 }
 
 /**
- * The path of a profile's edit form.
+ * The path of a profile's edit form in Volto: the profile's path and `/edit`.
  *
  * @param profileUrl The absolute URL the backend reported.
  * @param apiPath The backend's base URL, when it differs from the frontend's.
@@ -159,11 +178,21 @@ export function editPath(profileUrl: string, apiPath = ''): string {
 }
 
 /**
+ * Whether a profile is being held until it is complete.
+ *
+ * @param profile The `@my-profile` answer.
+ * @returns Whether its owner is held.
+ */
+export function isHeld(profile: MyProfile | null | undefined): boolean {
+  return !!profile?.profile && profile.review_state === 'incomplete';
+}
+
+/**
  * Whether the only thing holding a profile is an address confirmation.
  *
- * The edit form cannot give one, so such a profile is sent to
- * `CONFIRM_EMAIL_PATH` instead. A profile that is missing fields as well goes
- * to the edit form first: those are what the form is for, and the
+ * The edit form cannot give one, so such a profile is sent to the
+ * `confirmEmail` page instead. A profile that is missing fields as well goes
+ * to `completeProfile` first: those are what the form is for, and the
  * confirmation is still waiting once it has been saved.
  *
  * @param profile The `@my-profile` answer.
@@ -179,13 +208,16 @@ export function awaitingConfirmation(
  * Where an incomplete profile's owner is sent to finish it.
  *
  * @param profile The `@my-profile` answer, for a profile that is incomplete.
- * @param apiPath The backend's base URL, when it differs from the frontend's.
+ * @param paths The frontend's pages.
  * @returns A site-relative path.
  */
-export function holdTarget(profile: MyProfile, apiPath = ''): string {
+export function holdTarget(
+  profile: MyProfile,
+  paths: Pick<GatePaths, 'confirmEmail' | 'completeProfile'>,
+): string {
   return awaitingConfirmation(profile)
-    ? CONFIRM_EMAIL_PATH
-    : editPath(profile.profile ?? '', apiPath);
+    ? paths.confirmEmail
+    : paths.completeProfile;
 }
 
 /**
@@ -204,9 +236,20 @@ export function onProfile(
   if (!profile?.profile) {
     return false;
   }
-  const profilePath = toAppPath(profile.profile, apiPath);
-  const current = pathname || '/';
-  return current === profilePath || current.startsWith(`${profilePath}/`);
+  return isUnder(pathname || '/', toAppPath(profile.profile, apiPath));
+}
+
+/** What the gate needs to know about the frontend it runs in. */
+export interface GateOptions {
+  /** The frontend's pages. */
+  paths: GatePaths;
+  /**
+   * The frontend's path for a profile's edit form: `editPath` in Volto,
+   * `/@@edit` and the profile's path in Aurora.
+   */
+  editPath: (profileUrl: string) => string;
+  /** The backend's base URL, when it differs from the frontend's. */
+  apiPath?: string;
 }
 
 /**
@@ -214,47 +257,48 @@ export function onProfile(
  *
  * Returns `null` for every reason not to gate, which is most of them: no
  * profile, a complete one, an answer that has not arrived, an exempt route,
- * and — the one that matters — being already on the profile the redirect
- * would send them to.
+ * the page the gate sends people to, and — the one that matters — being on
+ * the profile or its edit form, which is where that page sends them.
  *
- * That last check covers the whole profile rather than its edit form alone.
- * The form loads widgets and vocabularies against paths beneath it, and a
- * user who saves is bounced to the profile's view; gating either would be a
- * loop that no amount of correct configuration escapes.
+ * The profile check covers the whole profile rather than its edit form
+ * alone. The form loads widgets and vocabularies against paths beneath it,
+ * and a user who saves is bounced to the profile's view; gating either would
+ * be a loop that no amount of correct configuration escapes.
  *
  * A profile held only for an address confirmation is the exception to that
- * exception. It goes to `CONFIRM_EMAIL_PATH` from anywhere but there,
- * including its own profile, whose form cannot answer the question.
+ * exception. It goes to `confirmEmail` from anywhere but there, including its
+ * own profile, whose form cannot answer the question.
  *
  * @param profile The `@my-profile` answer, or null before it has loaded.
  * @param pathname The path the app is on.
- * @param apiPath The backend's base URL, when it differs from the frontend's.
+ * @param options The frontend's pages and edit form.
  * @returns The path to redirect to, or null to let the user through.
  */
 export function gateTarget(
   profile: MyProfile | null | undefined,
   pathname: string,
-  apiPath = '',
+  options: GateOptions,
 ): string | null {
-  if (!profile?.profile || profile.review_state !== 'incomplete') {
+  if (!isHeld(profile)) {
     return null;
   }
+  const { paths, apiPath = '' } = options;
   const current = pathname || '/';
-  if (
-    EXEMPT_PATHS.some(
-      (path) => current === path || current.startsWith(`${path}/`),
-    )
-  ) {
+  if (exemptPaths(paths).some((path) => isUnder(current, path))) {
     return null;
   }
   if (awaitingConfirmation(profile)) {
     // Ahead of the profile exemption on purpose: the profile and its form are
     // exactly where this user cannot finish, and a save that lands them on the
     // profile's view is the moment to send them on.
-    return current === CONFIRM_EMAIL_PATH ? null : CONFIRM_EMAIL_PATH;
+    return current === paths.confirmEmail ? null : paths.confirmEmail;
   }
-  if (onProfile(profile, current, apiPath)) {
+  if (
+    isUnder(current, paths.completeProfile) ||
+    onProfile(profile, current, apiPath) ||
+    isUnder(current, options.editPath(profile!.profile!))
+  ) {
     return null;
   }
-  return editPath(profile.profile, apiPath);
+  return paths.completeProfile;
 }

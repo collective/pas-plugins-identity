@@ -156,7 +156,7 @@ msgid "Collection"
 msgstr ""
 
 #. Default: "Complete your profile"
-#: components/ProfileGate/ProfileGate
+#: components/CompleteProfile/CompleteProfile
 msgid "Complete your profile"
 msgstr ""
 
@@ -167,7 +167,6 @@ msgstr ""
 
 #. Default: "Confirm your email address"
 #: components/ConfirmEmail/ConfirmEmail
-#: components/ProfileGate/ProfileGate
 msgid "Confirm your email address"
 msgstr ""
 
@@ -507,11 +506,6 @@ msgstr ""
 msgid "Plain text. {username} is the name the user signs in with, and {fullname} their full name."
 msgstr ""
 
-#. Default: "Please fill in {fields} before you can continue."
-#: components/ProfileGate/ProfileGate
-msgid "Please fill in {fields} before you can continue."
-msgstr ""
-
 #. Default: "Preferred email"
 #: components/Welcome/WelcomeCard
 msgid "Preferred email"
@@ -790,11 +784,6 @@ msgstr ""
 msgid "Your profile"
 msgstr ""
 
-#. Default: "Your profile needs a few more details before you can continue."
-#: components/ProfileGate/ProfileGate
-msgid "Your profile needs a few more details before you can continue."
-msgstr ""
-
 #. Default: "Permanent. It is what every token already issued is bound to, so it cannot be changed afterwards."
 #: helpers/clientSchema
 msgid "client-id-help"
@@ -993,11 +982,6 @@ msgstr ""
 #. Default: "Nothing has been added yet."
 #: components/Widgets/OrderedListTable/OrderedListTable
 msgid "ordered-list-empty"
-msgstr ""
-
-#. Default: "You have more than one verified email address. Choose the one this site should use for you before you continue."
-#: components/ProfileGate/ProfileGate
-msgid "profile-gate-confirm-email"
 msgstr ""
 
 #. Default: "Unnamed user"

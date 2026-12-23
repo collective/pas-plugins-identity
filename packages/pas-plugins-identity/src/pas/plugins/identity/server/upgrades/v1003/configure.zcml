@@ -1,0 +1,20 @@
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    xmlns:genericsetup="http://namespaces.zope.org/genericsetup"
+    >
+  <!-- Applications moved under the frontends' namespace: /identity in
+       Volto, /@@identity in Aurora. The actions import step, as 1002's was;
+       a site that runs Aurora gets its URL back from
+       core.subscribers.personal_tools, after this import as after every
+       other. -->
+  <genericsetup:upgradeSteps
+      profile="pas.plugins.identity.server:default"
+      source="1002"
+      destination="1003"
+      >
+    <genericsetup:upgradeDepends
+        title="Point Applications at the frontend's identity namespace"
+        import_steps="actions"
+        />
+  </genericsetup:upgradeSteps>
+</configure>

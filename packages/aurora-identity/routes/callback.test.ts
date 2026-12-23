@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import config from '@plone/registry';
 
 import { loader } from './callback';
-import { IDENTITIES_PATH } from '../lib/paths';
+import { SIGN_IN_METHODS_PATH } from '../lib/paths';
 
 /**
  * Answer every backend call with one JSON body.
@@ -47,7 +47,7 @@ describe('the callback', () => {
     const answer = (await loader(providerRedirect())) as Response;
 
     expect(answer.status).toBe(302);
-    expect(answer.headers.get('Location')).toBe(IDENTITIES_PATH);
+    expect(answer.headers.get('Location')).toBe(SIGN_IN_METHODS_PATH);
   });
 
   it('goes back to where a sign-in started from', async () => {

@@ -1,10 +1,9 @@
 /**
  * Why a signed-in user is being held, and the way to finish.
  *
- * The profile gate holds a user whose profile is missing required fields.
- * The Volto add-on sends them straight to the edit form and says why in a
- * toast. A frontend with no toast to say it in sends them here first: this
- * names what is missing and links to the form.
+ * The profile gate holds a user whose profile is missing required fields,
+ * and both frontends send them here first, to their `completeProfile` page:
+ * this names what is missing and links to the form.
  * @module components/CompleteProfile/CompleteProfileCard
  */
 import React from 'react';

@@ -22,8 +22,9 @@
  *
  * 1. **Redirect**, while the profile is incomplete.
  * 2. **Say why.** A user dropped on an edit form with no explanation cannot
- *    tell a requirement from a broken site. The backend reports which fields
- *    are missing, so the message names them.
+ *    tell a requirement from a broken site. So the redirect goes to the
+ *    `completeProfile` page, which names the missing fields and links to the
+ *    form -- the page the Aurora add-on's gate sends people to as well.
  * 3. **Come back.** The interruption happens mid-journey — in the demo, in
  *    the middle of signing in to *another* site through this one — and a user
  *    who fills the form in was left on their profile with no way onward. The
@@ -43,48 +44,22 @@
 import React, { useEffect, useMemo, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useHistory, useLocation } from 'react-router-dom';
-import { defineMessages, useIntl } from 'react-intl';
-import { toast } from 'react-toastify';
-import Toast from '@plone/volto/components/manage/Toast/Toast';
 import config from '@plone/volto/registry';
 
 import { getMyProfile } from '../../actions';
 import {
-  CONFIRM_EMAIL_PATH,
+  editPath,
   gateTarget,
   goTo,
   handedOverReturn,
+  isHeld,
+  isUnder,
   onProfile,
   rememberReturn,
   takeReturn,
 } from '@plone-collective/identity-core';
+import { PATHS } from '../../config/paths';
 import { expandedProfile } from '../../helpers/expandedProfile';
-
-const messages = defineMessages({
-  title: {
-    id: 'Complete your profile',
-    defaultMessage: 'Complete your profile',
-  },
-  body: {
-    id: 'Your profile needs a few more details before you can continue.',
-    defaultMessage:
-      'Your profile needs a few more details before you can continue.',
-  },
-  bodyWithFields: {
-    id: 'Please fill in {fields} before you can continue.',
-    defaultMessage: 'Please fill in {fields} before you can continue.',
-  },
-  confirmTitle: {
-    id: 'Confirm your email address',
-    defaultMessage: 'Confirm your email address',
-  },
-  confirmBody: {
-    id: 'profile-gate-confirm-email',
-    defaultMessage:
-      'You have more than one verified email address. Choose the one this ' +
-      'site should use for you before you continue.',
-  },
-});
 
 interface ProfileGateProps {
   /**
@@ -102,7 +77,6 @@ const ProfileGate: React.FC<ProfileGateProps> = ({
   const dispatch = useDispatch();
   const history = useHistory();
   const location = useLocation();
-  const intl = useIntl();
   const asked = useRef(false);
 
   const token = useSelector((state: any) => state.userSession?.token);
@@ -178,10 +152,7 @@ const ProfileGate: React.FC<ProfileGateProps> = ({
       rememberReturn(handedOver);
     }
 
-    const held =
-      !!profile.data?.profile && profile.data.review_state === 'incomplete';
-
-    if (!held) {
+    if (!isHeld(profile.data)) {
       // Finished, or never unfinished. If they were held earlier, this is the
       // moment they completed it, so send them on to where they were going.
       const back = takeReturn();
@@ -191,7 +162,11 @@ const ProfileGate: React.FC<ProfileGateProps> = ({
       return;
     }
 
-    const target = gateTarget(profile.data, location.pathname, apiPath);
+    const target = gateTarget(profile.data, location.pathname, {
+      paths: PATHS,
+      editPath: (url) => editPath(url, apiPath),
+      apiPath,
+    });
 
     // `location` is where the routes are drawn, which is not always where
     // the router is: Volto keeps drawing the page it is leaving until the
@@ -210,57 +185,14 @@ const ProfileGate: React.FC<ProfileGateProps> = ({
       // where they were going with their own profile.
       if (
         !onProfile(profile.data, location.pathname, apiPath) &&
-        location.pathname !== CONFIRM_EMAIL_PATH
+        !isUnder(location.pathname, PATHS.confirmEmail) &&
+        !isUnder(location.pathname, PATHS.completeProfile)
       ) {
         rememberReturn(`${location.pathname}${location.search}`);
       }
-      // On every redirect, not once per destination. Being sent back to the
-      // same form is exactly when somebody needs telling why, and `toastId`
-      // is what keeps that from stacking: react-toastify drops a toast whose
-      // id is already on screen, and shows it again once it is gone.
-      //
-      // A toast rather than `addMessage`: Volto 19 mounts no `Messages`
-      // component, so that action wrote to the store and nothing rendered it.
-      // The gate explained itself to nobody.
-      const missing = profile.data?.missing ?? [];
-      const titles = profile.data?.missing_titles ?? {};
-      const confirming = target === CONFIRM_EMAIL_PATH;
-      // The field's own label where the backend sends one, so the message
-      // names what the form calls it rather than what the schema does.
-      const fields = missing.map((name: string) => titles[name] ?? name);
-      // `warn`, not `warning`: the two are the same function -- the library
-      // assigns one to the other -- but only `warn` is in its type
-      // declarations, so `warning` fails the typecheck.
-      toast.warn(
-        <Toast
-          warning
-          title={intl.formatMessage(
-            confirming ? messages.confirmTitle : messages.title,
-          )}
-          content={
-            confirming
-              ? intl.formatMessage(messages.confirmBody)
-              : fields.length
-                ? intl.formatMessage(messages.bodyWithFields, {
-                    fields: fields.join(', '),
-                  })
-                : intl.formatMessage(messages.body)
-          }
-        />,
-        { toastId: `identity-gate:${target}` },
-      );
       history.replace(target);
     }
-  }, [
-    profile,
-    location.pathname,
-    location.search,
-    history,
-    apiPath,
-    dispatch,
-    intl,
-    token,
-  ]);
+  }, [profile, location.pathname, location.search, history, apiPath, token]);
 
   return null;
 };

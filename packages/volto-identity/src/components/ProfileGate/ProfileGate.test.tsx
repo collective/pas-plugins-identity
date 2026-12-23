@@ -9,16 +9,20 @@
  * or after an error, makes a backend hiccup look like a locked site.
  */
 import { describe, expect, it } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render } from '@testing-library/react';
 import React from 'react';
 import { MemoryRouter, Route, useLocation } from 'react-router-dom';
 import { Provider } from 'react-redux';
-import { ToastContainer } from 'react-toastify';
 import config from '@plone/volto/registry';
 import { IntlProvider } from '../../testing';
 
 import ProfileGate from './ProfileGate';
 import { rememberReturn, takeReturn } from '@plone-collective/identity-core';
+import {
+  COMPLETE_PROFILE_PATH,
+  CONFIRM_EMAIL_PATH,
+  SIGN_IN_METHODS_PATH,
+} from '../../config/paths';
 
 const PROFILE = 'https://example.org/identity-profiles/alice';
 
@@ -63,9 +67,6 @@ function mountAt(pathname: string, state: any): { path: string } {
         <MemoryRouter initialEntries={[pathname]}>
           <ProfileGate />
           <Route path="*" component={Spy} />
-          {/* The gate explains itself with a toast, and a toast renders
-              nowhere without this. Inert for every test that raises none. */}
-          <ToastContainer />
         </MemoryRouter>
       </IntlProvider>
     </Provider>,
@@ -113,8 +114,20 @@ function withStorage(run: () => void): void {
 }
 
 describe('ProfileGate', () => {
-  it('sends a user with an unfinished profile to its edit form', () => {
+  it('sends a user with an unfinished profile to be told what is missing', () => {
+    // The page names the fields and links to the form. Dropped on the form
+    // with no explanation, a user cannot tell a requirement from a broken
+    // site.
     const seen = mountAt('/news', {
+      userSession: { token: 'a-token' },
+      myProfile: profileState(),
+    });
+
+    expect(seen.path).toBe(COMPLETE_PROFILE_PATH);
+  });
+
+  it('lets them onto the edit form that page links to', () => {
+    const seen = mountAt('/identity-profiles/alice/edit', {
       userSession: { token: 'a-token' },
       myProfile: profileState(),
     });
@@ -122,10 +135,27 @@ describe('ProfileGate', () => {
     expect(seen.path).toBe('/identity-profiles/alice/edit');
   });
 
+  it('does not take that page as the way back', () => {
+    // Reloading it, or arriving from the first-login route, must not
+    // replace where the user was going with the page that holds them.
+    let back: string | null = null;
+    withStorage(() => {
+      rememberReturn('/news');
+      mountAt(`${COMPLETE_PROFILE_PATH}/x`, {
+        userSession: { token: 'a-token' },
+        myProfile: profileState(),
+      });
+      back = takeReturn();
+    });
+
+    expect(back).toBe('/news');
+  });
+
   it("strips the backend's site path when Volto talks to it directly", () => {
     // Without a proxy rewriting URLs, the backend reports the profile under
-    // its own site path, which the app's routes do not carry.
-    const seen = mountAt('/news', {
+    // its own site path, which the app's routes do not carry. The form at
+    // the app's path is the user's own, and they are let onto it.
+    const seen = mountAt('/identity-profiles/alice/edit', {
       userSession: { token: 'a-token' },
       myProfile: profileState({
         data: {
@@ -142,9 +172,10 @@ describe('ProfileGate', () => {
   it('does not send the user again while the first redirect loads', () => {
     // Volto renders the routes at the location it is leaving until the next
     // route's data has arrived, so mid-load the gate is told it is still on
-    // `/` while the router already sits on the form. A second redirect there
-    // makes Volto mount the edit form before its content, with the schema of
-    // the page the user came from.
+    // `/` while the router already sits where it sent the user. A second
+    // redirect there navigates twice, and in front of the edit form makes
+    // Volto mount it before its content, with the schema of the page the
+    // user came from.
     const navigations: string[] = [];
     render(
       <Provider
@@ -156,7 +187,7 @@ describe('ProfileGate', () => {
         }
       >
         <IntlProvider locale="en">
-          <MemoryRouter initialEntries={['/identity-profiles/alice/edit']}>
+          <MemoryRouter initialEntries={[COMPLETE_PROFILE_PATH]}>
             <Route
               render={({ history }) => {
                 if (!navigations.length) {
@@ -240,37 +271,6 @@ describe('ProfileGate', () => {
     });
 
     expect(dispatched.length).toBe(0);
-  });
-
-  it('says what it wants, on screen, before sending them away', async () => {
-    // A user dropped on an edit form with no explanation cannot tell a
-    // requirement from a broken site.
-    //
-    // Asserted against the DOM, and that is the whole point of this test.
-    // It used to dispatch Volto's `addMessage` and assert on the action --
-    // which passed for a year while Volto 19 mounted no `Messages` component
-    // at all, so the explanation was written to the store and rendered
-    // nowhere. A message nobody can see is the bug, not the fix.
-    withStorage(() => {
-      mountAt('/news', {
-        userSession: { token: 'a-token' },
-        myProfile: profileState({
-          data: {
-            '@id': '/@my-profile',
-            userid: 'alice',
-            profile: PROFILE,
-            review_state: 'incomplete',
-            missing: ['email', 'fullname'],
-            missing_titles: { fullname: 'Full name' },
-          },
-        }),
-      });
-    });
-
-    // The backend's title where it sent one, the field's own name where it
-    // did not.
-    expect(await screen.findByText(/Full name/)).toBeTruthy();
-    expect(await screen.findByText(/email/)).toBeTruthy();
   });
 
   it('returns the user to where they were going once it is complete', () => {
@@ -398,22 +398,7 @@ describe('a profile held only for an address confirmation', () => {
       });
     });
 
-    expect(seen?.path).toBe('/confirm-email');
-  });
-
-  it('says what it wants rather than which fields', async () => {
-    withStorage(() => {
-      mountAt('/news', {
-        userSession: { token: 'a-token' },
-        myProfile: waiting(),
-      });
-    });
-
-    // The confirmation page asks a different question from the edit form, so
-    // it carries its own title -- and, like its sibling above, this is
-    // asserted where the user would read it rather than on an action nothing
-    // renders.
-    expect(await screen.findByText('Confirm your email address')).toBeTruthy();
+    expect(seen?.path).toBe(CONFIRM_EMAIL_PATH);
   });
 
   it('keeps where they were going when sent on from their own profile', () => {
@@ -436,7 +421,7 @@ describe('a profile held only for an address confirmation', () => {
     expect(back).toBe('/news');
   });
 
-  it('sends somebody with fields missing to the form first', () => {
+  it('sends somebody with fields missing to those first', () => {
     let seen: { path: string } | undefined;
 
     withStorage(() => {
@@ -446,7 +431,7 @@ describe('a profile held only for an address confirmation', () => {
       });
     });
 
-    expect(seen?.path).toBe('/identity-profiles/alice/edit');
+    expect(seen?.path).toBe(COMPLETE_PROFILE_PATH);
   });
 });
 
@@ -543,11 +528,11 @@ describe('when the content request carries the answer', () => {
   });
 
   it('still asks on a route that fetches no content', () => {
-    // `/identities` and the control panels issue no GET_CONTENT, so the
+    // The sign-in methods page and the control panels issue no GET_CONTENT, so the
     // store holds the previous page's answer and the gate must not use it.
     dispatched.length = 0;
 
-    mountAt('/identities', {
+    mountAt(SIGN_IN_METHODS_PATH, {
       userSession: { token: 'a-token' },
       myProfile: { loading: false, loaded: false, error: null, data: null },
       content: contentWith(complete, '/a-page'),
@@ -595,7 +580,7 @@ describe('when the content request carries the answer', () => {
       });
     });
 
-    expect(seen?.path).toBe('/identity-profiles/alice/edit');
+    expect(seen?.path).toBe(COMPLETE_PROFILE_PATH);
   });
 
   it('asks nothing while anonymous, component or not', () => {

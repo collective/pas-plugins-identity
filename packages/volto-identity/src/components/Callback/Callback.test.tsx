@@ -6,11 +6,8 @@ import React from 'react';
 
 import { LOGIN } from '@plone/volto/constants/ActionTypes';
 import Callback from './Callback';
-import {
-  clearHandoff,
-  HANDOFF_PATH,
-  storeHandoff,
-} from '../../helpers/handoff';
+import { clearHandoff, storeHandoff } from '@plone-collective/identity-core';
+import { HANDOFF_PATH, SIGN_IN_METHODS_PATH } from '../../config/paths';
 
 /**
  * Render the callback route with a store whose state we control.
@@ -277,7 +274,7 @@ describe('Callback and a confirmation link', () => {
       '?magic_link=a-token',
     );
 
-    expect(screen.getByTestId('where').textContent).toBe('/identities');
+    expect(screen.getByTestId('where').textContent).toBe(SIGN_IN_METHODS_PATH);
   });
 
   it('does not sign anybody in', () => {

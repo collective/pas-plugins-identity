@@ -84,15 +84,19 @@ test.describe('Signing in through Dex', () => {
 
     await signInThrough(page);
 
+    // Told what is missing, with the way to the form.
+    await expect(page).toHaveURL(/\/identity\/complete-profile$/);
+    await expect(page.getByRole('status')).toContainText(/location/i);
+
+    await page.goto('/');
+    await expect(page).toHaveURL(/\/identity\/complete-profile$/);
+
+    await page.getByRole('link', { name: 'Edit your profile' }).click();
     await expect(page).toHaveURL(/\/identity-profiles\/[^/]+\/edit$/);
-    await expect(page.getByText('Complete your profile')).toBeVisible();
     // The profile's own form, not the schema of the page the user came
     // from: a second redirect while the first loaded once gave the latter.
     const location = page.locator('#field-location');
     await expect(location).toBeVisible();
-
-    await page.goto('/');
-    await expect(page).toHaveURL(/\/identity-profiles\/[^/]+\/edit$/);
 
     await location.fill('Brasília');
     await page
@@ -109,7 +113,7 @@ test.describe('Signing in through Dex', () => {
 test.describe('Sign-in methods', () => {
   test('links a second method, and removes it again', async ({ page }) => {
     await signInThrough(page);
-    await page.goto('/identities');
+    await page.goto('/identity/sign-in-methods');
 
     const panel = page.getByRole('tabpanel', { name: 'Sign-in methods' });
     const methods = panel.getByRole('list').first().getByRole('listitem');
@@ -123,7 +127,7 @@ test.describe('Sign-in methods', () => {
     // Dex keeps no session of its own, so it asks again.
     await signInOnDex(page);
 
-    await expect(page).toHaveURL(/\/identities/);
+    await expect(page).toHaveURL(/\/identity\/sign-in-methods/);
     await expect(methods).toHaveCount(2);
     const second = methods.filter({ hasText: 'Dex second' });
     await expect(second.getByRole('button', { name: 'Remove' })).toBeEnabled();
@@ -147,7 +151,7 @@ test.describe('Sign-in methods', () => {
     await addProfileAddress(await signedInAs(context), address);
     const before = await sentMailCount();
 
-    await page.goto('/identities');
+    await page.goto('/identity/sign-in-methods');
     await page.getByRole('tab', { name: 'Email addresses' }).click();
     const row = page
       .getByRole('tabpanel', { name: 'Email addresses' })
@@ -162,7 +166,7 @@ test.describe('Sign-in methods', () => {
     await page.goto(linkIn(message));
     await expect(page.locator('#toolbar')).toBeVisible();
 
-    await page.goto('/identities');
+    await page.goto('/identity/sign-in-methods');
     await page.getByRole('tab', { name: 'Email addresses' }).click();
     await expect(row.getByText('Verified', { exact: true })).toBeVisible();
   });
@@ -209,8 +213,8 @@ test.describe('The user menu after a federated sign-in', () => {
 
     for (const [entry, path] of [
       ['Profile', /\/identity-profiles\/[^/]+$/],
-      ['Sign-in methods', /\/identities$/],
-      ['Applications', /\/applications$/],
+      ['Sign-in methods', /\/identity\/sign-in-methods$/],
+      ['Applications', /\/identity\/applications$/],
     ] as const) {
       await page.goto('/');
       await button.click();

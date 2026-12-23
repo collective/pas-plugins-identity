@@ -196,13 +196,17 @@ class TestSetupInstall:
 
     def test_latest_version(self, profile_last_version):
         """Test latest version of default profile."""
-        assert profile_last_version(f"{PACKAGE_NAME}:default") == "1014"
+        assert profile_last_version(f"{PACKAGE_NAME}:default") == "1015"
 
-    @pytest.mark.parametrize("profile", ["core", "contenttypes"])
-    def test_layer_profile_installed(self, profile_last_version, profile: str):
+    @pytest.mark.parametrize(
+        "profile,version", [["core", "1001"], ["contenttypes", "1000"]]
+    )
+    def test_layer_profile_installed(
+        self, profile_last_version, profile: str, version: str
+    ):
         """``default`` holds no files: what it installs is its dependencies,
         and each is recorded at its own version."""
-        assert profile_last_version(f"{PACKAGE_NAME}:{profile}") == "1000"
+        assert profile_last_version(f"{PACKAGE_NAME}:{profile}") == version
 
     def test_site_is_marked(self):
         """The marker is what every part of the package reads to decide that

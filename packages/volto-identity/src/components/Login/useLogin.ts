@@ -20,7 +20,8 @@ import {
 } from '../../actions';
 import { login } from '@plone/volto/actions/userSession/userSession';
 
-import { afterSignIn } from '../../helpers/handoff';
+import { withHandoff } from '@plone-collective/identity-core';
+import { HANDOFF_PATH } from '../../config/paths';
 import { goTo, returnUrl } from '@plone-collective/identity-core';
 import { showPloneLogin } from '../../helpers/showPloneLogin';
 import type { LoginOption } from '../../types';
@@ -141,7 +142,13 @@ export function useLogin(): LoginState {
   useEffect(() => {
     const token = userSession?.token;
     if (token && token !== sessionOnArrival) {
-      goTo(afterSignIn(returnUrl(location.search, location.pathname)), push);
+      goTo(
+        withHandoff(
+          returnUrl(location.search, location.pathname),
+          HANDOFF_PATH,
+        ),
+        push,
+      );
     }
   }, [
     userSession?.token,

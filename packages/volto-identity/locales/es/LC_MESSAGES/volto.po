@@ -163,7 +163,7 @@ msgid "Collection"
 msgstr "Colección"
 
 #. Default: "Complete your profile"
-#: components/ProfileGate/ProfileGate
+#: components/CompleteProfile/CompleteProfile
 msgid "Complete your profile"
 msgstr "Complete su perfil"
 
@@ -174,7 +174,6 @@ msgstr "Confidencial"
 
 #. Default: "Confirm your email address"
 #: components/ConfirmEmail/ConfirmEmail
-#: components/ProfileGate/ProfileGate
 msgid "Confirm your email address"
 msgstr "Confirme su dirección de correo"
 
@@ -514,11 +513,6 @@ msgstr "Herramientas personales"
 msgid "Plain text. {username} is the name the user signs in with, and {fullname} their full name."
 msgstr "Texto simple. {username} es el nombre con el que el usuario inicia sesión, y {fullname} su nombre completo."
 
-#. Default: "Please fill in {fields} before you can continue."
-#: components/ProfileGate/ProfileGate
-msgid "Please fill in {fields} before you can continue."
-msgstr "Complete {fields} antes de que pueda continuar."
-
 #. Default: "Preferred email"
 #: components/Welcome/WelcomeCard
 msgid "Preferred email"
@@ -797,11 +791,6 @@ msgstr "Sí"
 msgid "Your profile"
 msgstr "Su perfil"
 
-#. Default: "Your profile needs a few more details before you can continue."
-#: components/ProfileGate/ProfileGate
-msgid "Your profile needs a few more details before you can continue."
-msgstr "Su perfil necesita algunos detalles más antes de que pueda continuar."
-
 #. Default: "Permanent. It is what every token already issued is bound to, so it cannot be changed afterwards."
 #: helpers/clientSchema
 msgid "client-id-help"
@@ -1001,11 +990,6 @@ msgstr "Editar {title}"
 #: components/Widgets/OrderedListTable/OrderedListTable
 msgid "ordered-list-empty"
 msgstr "Nada ha sido agregado aún."
-
-#. Default: "You have more than one verified email address. Choose the one this site should use for you before you continue."
-#: components/ProfileGate/ProfileGate
-msgid "profile-gate-confirm-email"
-msgstr "Tiene más de una dirección de correo verificada. Elija la que este sitio debe usar para usted antes de que continúe."
 
 #. Default: "Unnamed user"
 #: components/Views/ProfileView

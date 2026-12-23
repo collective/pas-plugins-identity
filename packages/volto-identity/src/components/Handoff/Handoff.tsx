@@ -4,7 +4,7 @@
  *
  * Every way in ends here when a handoff is pending: a provider's callback, a
  * magic link, the password form, and a visitor who arrived already signed
- * in. See `helpers/handoff` for the contract.
+ * in. See `identity-core`'s `helpers/handoff` for the contract.
  *
  * The request and the token are taken once, when the page first has both,
  * and the page renders from that copy. Allow clears the pending request
@@ -22,7 +22,7 @@ import {
   clearHandoff,
   pendingHandoff,
   type HandoffRequest,
-} from '../../helpers/handoff';
+} from '@plone-collective/identity-core';
 import { nameFromToken } from '@plone-collective/identity-core';
 import HandoffPanel from './HandoffPanel';
 

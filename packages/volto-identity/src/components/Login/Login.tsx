@@ -10,10 +10,10 @@ import { useHistory, useLocation } from 'react-router-dom';
 
 import {
   clearHandoff,
-  HANDOFF_PATH,
   readHandoffRequest,
   storeHandoff,
-} from '../../helpers/handoff';
+} from '@plone-collective/identity-core';
+import { HANDOFF_PATH } from '../../config/paths';
 import {
   asksToChoose,
   redirectToSoleProvider,
@@ -29,7 +29,8 @@ const Login: React.FC = () => {
   const { replace } = useHistory();
   const { form, title, description, sessionOnArrival } = useLogin();
 
-  // A local application asking for the token (`helpers/handoff`). Kept until
+  // A local application asking for the token (`identity-core`'s
+  // `helpers/handoff`). Kept until
   // the consent page, which every way in ends at while it is pending.
   // Somebody already signed in is asked straight away: the question is the
   // same.

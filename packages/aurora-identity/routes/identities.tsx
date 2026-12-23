@@ -36,7 +36,7 @@ import type {
 import AuroraIdentityUI from '../components/IdentityUI/AuroraIdentityUI';
 import { callBackend } from '../lib/api';
 import { relayFlowCookie } from '../lib/backend';
-import { IDENTITIES_PATH } from '../lib/paths';
+import { SIGN_IN_METHODS_PATH } from '../lib/paths';
 import BackToSite from '../components/BackToSite/BackToSite';
 
 const messages = defineMessages({
@@ -69,7 +69,7 @@ interface IdentitiesListing {
  */
 function signInAgain() {
   return redirectWithClearedCookie(
-    `/login?came_from=${encodeURIComponent(IDENTITIES_PATH)}`,
+    `/login?came_from=${encodeURIComponent(SIGN_IN_METHODS_PATH)}`,
   );
 }
 
@@ -150,10 +150,10 @@ export async function action({ request }: ActionFunctionArgs) {
           intent === 'verify'
             ? {
                 provider: EMAIL_DRIVER,
-                came_from: IDENTITIES_PATH,
+                came_from: SIGN_IN_METHODS_PATH,
                 email: field('address'),
               }
-            : { provider: field('provider'), came_from: IDENTITIES_PATH },
+            : { provider: field('provider'), came_from: SIGN_IN_METHODS_PATH },
       });
     } else if (intent === 'unlink') {
       answer = await callBackend(

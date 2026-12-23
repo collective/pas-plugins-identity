@@ -9,9 +9,15 @@ either profile there -- and the marker that says users are content here.
 So this step writes both, and imports nothing. Re-importing what the site
 already holds would put each shipped value back over whatever the site chose.
 
-Each profile is recorded at the version its own ``metadata.xml`` states, and
-only where the site has no version for it yet: running the step twice, or on
-a site that somehow already knows one of them, changes nothing.
+Each profile is recorded at the version it had when ``default`` split,
+``SPLIT_VERSION``, and only where the site has no version for it yet:
+running the step twice, or on a site that somehow already knows one of them,
+changes nothing.
+
+Not at the version its ``metadata.xml`` states today. What a 1013 site holds
+is what the split installed; a later version of either profile is a step of
+its own, which ``default`` 1015 and later run. Recording today's version
+would mark those steps done without running them.
 """
 
 from pas.plugins.identity import logger
@@ -23,6 +29,10 @@ from Products.GenericSetup.tool import UNKNOWN
 from zope.interface import alsoProvides
 
 
+#: The version of ``core`` and of ``contenttypes`` when ``default`` split.
+SPLIT_VERSION = "1000"
+
+
 def record_layer_profiles(context: SetupTool) -> None:
     """Record ``core`` and ``contenttypes`` as installed, and mark the site.
 
@@ -32,8 +42,7 @@ def record_layer_profiles(context: SetupTool) -> None:
     for profile_id in LAYER_PROFILES:
         if setup.getLastVersionForProfile(profile_id) != UNKNOWN:
             continue
-        version = setup.getVersionForProfile(profile_id)
-        setup.setLastVersionForProfile(profile_id, version)
-        logger.info("Recorded %s as installed at version %s", profile_id, version)
+        setup.setLastVersionForProfile(profile_id, SPLIT_VERSION)
+        logger.info("Recorded %s as installed at version %s", profile_id, SPLIT_VERSION)
     alsoProvides(api.portal.get(), IUsersAsContent)
     logger.info("Marked the site as keeping its users as content")

@@ -20,7 +20,7 @@ import AuroraIdentityUI from '../components/IdentityUI/AuroraIdentityUI';
 import {
   APPLICATIONS_KEY,
   APPLICATIONS_PATH,
-  IDENTITIES_PATH,
+  SIGN_IN_METHODS_PATH,
 } from '../lib/paths';
 
 const messages = defineMessages({
@@ -38,7 +38,7 @@ function Links() {
     Record<string, unknown> | undefined;
   return (
     <>
-      <Link href={IDENTITIES_PATH}>{t(messages.title)}</Link>
+      <Link href={SIGN_IN_METHODS_PATH}>{t(messages.title)}</Link>
       {root?.[APPLICATIONS_KEY] ? (
         <Link href={APPLICATIONS_PATH}>{t(applicationsMessages.title)}</Link>
       ) : null}

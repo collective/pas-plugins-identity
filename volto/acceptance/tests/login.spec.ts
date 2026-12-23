@@ -76,11 +76,11 @@ test.describe('A magic link', () => {
 
     const link = linkIn(await lastSentMail());
     await page.goto(link);
-    // Signed in, and held on the new Profile until it has a name.
+    // Signed in, and held until the new Profile has a name.
     await expect(
       page.getByRole('heading', { name: 'Complete your profile' }),
     ).toBeVisible();
-    await expect(page).toHaveURL(/\/edit$/);
+    await expect(page).toHaveURL(/\/identity\/complete-profile$/);
 
     await context.clearCookies();
     await page.goto(link);

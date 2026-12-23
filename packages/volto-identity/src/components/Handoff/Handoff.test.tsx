@@ -9,7 +9,8 @@ import {
   clearHandoff,
   pendingHandoff,
   storeHandoff,
-} from '../../helpers/handoff';
+} from '@plone-collective/identity-core';
+import { HANDOFF_PATH } from '../../config/paths';
 import { tokenFor } from '../../stories/fixtures';
 
 const REQUEST = { returnUrl: 'http://127.0.0.1:8765/callback', state: 'xyz' };
@@ -33,7 +34,7 @@ function mount(token?: string) {
   };
   render(
     <Provider store={store as any}>
-      <MemoryRouter initialEntries={['/login-handoff']}>
+      <MemoryRouter initialEntries={[HANDOFF_PATH]}>
         <Handoff />
         <Where />
       </MemoryRouter>
@@ -92,7 +93,7 @@ describe('Handoff', () => {
     fireEvent.submit(form);
 
     expect(form.isConnected).toBe(true);
-    expect(where()).toBe('/login-handoff');
+    expect(where()).toBe(HANDOFF_PATH);
     // Used once: a second visit has nothing to hand over.
     expect(pendingHandoff()).toBeNull();
   });

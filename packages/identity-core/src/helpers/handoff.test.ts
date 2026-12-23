@@ -1,15 +1,18 @@
 import { afterEach, describe, expect, it } from 'vitest';
 
 import {
-  afterSignIn,
   clearHandoff,
   HANDOFF_COOKIE,
-  HANDOFF_PATH,
+  handoffCookie,
   loopbackUrl,
+  parseHandoffCookie,
   pendingHandoff,
   readHandoffRequest,
   storeHandoff,
+  withHandoff,
 } from './handoff';
+
+const HANDOFF_PATH = '/identity/login-handoff';
 
 const LOOPBACK = 'http://127.0.0.1:8765/callback';
 
@@ -145,7 +148,56 @@ describe('the pending request', () => {
   });
 });
 
-describe('afterSignIn', () => {
+describe('parseHandoffCookie', () => {
+  // How Aurora reads the request: from the `Cookie` header, in a loader.
+  const value = (request: object) =>
+    encodeURIComponent(JSON.stringify(request));
+
+  it('reads the request among other cookies', () => {
+    const header = `a=1; ${HANDOFF_COOKIE}=${value({
+      returnUrl: LOOPBACK,
+      state: 'xyz',
+    })}; b=2`;
+
+    expect(parseHandoffCookie(header)).toEqual({
+      returnUrl: LOOPBACK,
+      state: 'xyz',
+    });
+  });
+
+  it('checks the request again', () => {
+    const header = `${HANDOFF_COOKIE}=${value({
+      returnUrl: 'http://evil.example:8765/',
+      state: 'x',
+    })}`;
+
+    expect(parseHandoffCookie(header)).toBeNull();
+  });
+
+  it.each([null, undefined, ''])('is nothing without cookies (%s)', (none) => {
+    expect(parseHandoffCookie(none)).toBeNull();
+  });
+});
+
+describe('handoffCookie', () => {
+  it('keeps a request for the time a sign-in may take', () => {
+    const cookie = handoffCookie({ returnUrl: LOOPBACK, state: 'xyz' });
+
+    expect(cookie).toMatch(/Max-Age=1800/);
+    expect(parseHandoffCookie(cookie.split(';')[0])).toEqual({
+      returnUrl: LOOPBACK,
+      state: 'xyz',
+    });
+  });
+
+  it('forgets the pending request without one', () => {
+    expect(handoffCookie()).toBe(
+      `${HANDOFF_COOKIE}=; Path=/; Max-Age=0; SameSite=Lax`,
+    );
+  });
+});
+
+describe('withHandoff', () => {
   afterEach(() => {
     clearHandoff();
   });
@@ -153,10 +205,10 @@ describe('afterSignIn', () => {
   it('goes to the consent page while a handoff is pending', () => {
     storeHandoff({ returnUrl: LOOPBACK, state: 'xyz' });
 
-    expect(afterSignIn('/news')).toBe(HANDOFF_PATH);
+    expect(withHandoff('/news', HANDOFF_PATH)).toBe(HANDOFF_PATH);
   });
 
   it('goes where the flow was going otherwise', () => {
-    expect(afterSignIn('/news')).toBe('/news');
+    expect(withHandoff('/news', HANDOFF_PATH)).toBe('/news');
   });
 });

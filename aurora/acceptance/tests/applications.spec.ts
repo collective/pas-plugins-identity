@@ -30,7 +30,7 @@ test.describe('The applications a user has authorized, in Aurora', () => {
 
     await page.getByRole('link', { name: 'Applications' }).click();
 
-    await expect(page).toHaveURL(/\/@@applications$/);
+    await expect(page).toHaveURL(/\/@@identity\/applications$/);
     await expect(
       page.getByRole('heading', { name: 'Applications' }),
     ).toBeVisible();

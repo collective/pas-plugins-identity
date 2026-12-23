@@ -1,14 +1,29 @@
 import { describe, expect, it } from 'vitest';
 
 import {
-  CONFIRM_EMAIL_PATH,
   editPath,
+  exemptPaths,
   gateTarget,
   handedOverReturn,
+  holdTarget,
+  isHeld,
 } from './profileGate';
+import type { GateOptions, GatePaths } from './profileGate';
+import { namespacedPaths } from './pages';
 import type { MyProfile } from '../types';
 
 const PROFILE_URL = 'http://backend:8080/Plone/identity-profiles/alice';
+
+/** Volto's pages, as its add-on places them. */
+const PATHS: GatePaths = {
+  ...namespacedPaths('/identity'),
+  login: '/login',
+  callback: '/login-identity',
+  oauthConsent: '/oauth-consent',
+};
+
+const CONFIRM_EMAIL_PATH = PATHS.confirmEmail;
+const COMPLETE_PROFILE_PATH = PATHS.completeProfile;
 
 function profile(overrides: Partial<MyProfile> = {}): MyProfile {
   return {
@@ -29,69 +44,127 @@ describe('editPath', () => {
   });
 });
 
+describe('isHeld', () => {
+  it('holds an incomplete profile', () => {
+    expect(isHeld(profile())).toBe(true);
+  });
+
+  it.each(['complete', 'deactivated', null])('does not hold %s', (state) => {
+    expect(isHeld(profile({ review_state: state as any }))).toBe(false);
+  });
+
+  it('does not hold a user without a profile', () => {
+    expect(isHeld(profile({ profile: null }))).toBe(false);
+    expect(isHeld(null)).toBe(false);
+  });
+});
+
+describe('holdTarget', () => {
+  it('asks for the missing fields', () => {
+    expect(holdTarget(profile(), PATHS)).toBe(COMPLETE_PROFILE_PATH);
+  });
+
+  it('asks for the address when that is all that is missing', () => {
+    expect(holdTarget(profile({ confirm_email: true }), PATHS)).toBe(
+      CONFIRM_EMAIL_PATH,
+    );
+  });
+});
+
+describe('exemptPaths', () => {
+  it('names the frontend’s own pages', () => {
+    expect(exemptPaths(PATHS)).toEqual([
+      '/login',
+      '/login-identity',
+      '/logout',
+      '/identity/first-login',
+      '/oauth-consent',
+    ]);
+  });
+});
+
 describe('gateTarget', () => {
   const api = 'http://backend:8080/Plone';
+  // Volto's: the gate is the same in Aurora, with Aurora's paths and form.
+  const OPTIONS: GateOptions = {
+    paths: PATHS,
+    editPath: (url) => editPath(url, api),
+    apiPath: api,
+  };
+  const gate = (p: MyProfile | null | undefined, path: string) =>
+    gateTarget(p, path, OPTIONS);
 
-  it('sends an incomplete profile to its edit form', () => {
-    expect(gateTarget(profile(), '/news', api)).toBe(
-      '/identity-profiles/alice/edit',
+  it('sends an incomplete profile to the page that says what is missing', () => {
+    expect(gate(profile(), '/news')).toBe(COMPLETE_PROFILE_PATH);
+  });
+
+  it('does not gate the page it sends people to', () => {
+    expect(gate(profile(), COMPLETE_PROFILE_PATH)).toBe(null);
+  });
+
+  it('follows the frontend’s own edit form', () => {
+    // Aurora's form is `/@@edit` and the profile's path, not beneath it.
+    const aurora: GateOptions = {
+      paths: { ...PATHS, ...namespacedPaths('/@@identity') },
+      editPath: (url) => `/@@edit${new URL(url).pathname.slice(6)}`,
+    };
+
+    expect(
+      gateTarget(profile(), '/@@edit/identity-profiles/alice', aurora),
+    ).toBe(null);
+    expect(gateTarget(profile(), '/news', aurora)).toBe(
+      '/@@identity/complete-profile',
     );
   });
 
   it('lets a complete profile through', () => {
-    expect(
-      gateTarget(profile({ review_state: 'complete' }), '/news', api),
-    ).toBe(null);
+    expect(gate(profile({ review_state: 'complete' }), '/news')).toBe(null);
   });
 
   it('lets a deactivated profile through', () => {
     // Being deactivated is not something the user can fix by filling a form
     // in, and holding them on one would be a loop with no exit at all.
-    expect(
-      gateTarget(profile({ review_state: 'deactivated' }), '/news', api),
-    ).toBe(null);
+    expect(gate(profile({ review_state: 'deactivated' }), '/news')).toBe(null);
   });
 
   it('lets a user with no profile through', () => {
-    expect(gateTarget(profile({ profile: null }), '/news', api)).toBe(null);
+    expect(gate(profile({ profile: null }), '/news')).toBe(null);
   });
 
   it('lets a site without the extra through', () => {
-    expect(
-      gateTarget(profile({ profile: null, review_state: null }), '/news', api),
-    ).toBe(null);
-  });
-
-  it('does nothing before the answer has arrived', () => {
-    expect(gateTarget(null, '/news', api)).toBe(null);
-    expect(gateTarget(undefined, '/news', api)).toBe(null);
-  });
-
-  it('does not gate the edit form it redirects to', () => {
-    // The loop this whole function exists to avoid.
-    expect(gateTarget(profile(), '/identity-profiles/alice/edit', api)).toBe(
+    expect(gate(profile({ profile: null, review_state: null }), '/news')).toBe(
       null,
     );
   });
 
+  it('does nothing before the answer has arrived', () => {
+    expect(gate(null, '/news')).toBe(null);
+    expect(gate(undefined, '/news')).toBe(null);
+  });
+
+  it('does not gate the edit form it redirects to', () => {
+    // The loop this whole function exists to avoid.
+    expect(gate(profile(), '/identity-profiles/alice/edit')).toBe(null);
+  });
+
   it('does not gate the profile itself', () => {
-    expect(gateTarget(profile(), '/identity-profiles/alice', api)).toBe(null);
+    expect(gate(profile(), '/identity-profiles/alice')).toBe(null);
   });
 
   it('does not gate anything beneath the profile', () => {
     // The edit form loads widgets and vocabularies against paths under it,
     // and saving bounces the user to the profile's own view.
-    expect(
-      gateTarget(profile(), '/identity-profiles/alice/@@images/image', api),
-    ).toBe(null);
+    expect(gate(profile(), '/identity-profiles/alice/@@images/image')).toBe(
+      null,
+    );
   });
 
   it('does not gate another user profile whose path merely starts the same', () => {
     // `/identity-profiles/alice2` starts with `/identity-profiles/alice`, and
     // a naive prefix test would let somebody sit on a stranger's profile
     // instead of filling in their own.
-    expect(gateTarget(profile(), '/identity-profiles/alice2', api)).toBe(
-      '/identity-profiles/alice/edit',
+    expect(gate(profile(), '/identity-profiles/alice2')).toBe(
+      COMPLETE_PROFILE_PATH,
     );
   });
 
@@ -99,23 +172,21 @@ describe('gateTarget', () => {
     '/login',
     '/login-identity',
     '/logout',
-    '/first-login',
+    '/identity/first-login',
     '/oauth-consent',
   ])('does not gate %s', (path) => {
-    expect(gateTarget(profile(), path, api)).toBe(null);
+    expect(gate(profile(), path)).toBe(null);
   });
 
   it('does not gate a route beneath an exempt one', () => {
-    expect(gateTarget(profile(), '/first-login?return_url=/news', api)).toBe(
-      '/identity-profiles/alice/edit',
+    expect(gate(profile(), '/identity/first-login?return_url=/news')).toBe(
+      COMPLETE_PROFILE_PATH,
     );
-    expect(gateTarget(profile(), '/logout/anything', api)).toBe(null);
+    expect(gate(profile(), '/logout/anything')).toBe(null);
   });
 
   it('treats an empty path as the front page', () => {
-    expect(gateTarget(profile(), '', api)).toBe(
-      '/identity-profiles/alice/edit',
-    );
+    expect(gate(profile(), '')).toBe(COMPLETE_PROFILE_PATH);
   });
 
   describe('a profile held only for an address confirmation', () => {
@@ -123,22 +194,22 @@ describe('gateTarget', () => {
     const waiting = () => profile({ confirm_email: true, missing: [] });
 
     it('is sent to be asked', () => {
-      expect(gateTarget(waiting(), '/news', api)).toBe(CONFIRM_EMAIL_PATH);
+      expect(gate(waiting(), '/news')).toBe(CONFIRM_EMAIL_PATH);
     });
 
     it('is left alone on the page that asks', () => {
-      expect(gateTarget(waiting(), CONFIRM_EMAIL_PATH, api)).toBe(null);
+      expect(gate(waiting(), CONFIRM_EMAIL_PATH)).toBe(null);
     });
 
     it.each(['/identity-profiles/alice', '/identity-profiles/alice/edit'])(
       'is sent on from %s, which cannot answer',
       (path) => {
-        expect(gateTarget(waiting(), path, api)).toBe(CONFIRM_EMAIL_PATH);
+        expect(gate(waiting(), path)).toBe(CONFIRM_EMAIL_PATH);
       },
     );
 
     it('still passes the exempt routes', () => {
-      expect(gateTarget(waiting(), '/logout', api)).toBe(null);
+      expect(gate(waiting(), '/logout')).toBe(null);
     });
 
     it('fills its missing fields in first', () => {
@@ -146,12 +217,8 @@ describe('gateTarget', () => {
       // the question is still waiting once the form is saved.
       const both = profile({ confirm_email: true, missing: ['fullname'] });
 
-      expect(gateTarget(both, '/news', api)).toBe(
-        '/identity-profiles/alice/edit',
-      );
-      expect(gateTarget(both, CONFIRM_EMAIL_PATH, api)).toBe(
-        '/identity-profiles/alice/edit',
-      );
+      expect(gate(both, '/news')).toBe(COMPLETE_PROFILE_PATH);
+      expect(gate(both, CONFIRM_EMAIL_PATH)).toBe(COMPLETE_PROFILE_PATH);
     });
   });
 });

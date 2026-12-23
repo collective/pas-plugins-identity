@@ -47,8 +47,7 @@ import ManageMembersPanel from './ManageMembersPanel';
 import type { Candidate } from './AddMembers';
 import type { GroupMember, GroupMembers } from '../../types';
 
-/** The last segment of the page's URL, after the group's own. */
-export const MANAGE_MEMBERS_VIEW = 'manage-members';
+export { MANAGE_MEMBERS_VIEW } from '../../config/paths';
 
 /** How many people and how many groups a search for candidates offers. */
 const CANDIDATE_LIMIT = 10;

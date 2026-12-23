@@ -1,6 +1,8 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 
 import { afterLogin, toAppPath } from './firstLogin';
+import { namespacedPaths } from './pages';
+import { takeReturn } from './profileGate';
 import type { MyProfile } from '../types';
 
 function profile(overrides: Partial<MyProfile> = {}): MyProfile {
@@ -52,60 +54,71 @@ describe('toAppPath', () => {
 });
 
 describe('afterLogin', () => {
-  it('diverts a user whose profile is incomplete to its edit form', () => {
-    // The edit form rather than the profile: it is missing something the
-    // site requires, and the view would ask for one more click to reach the
-    // only thing they can do about that.
-    expect(afterLogin(profile(), '/news', 'http://backend:8080/Plone')).toBe(
-      '/identity-profiles/alice-userid/edit',
+  const PATHS = namespacedPaths('/identity');
+
+  afterEach(() => {
+    window.sessionStorage.clear();
+  });
+
+  it('diverts a user whose profile is incomplete to say what is missing', () => {
+    // The page the gate sends them to as well, which names the missing
+    // fields and links to the edit form.
+    expect(afterLogin(profile(), '/news', PATHS)).toBe(
+      '/identity/complete-profile',
     );
   });
 
+  it('parks where they were going', () => {
+    afterLogin(profile(), '/news', PATHS);
+
+    expect(takeReturn()).toBe('/news');
+  });
+
   it('leaves a completed profile alone', () => {
-    expect(afterLogin(profile({ review_state: 'complete' }), '/news')).toBe(
-      '/news',
-    );
+    expect(
+      afterLogin(profile({ review_state: 'complete' }), '/news', PATHS),
+    ).toBe('/news');
   });
 
   it('does not divert a deactivated profile', () => {
     // Diverting here would send somebody to a Profile they cannot even view.
-    expect(afterLogin(profile({ review_state: 'deactivated' }), '/news')).toBe(
-      '/news',
-    );
+    expect(
+      afterLogin(profile({ review_state: 'deactivated' }), '/news', PATHS),
+    ).toBe('/news');
   });
 
   it('carries on when the user has no profile', () => {
     expect(
-      afterLogin(profile({ profile: null, review_state: null }), '/news'),
+      afterLogin(
+        profile({ profile: null, review_state: null }),
+        '/news',
+        PATHS,
+      ),
     ).toBe('/news');
   });
 
   it('carries on in a site without the extra installed', () => {
-    expect(afterLogin(null, '/news')).toBe('/news');
+    expect(afterLogin(null, '/news', PATHS)).toBe('/news');
   });
 
   it('carries on before the answer has loaded', () => {
-    expect(afterLogin(undefined, '/news')).toBe('/news');
+    expect(afterLogin(undefined, '/news', PATHS)).toBe('/news');
   });
 
   it('sends a user held only for an address confirmation to be asked', () => {
     // The edit form has no way to give that answer.
-    expect(
-      afterLogin(
-        profile({ confirm_email: true }),
-        '/news',
-        'http://backend:8080/Plone',
-      ),
-    ).toBe('/confirm-email');
+    expect(afterLogin(profile({ confirm_email: true }), '/news', PATHS)).toBe(
+      '/identity/confirm-email',
+    );
   });
 
-  it('sends a user with fields missing as well to the form first', () => {
+  it('sends a user with fields missing as well to those first', () => {
     expect(
       afterLogin(
         profile({ confirm_email: true, missing: ['fullname'] }),
         '/news',
-        'http://backend:8080/Plone',
+        PATHS,
       ),
-    ).toBe('/identity-profiles/alice-userid/edit');
+    ).toBe('/identity/complete-profile');
   });
 });

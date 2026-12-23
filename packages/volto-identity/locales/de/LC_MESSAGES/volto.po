@@ -156,7 +156,7 @@ msgid "Collection"
 msgstr "Sammlung"
 
 #. Default: "Complete your profile"
-#: components/ProfileGate/ProfileGate
+#: components/CompleteProfile/CompleteProfile
 msgid "Complete your profile"
 msgstr "Vollständigen Sie Ihr Profil"
 
@@ -167,7 +167,6 @@ msgstr "Vertraulich"
 
 #. Default: "Confirm your email address"
 #: components/ConfirmEmail/ConfirmEmail
-#: components/ProfileGate/ProfileGate
 msgid "Confirm your email address"
 msgstr "Bestätigen Sie Ihre E-Mail-Adresse"
 
@@ -507,11 +506,6 @@ msgstr "Persönliche Werkzeuge"
 msgid "Plain text. {username} is the name the user signs in with, and {fullname} their full name."
 msgstr "Nur Text. {username} ist der Name, mit dem sich der Benutzer anmeldet, und {fullname} sein vollständiger Name."
 
-#. Default: "Please fill in {fields} before you can continue."
-#: components/ProfileGate/ProfileGate
-msgid "Please fill in {fields} before you can continue."
-msgstr "Bitte füllen Sie {fields} aus, bevor Sie fortfahren können."
-
 #. Default: "Preferred email"
 #: components/Welcome/WelcomeCard
 msgid "Preferred email"
@@ -790,11 +784,6 @@ msgstr "Ja"
 msgid "Your profile"
 msgstr "Ihr Profil"
 
-#. Default: "Your profile needs a few more details before you can continue."
-#: components/ProfileGate/ProfileGate
-msgid "Your profile needs a few more details before you can continue."
-msgstr "Ihr Profil benötigt ein paar weitere Details, bevor Sie fortfahren können."
-
 #. Default: "Permanent. It is what every token already issued is bound to, so it cannot be changed afterwards."
 #: helpers/clientSchema
 msgid "client-id-help"
@@ -994,11 +983,6 @@ msgstr "{title} bearbeiten"
 #: components/Widgets/OrderedListTable/OrderedListTable
 msgid "ordered-list-empty"
 msgstr "Es wurde noch nichts hinzugefügt."
-
-#. Default: "You have more than one verified email address. Choose the one this site should use for you before you continue."
-#: components/ProfileGate/ProfileGate
-msgid "profile-gate-confirm-email"
-msgstr "Sie haben mehr als eine verifizierte E-Mail-Adresse. Wählen Sie diejenige aus, die diese Website für Sie verwenden soll, bevor Sie fortfahren."
 
 #. Default: "Unnamed user"
 #: components/Views/ProfileView

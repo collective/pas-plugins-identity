@@ -52,7 +52,7 @@ test.describe("A user's account panel", () => {
 test.describe("A member's own sign-in methods", () => {
   test('show their addresses on their own tab', async ({ page, context }) => {
     await signIn(context, `${MEMBER.id}:${MEMBER.password}`);
-    await page.goto('/identities');
+    await page.goto('/identity/sign-in-methods');
 
     await page.getByRole('tab', { name: 'Email addresses' }).click();
 
