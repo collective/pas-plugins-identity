@@ -9,15 +9,19 @@
  * Allow is a real form, posted by the browser to the loopback address: the
  * router cannot leave the origin, and a POST keeps the token out of the
  * browser's history and every server log on the way.
+ *
+ * Both frontends ask the question with it, each at its own `loginHandoff`
+ * page.
  * @module components/Handoff/HandoffPanel
  */
 import React from 'react';
 import { Container } from '@plone/components';
-import { defineMessages, useIntl } from 'react-intl';
+import { defineMessages } from '#i18n';
 
-import type { HandoffRequest } from '@plone-collective/identity-core';
+import type { HandoffRequest } from '../../helpers/handoff';
+import { useIdentityUI } from '../IdentityUI/IdentityUI';
 
-import '@plone-collective/identity-core/components/Consent/ConsentPanel.css';
+import '../Consent/ConsentPanel.css';
 
 const messages = defineMessages({
   heading: {
@@ -62,13 +66,13 @@ const HandoffPanel: React.FC<HandoffPanelProps> = ({
   onAllow,
   onDeny,
 }) => {
-  const intl = useIntl();
+  const { t } = useIdentityUI();
 
   return (
     <Container className="identity-consent identity-handoff">
-      <h1>{intl.formatMessage(messages.heading)}</h1>
-      <p>{intl.formatMessage(messages.question, { user, site })}</p>
-      <p className="identity-note">{intl.formatMessage(messages.warning)}</p>
+      <h1>{t(messages.heading)}</h1>
+      <p>{t(messages.question, { user, site })}</p>
+      <p className="identity-note">{t(messages.warning)}</p>
 
       <div className="identity-consent__actions">
         {/* Allow first, as on the authorization server's consent page. */}
@@ -84,11 +88,11 @@ const HandoffPanel: React.FC<HandoffPanelProps> = ({
             type="submit"
             className="identity-button identity-button--primary"
           >
-            {intl.formatMessage(messages.allow)}
+            {t(messages.allow)}
           </button>
         </form>
         <button type="button" className="identity-button" onClick={onDeny}>
-          {intl.formatMessage(messages.deny)}
+          {t(messages.deny)}
         </button>
       </div>
     </Container>

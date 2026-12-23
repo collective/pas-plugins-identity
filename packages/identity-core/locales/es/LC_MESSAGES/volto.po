@@ -35,13 +35,24 @@ msgstr "Añadir otro"
 
 #. Default: "Allow"
 #: components/Consent/ConsentPanel
+#: components/Handoff/HandoffPanel
 msgid "Allow"
 msgstr "Permitir"
+
+#. Default: "Allow an application on this computer to use your account?"
+#: components/Handoff/HandoffPanel
+msgid "Allow an application on this computer to use your account?"
+msgstr "¿Permitir a una aplicación de este equipo usar su cuenta?"
 
 #. Default: "Allow {client} to use your account?"
 #: components/Consent/ConsentPanel
 msgid "Allow {client} to use your account?"
 msgstr "¿Permitir a {client} usar su cuenta?"
+
+#. Default: "An application on this computer asks to act as {user} on {site}."
+#: components/Handoff/HandoffPanel
+msgid "An application on this computer asks to act as {user} on {site}."
+msgstr "Una aplicación de este equipo pide actuar como {user} en {site}."
 
 #. Default: "Application"
 #: components/Applications/ApplicationsPanel
@@ -106,6 +117,7 @@ msgstr "Confirmando su dirección…"
 
 #. Default: "Deny"
 #: components/Consent/ConsentPanel
+#: components/Handoff/HandoffPanel
 msgid "Deny"
 msgstr "Denegar"
 
@@ -194,6 +206,11 @@ msgstr "Nada"
 #: components/Applications/ApplicationsPanel
 msgid "Nothing beyond the fact that you signed in."
 msgstr "Nada más allá del hecho de que inició sesión."
+
+#. Default: "Only allow it if you started the sign-in from that application yourself. It will be able to do anything you can do on this site."
+#: components/Handoff/HandoffPanel
+msgid "Only allow it if you started the sign-in from that application yourself."
+msgstr "Permítalo solo si usted mismo inició el acceso desde esa aplicación. Podrá hacer todo lo que usted puede hacer en este sitio."
 
 #. Default: "Password"
 #: components/Login/PasswordForm

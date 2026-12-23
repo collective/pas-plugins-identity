@@ -51,25 +51,10 @@ msgstr "Añadir proveedor"
 msgid "Add {item}"
 msgstr "Añadir {item}"
 
-#. Default: "Allow"
-#: components/Handoff/HandoffPanel
-msgid "Allow"
-msgstr "Permitir"
-
-#. Default: "Allow an application on this computer to use your account?"
-#: components/Handoff/HandoffPanel
-msgid "Allow an application on this computer to use your account?"
-msgstr "¿Permitir a una aplicación de este equipo usar su cuenta?"
-
 #. Default: "Allowed groups"
 #: components/ControlPanel/ClientsPanel
 msgid "Allowed groups"
 msgstr "Grupos permitidos"
-
-#. Default: "An application on this computer asks to act as {user} on {site}."
-#: components/Handoff/HandoffPanel
-msgid "An application on this computer asks to act as {user} on {site}."
-msgstr "Una aplicación de este equipo pide actuar como {user} en {site}."
 
 #. Default: "An export carries every client secret in the clear. Handle the file the way you would handle the secrets inside it."
 #: components/ControlPanel/ProvidersControlPanel
@@ -207,11 +192,6 @@ msgstr "Eliminar"
 #: components/ControlPanel/ProvidersControlPanel
 msgid "Delete this provider?"
 msgstr "¿Eliminar este proveedor?"
-
-#. Default: "Deny"
-#: components/Handoff/HandoffPanel
-msgid "Deny"
-msgstr "Denegar"
 
 #. Default: "Disabled"
 #: components/ControlPanel/UserAccountPanel
@@ -477,11 +457,6 @@ msgstr "Clientes OAuth"
 #: components/ControlPanel/ClientsPanel
 msgid "Older keys stay in the ring so tokens already issued keep verifying."
 msgstr "Las claves antiguas permanecen en el anillo para que los tokens ya emitidos sigan verificándose. El anillo contiene {size}; rotar más que eso en una duración de token de acceso invalida los tokens aún en tránsito."
-
-#. Default: "Only allow it if you started the sign-in from that application yourself. It will be able to do anything you can do on this site."
-#: components/Handoff/HandoffPanel
-msgid "Only allow it if you started the sign-in from that application yourself."
-msgstr "Permítalo solo si usted mismo inició el acceso desde esa aplicación. Podrá hacer todo lo que usted puede hacer en este sitio."
 
 #. Default: "Page"
 #: components/Toolbar/Toolbar

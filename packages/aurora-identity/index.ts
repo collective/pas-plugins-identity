@@ -12,12 +12,15 @@ import type { ConfigType } from '@plone/registry';
 
 import IdentityTools from './slots/IdentityTools';
 import ProfileGate from './slots/ProfileGate';
-import { COMPLETE_PROFILE_PATH } from './lib/gate';
 import {
   APPLICATIONS_PATH,
   CALLBACK_PATH,
+  COMPLETE_PROFILE_PATH,
   CONFIRM_EMAIL_PATH,
   CONSENT_PATH,
+  FALLBACK_LOGIN_PATH,
+  FIRST_LOGIN_PATH,
+  HANDOFF_PATH,
   SIGN_IN_METHODS_PATH,
   OAUTH_ROUTES,
   REQUIRE_LOGIN_PATH,
@@ -66,6 +69,28 @@ const USER_ROUTES = [
     path: COMPLETE_PROFILE_PATH.slice(1),
     file: '@plone-collective/aurora-identity/routes/complete-profile.tsx',
     options: { id: 'identity-complete-profile' },
+  },
+  {
+    type: 'route' as const,
+    path: FIRST_LOGIN_PATH.slice(1),
+    file: '@plone-collective/aurora-identity/routes/first-login.tsx',
+    options: { id: 'identity-first-login' },
+  },
+  {
+    type: 'route' as const,
+    path: HANDOFF_PATH.slice(1),
+    file: '@plone-collective/aurora-identity/routes/login-handoff.tsx',
+    options: { id: 'identity-login-handoff' },
+  },
+  // Aurora's own login form, for when the add-on's page cannot render: the
+  // way in for the administrator who would fix it. The file `/login` no
+  // longer renders, under an id of its own, since a route's id defaults to
+  // its file.
+  {
+    type: 'route' as const,
+    path: FALLBACK_LOGIN_PATH.slice(1),
+    file: AURORA_LOGIN_FILE,
+    options: { id: 'identity-fallback-login' },
   },
 ];
 

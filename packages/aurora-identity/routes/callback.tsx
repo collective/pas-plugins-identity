@@ -28,6 +28,7 @@ import {
   flowCookieHeaders,
   relayFlowCookie,
 } from '../lib/backend';
+import { landingFor } from '../lib/handoff';
 import { afterSignIn, SIGN_IN_METHODS_PATH } from '../lib/paths';
 
 import './callback.css';
@@ -108,7 +109,11 @@ export async function loader({ request }: LoaderFunctionArgs) {
   if (result.token) {
     const expires = expiryFromToken(result.token) ?? undefined;
     return setAuthOnResponse(
-      relayFlowCookie(answer, redirect(afterSignIn(result.came_from))),
+      relayFlowCookie(
+        answer,
+        // A pending handoff (`lib/handoff`) goes to its consent page instead.
+        redirect(landingFor(request, afterSignIn(result.came_from))),
+      ),
       result.token,
       { expires },
     );

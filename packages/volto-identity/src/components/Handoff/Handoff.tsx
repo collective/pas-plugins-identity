@@ -20,30 +20,20 @@ import { useHistory } from 'react-router-dom';
 
 import {
   clearHandoff,
+  HandoffPanel,
+  nameFromToken,
   pendingHandoff,
+  restartUrl,
   type HandoffRequest,
 } from '@plone-collective/identity-core';
-import { nameFromToken } from '@plone-collective/identity-core';
-import HandoffPanel from './HandoffPanel';
+import VoltoIdentityUI from '../IdentityUI/VoltoIdentityUI';
 
 interface Snapshot {
   request: HandoffRequest;
   token: string;
 }
 
-/**
- * The login page URL that starts a handoff again.
- *
- * @param request The pending request.
- * @returns A site-relative URL.
- */
-export function restartUrl(request: HandoffRequest): string {
-  const params = new URLSearchParams({
-    return_url: request.returnUrl,
-    state: request.state,
-  });
-  return `/login?${params.toString()}`;
-}
+export { restartUrl };
 
 const Handoff: React.FC = () => {
   const { push, replace } = useHistory();
@@ -88,14 +78,16 @@ const Handoff: React.FC = () => {
   }
 
   return (
-    <HandoffPanel
-      request={snapshot.request}
-      token={snapshot.token}
-      user={nameFromToken(snapshot.token)}
-      site={typeof window === 'undefined' ? '' : window.location.host}
-      onAllow={onAllow}
-      onDeny={onDeny}
-    />
+    <VoltoIdentityUI>
+      <HandoffPanel
+        request={snapshot.request}
+        token={snapshot.token}
+        user={nameFromToken(snapshot.token)}
+        site={typeof window === 'undefined' ? '' : window.location.host}
+        onAllow={onAllow}
+        onDeny={onDeny}
+      />
+    </VoltoIdentityUI>
   );
 };
 

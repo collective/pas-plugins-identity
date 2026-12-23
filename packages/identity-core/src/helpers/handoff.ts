@@ -204,3 +204,23 @@ export function parseHandoffCookie(
 export function withHandoff(target: string, handoffPath: string): string {
   return pendingHandoff() ? handoffPath : target;
 }
+
+/**
+ * The login page URL that starts a handoff again.
+ *
+ * Where the consent page sends somebody who was signed out on the way to it.
+ *
+ * @param request The pending request.
+ * @param loginPath The frontend's login page.
+ * @returns A site-relative URL.
+ */
+export function restartUrl(
+  request: HandoffRequest,
+  loginPath = '/login',
+): string {
+  const params = new URLSearchParams({
+    return_url: request.returnUrl,
+    state: request.state,
+  });
+  return `${loginPath}?${params.toString()}`;
+}

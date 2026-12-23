@@ -32,6 +32,8 @@ export type {
   ConfirmEmailCardProps,
   ConfirmEmailStatus,
 } from './components/ConfirmEmail/ConfirmEmailCard';
+export { default as HandoffPanel } from './components/Handoff/HandoffPanel';
+export type { HandoffPanelProps } from './components/Handoff/HandoffPanel';
 export { default as IdentitiesList } from './components/Identities/IdentitiesList';
 export { default as ProfileEmails } from './components/Identities/ProfileEmails';
 export { default as LoginCard } from './components/Login/LoginCard';
