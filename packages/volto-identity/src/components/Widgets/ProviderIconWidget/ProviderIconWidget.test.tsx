@@ -2,32 +2,11 @@ import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '../../../testing';
 import React from 'react';
 
-import ProviderIconWidget, {
-  base64Utf8,
-  envelopeOf,
-  iconSource,
-} from './ProviderIconWidget';
+import { iconSource } from '@plone-collective/identity-core';
+import ProviderIconWidget from './ProviderIconWidget';
 
 const SVG = '<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0"/></svg>';
 const ENVELOPE = `filenameb64:${btoa('icon.svg')};datab64:${btoa(SVG)}`;
-
-describe('iconSource', () => {
-  it('reads the document out of the envelope', () => {
-    expect(iconSource(ENVELOPE)).toBe(SVG);
-  });
-
-  it('is empty for a value that is not an envelope', () => {
-    expect(iconSource('')).toBe('');
-    expect(iconSource(undefined)).toBe('');
-    expect(iconSource('<svg/>')).toBe('');
-  });
-
-  it('is empty rather than throwing on an undecodable payload', () => {
-    // A field that cannot be decoded shows empty and is uploaded again. A
-    // crash here would take the whole provider form with it.
-    expect(iconSource('filenameb64:aaa;datab64:!!!not base64!!!')).toBe('');
-  });
-});
 
 describe('ProviderIconWidget', () => {
   it('previews by inlining the document', () => {
@@ -134,26 +113,6 @@ function choose(name: string, source: string): void {
     target: { files: [new File([source], name, { type: 'image/svg+xml' })] },
   });
 }
-
-describe('the envelope', () => {
-  it('encodes a name as its UTF-8 bytes', () => {
-    // What `plone.formwidget.namedfile` decodes it as.
-    expect(base64Utf8('ícone.svg')).toBe(btoa('\xc3\xadcone.svg'));
-  });
-
-  it('carries any name, Latin-1 or not', () => {
-    const envelope = envelopeOf(
-      '门户 ícone.svg',
-      `data:image/svg+xml;base64,${btoa(SVG)}`,
-    );
-
-    expect(nameIn(envelope as string)).toBe('门户 ícone.svg');
-  });
-
-  it('is null for a data URL that is not base64', () => {
-    expect(envelopeOf('a.svg', 'data:image/svg+xml,<svg/>')).toBeNull();
-  });
-});
 
 describe('ProviderIconWidget uploading', () => {
   it('stores the chosen file as an envelope', async () => {

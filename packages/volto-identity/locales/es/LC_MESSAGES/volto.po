@@ -116,19 +116,8 @@ msgstr "Elegir un archivo"
 msgid "Choose how you would like to sign in."
 msgstr "Elija cómo le gustaría iniciar sesión."
 
-#. Default: "Claim"
-#: helpers/providerSchema
-msgid "Claim"
-msgstr "Notificación"
-
-#. Default: "Claim path"
-#: helpers/providerSchema
-msgid "Claim path"
-msgstr "Ruta de notificación"
-
 #. Default: "Client ID"
 #: components/ControlPanel/ClientsPanel
-#: helpers/clientSchema
 msgid "Client ID"
 msgstr "ID de cliente"
 
@@ -205,7 +194,6 @@ msgstr "Deshabilitado. Sus tokens de acceso existentes también se rechazan."
 
 #. Default: "Driver"
 #: components/ControlPanel/ProvidersTable
-#: helpers/providerSchema
 msgid "Driver"
 msgstr "Controlador"
 
@@ -275,16 +263,6 @@ msgstr "Enfoque en"
 msgid "Grants"
 msgstr "Concesiones"
 
-#. Default: "Group"
-#: helpers/providerSchema
-msgid "Group"
-msgstr "Grupo"
-
-#. Default: "Group map"
-#: helpers/providerSchema
-msgid "Group map"
-msgstr "Mapa de grupo"
-
 #. Default: "Groups in this group"
 #: components/Views/GroupsView/GroupView
 msgid "Groups in this group"
@@ -304,11 +282,6 @@ msgstr "Lo he guardado"
 #: components/ControlPanel/ProvidersTable
 msgid "Id"
 msgstr "ID"
-
-#. Default: "Identity"
-#: helpers/providerSchema
-msgid "Identity"
-msgstr "Identidad"
 
 #. Default: "Identity providers"
 #: components/ControlPanel/ProvidersControlPanel
@@ -355,11 +328,6 @@ msgstr "Cargando claves…"
 msgid "Loading settings"
 msgstr "Cargando la configuración…"
 
-#. Default: "Local group"
-#: helpers/providerSchema
-msgid "Local group"
-msgstr "Grupo local"
-
 #. Default: "Log in"
 #: components/Callback/Callback
 #: components/FirstLogin/FirstLogin
@@ -376,11 +344,6 @@ msgstr "Pantalla de inicio de sesión"
 #: components/Toolbar/PersonalTools
 msgid "Logout"
 msgstr "Cerrar sesión"
-
-#. Default: "Mapping"
-#: helpers/providerSchema
-msgid "Mapping"
-msgstr "Mapeo"
 
 #. Default: "Members"
 #: components/Views/GroupsView/GroupView
@@ -498,30 +461,10 @@ msgstr "Correo preferido"
 msgid "Preview the sign-in options"
 msgstr "Obtener vista previa de las opciones de inicio de sesión"
 
-#. Default: "Profile field"
-#: helpers/providerSchema
-msgid "Profile field"
-msgstr "Campo de perfil"
-
-#. Default: "Property map"
-#: helpers/providerSchema
-msgid "Property map"
-msgstr "Mapa de propiedades"
-
 #. Default: "Provider deleted"
 #: components/ControlPanel/ProvidersControlPanel
 msgid "Provider deleted"
 msgstr "Proveedor eliminado"
-
-#. Default: "Provider group"
-#: helpers/providerSchema
-msgid "Provider group"
-msgstr "Grupo de proveedor"
-
-#. Default: "Provider id"
-#: helpers/providerSchema
-msgid "Provider id"
-msgstr "ID de proveedor"
 
 #. Default: "Providers"
 #: components/ControlPanel/ProvidersTable
@@ -532,11 +475,6 @@ msgstr "Proveedores"
 #: components/ControlPanel/ClientsPanel
 msgid "Public (PKCE required)"
 msgstr "Público (PKCE requerido)"
-
-#. Default: "Public client"
-#: helpers/clientSchema
-msgid "Public client"
-msgstr "Cliente público"
 
 #. Default: "Reached {endpoint}"
 #: components/ControlPanel/ProvidersControlPanel
@@ -563,11 +501,6 @@ msgstr "Registrar un cliente"
 #: components/ControlPanel/ClientsPanel
 msgid "Registered clients"
 msgstr "Clientes registrados"
-
-#. Default: "Registration"
-#: helpers/clientSchema
-msgid "Registration"
-msgstr "Registro"
 
 #. Default: "Remove"
 #: components/Widgets/ProviderIconWidget/ProviderIconWidget
@@ -613,7 +546,6 @@ msgstr "Configuración del servidor"
 
 #. Default: "Settings"
 #: components/ControlPanel/ProvidersControlPanel
-#: helpers/providerSchema
 msgid "Settings"
 msgstr "Configuración"
 
@@ -765,16 +697,6 @@ msgstr "Sí"
 #: components/Welcome/WelcomeCard
 msgid "Your profile"
 msgstr "Su perfil"
-
-#. Default: "Permanent. It is what every token already issued is bound to, so it cannot be changed afterwards."
-#: helpers/clientSchema
-msgid "client-id-help"
-msgstr "Permanente. Es a qué está vinculado cada token ya emitido, por lo que no se puede cambiar después."
-
-#. Default: "A native or browser app, which cannot keep a secret. No secret is minted and PKCE becomes mandatory instead."
-#: helpers/clientSchema
-msgid "client-public-help"
-msgstr "Una aplicación nativa o de navegador, que no puede guardar un secreto. Ningún secreto se acuña y PKCE se vuelve obligatorio."
 
 #. Default: "directly"
 #: components/Views/GroupsView/MembersCount
@@ -971,11 +893,6 @@ msgstr "Nada ha sido agregado aún."
 msgid "profile-view-unnamed"
 msgstr "Usuario sin nombre"
 
-#. Default: "Which service this provider talks to. It decides the rest of the form, and it cannot be changed afterwards."
-#: helpers/providerSchema
-msgid "provider-driver-help"
-msgstr "Qué servicio usa este proveedor. Decide el resto del formulario, y no se puede cambiar después."
-
 #. Default: "The driver's icon, used until one is uploaded."
 #: components/Widgets/ProviderIconWidget/ProviderIconWidget
 msgid "provider-icon-default"
@@ -990,11 +907,6 @@ msgstr "Un archivo SVG. Se dibuja en el botón, por lo que toma los colores del 
 #: components/Widgets/ProviderIconWidget/ProviderIconWidget
 msgid "provider-icon-preview"
 msgstr "El icono elegido, mostrado tal como se subió hasta que se guarde"
-
-#. Default: "Used in URLs and stored with every identity linked through this provider, so it is permanent."
-#: helpers/providerSchema
-msgid "provider-id-help"
-msgstr "Se usa en URLs y se almacena con cada identidad vinculada a través de este proveedor, por lo que es permanente."
 
 #. Default: "Delete {title}"
 #: components/ControlPanel/ProvidersTable

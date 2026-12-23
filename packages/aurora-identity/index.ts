@@ -5,24 +5,31 @@
  * route that starts a sign-in with one of them, and the route they send the
  * browser back to. And for a signed-in user: the page that manages their
  * sign-in methods, with its entry among their tools, and the profile gate,
- * which holds them until their profile is complete.
+ * which holds them until their profile is complete. And for a Manager: the
+ * identity providers and OAuth clients control panels.
  * @module aurora-identity
  */
 import type { ConfigType } from '@plone/registry';
 
+import ProviderIconWidget from './components/Widgets/ProviderIconWidget';
 import IdentityTools from './slots/IdentityTools';
 import ProfileGate from './slots/ProfileGate';
 import {
   APPLICATIONS_PATH,
   CALLBACK_PATH,
+  CLIENTS_CONTROLPANEL_PATH,
   COMPLETE_PROFILE_PATH,
   CONFIRM_EMAIL_PATH,
   CONSENT_PATH,
+  CONTROLPANEL_PATH,
   FALLBACK_LOGIN_PATH,
   FIRST_LOGIN_PATH,
   HANDOFF_PATH,
   SIGN_IN_METHODS_PATH,
   OAUTH_ROUTES,
+  PROVIDER_ADD_PATH,
+  PROVIDER_EDIT_PATH,
+  PROVIDERS_SETTINGS_PATH,
   REQUIRE_LOGIN_PATH,
   START_PATH,
 } from './lib/paths';
@@ -94,6 +101,46 @@ const USER_ROUTES = [
   },
 ];
 
+/**
+ * The control panels, inside the site's frame beside CMS UI's own. Static
+ * paths, so they win over CMS UI's `@@controlpanel/:id`, which would render
+ * the providers' registry settings as a plain control panel.
+ */
+const CONTROLPANEL_ROUTES = [
+  {
+    type: 'route' as const,
+    path: CONTROLPANEL_PATH.slice(1),
+    file: '@plone-collective/aurora-identity/routes/providers-controlpanel.tsx',
+    options: { id: 'identity-providers-controlpanel' },
+  },
+  {
+    type: 'route' as const,
+    path: PROVIDERS_SETTINGS_PATH.slice(1),
+    file: '@plone-collective/aurora-identity/routes/providers-settings.tsx',
+    options: { id: 'identity-providers-settings' },
+  },
+  // One file for both forms, under two ids: a route's id defaults to its
+  // file, and two routes cannot share one.
+  {
+    type: 'route' as const,
+    path: PROVIDER_ADD_PATH.slice(1),
+    file: '@plone-collective/aurora-identity/routes/provider-form.tsx',
+    options: { id: 'identity-provider-add' },
+  },
+  {
+    type: 'route' as const,
+    path: PROVIDER_EDIT_PATH.slice(1),
+    file: '@plone-collective/aurora-identity/routes/provider-form.tsx',
+    options: { id: 'identity-provider-edit' },
+  },
+  {
+    type: 'route' as const,
+    path: CLIENTS_CONTROLPANEL_PATH.slice(1),
+    file: '@plone-collective/aurora-identity/routes/clients-controlpanel.tsx',
+    options: { id: 'identity-clients-controlpanel' },
+  },
+];
+
 export default function install(config: ConfigType) {
   // Merged under whatever is already there: these are defaults, and an
   // add-on configured before this one may have set either.
@@ -112,11 +159,17 @@ export default function install(config: ConfigType) {
 
   // Inside CMSUI's frame, beside its personal pages: its layout styles the
   // Quanta widgets these pages render. Without cmsui, at the top of the tree.
-  for (const route of USER_ROUTES) {
+  for (const route of [...USER_ROUTES, ...CONTROLPANEL_ROUTES]) {
     if (!addRouteUnder(config.routes ?? [], CMSUI_LAYOUT_FILE, route)) {
       config.registerRoute(route);
     }
   }
+  // The widget the provider form's icon field asks for by name. The other
+  // widgets its fields name -- `object_list`, `token` -- are CMS UI's.
+  config.registerWidget({
+    key: 'widget',
+    definition: { provider_icon: ProviderIconWidget },
+  });
   config.registerSlotComponent({
     name: 'IdentityTools',
     slot: 'authenticatedTools',

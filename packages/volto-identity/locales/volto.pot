@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Plone\n"
-"POT-Creation-Date: 2026-12-23T20:23:49.571Z\n"
+"POT-Creation-Date: 2026-12-23T20:51:16.140Z\n"
 "Last-Translator: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
 "Language-Team: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -111,19 +111,8 @@ msgstr ""
 msgid "Choose how you would like to sign in."
 msgstr ""
 
-#. Default: "Claim"
-#: helpers/providerSchema
-msgid "Claim"
-msgstr ""
-
-#. Default: "Claim path"
-#: helpers/providerSchema
-msgid "Claim path"
-msgstr ""
-
 #. Default: "Client ID"
 #: components/ControlPanel/ClientsPanel
-#: helpers/clientSchema
 msgid "Client ID"
 msgstr ""
 
@@ -200,7 +189,6 @@ msgstr ""
 
 #. Default: "Driver"
 #: components/ControlPanel/ProvidersTable
-#: helpers/providerSchema
 msgid "Driver"
 msgstr ""
 
@@ -270,16 +258,6 @@ msgstr ""
 msgid "Grants"
 msgstr ""
 
-#. Default: "Group"
-#: helpers/providerSchema
-msgid "Group"
-msgstr ""
-
-#. Default: "Group map"
-#: helpers/providerSchema
-msgid "Group map"
-msgstr ""
-
 #. Default: "Groups in this group"
 #: components/Views/GroupsView/GroupView
 msgid "Groups in this group"
@@ -298,11 +276,6 @@ msgstr ""
 #. Default: "Id"
 #: components/ControlPanel/ProvidersTable
 msgid "Id"
-msgstr ""
-
-#. Default: "Identity"
-#: helpers/providerSchema
-msgid "Identity"
 msgstr ""
 
 #. Default: "Identity providers"
@@ -350,11 +323,6 @@ msgstr ""
 msgid "Loading settings"
 msgstr ""
 
-#. Default: "Local group"
-#: helpers/providerSchema
-msgid "Local group"
-msgstr ""
-
 #. Default: "Log in"
 #: components/Callback/Callback
 #: components/FirstLogin/FirstLogin
@@ -370,11 +338,6 @@ msgstr ""
 #. Default: "Logout"
 #: components/Toolbar/PersonalTools
 msgid "Logout"
-msgstr ""
-
-#. Default: "Mapping"
-#: helpers/providerSchema
-msgid "Mapping"
 msgstr ""
 
 #. Default: "Members"
@@ -493,29 +456,9 @@ msgstr ""
 msgid "Preview the sign-in options"
 msgstr ""
 
-#. Default: "Profile field"
-#: helpers/providerSchema
-msgid "Profile field"
-msgstr ""
-
-#. Default: "Property map"
-#: helpers/providerSchema
-msgid "Property map"
-msgstr ""
-
 #. Default: "Provider deleted"
 #: components/ControlPanel/ProvidersControlPanel
 msgid "Provider deleted"
-msgstr ""
-
-#. Default: "Provider group"
-#: helpers/providerSchema
-msgid "Provider group"
-msgstr ""
-
-#. Default: "Provider id"
-#: helpers/providerSchema
-msgid "Provider id"
 msgstr ""
 
 #. Default: "Providers"
@@ -526,11 +469,6 @@ msgstr ""
 #. Default: "Public (PKCE required)"
 #: components/ControlPanel/ClientsPanel
 msgid "Public (PKCE required)"
-msgstr ""
-
-#. Default: "Public client"
-#: helpers/clientSchema
-msgid "Public client"
 msgstr ""
 
 #. Default: "Reached {endpoint}"
@@ -557,11 +495,6 @@ msgstr ""
 #. Default: "Registered clients"
 #: components/ControlPanel/ClientsPanel
 msgid "Registered clients"
-msgstr ""
-
-#. Default: "Registration"
-#: helpers/clientSchema
-msgid "Registration"
 msgstr ""
 
 #. Default: "Remove"
@@ -608,7 +541,6 @@ msgstr ""
 
 #. Default: "Settings"
 #: components/ControlPanel/ProvidersControlPanel
-#: helpers/providerSchema
 msgid "Settings"
 msgstr ""
 
@@ -759,16 +691,6 @@ msgstr ""
 #. Default: "Your profile"
 #: components/Welcome/WelcomeCard
 msgid "Your profile"
-msgstr ""
-
-#. Default: "Permanent. It is what every token already issued is bound to, so it cannot be changed afterwards."
-#: helpers/clientSchema
-msgid "client-id-help"
-msgstr ""
-
-#. Default: "A native or browser app, which cannot keep a secret. No secret is minted and PKCE becomes mandatory instead."
-#: helpers/clientSchema
-msgid "client-public-help"
 msgstr ""
 
 #. Default: "directly"
@@ -966,11 +888,6 @@ msgstr ""
 msgid "profile-view-unnamed"
 msgstr ""
 
-#. Default: "Which service this provider talks to. It decides the rest of the form, and it cannot be changed afterwards."
-#: helpers/providerSchema
-msgid "provider-driver-help"
-msgstr ""
-
 #. Default: "The driver's icon, used until one is uploaded."
 #: components/Widgets/ProviderIconWidget/ProviderIconWidget
 msgid "provider-icon-default"
@@ -984,11 +901,6 @@ msgstr ""
 #. Default: "The chosen icon, shown as it was uploaded until saved"
 #: components/Widgets/ProviderIconWidget/ProviderIconWidget
 msgid "provider-icon-preview"
-msgstr ""
-
-#. Default: "Used in URLs and stored with every identity linked through this provider, so it is permanent."
-#: helpers/providerSchema
-msgid "provider-id-help"
 msgstr ""
 
 #. Default: "Delete {title}"

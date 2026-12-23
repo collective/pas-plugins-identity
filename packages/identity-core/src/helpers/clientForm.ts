@@ -12,13 +12,11 @@
  * client is public. Neither is a stored field an operator edits — the first
  * becomes the record prefix and the second decides whether a secret is minted
  * — so neither is in the schema, and both disappear from the edit form.
- * @module helpers/clientSchema
+ * @module helpers/clientForm
  */
-import { defineMessages } from 'react-intl';
-
+import { defineMessages } from '#i18n';
+import type { Translate } from '#i18n';
 import type { JsonSchema, OAuthClient, VoltoSchema } from '../types';
-
-import type { IntlShape } from 'react-intl';
 
 /**
  * Fields a `PATCH` may change.
@@ -29,7 +27,7 @@ import type { IntlShape } from 'react-intl';
  * client, and the form says so rather than offering a field the backend
  * would reject.
  */
-export const EDITABLE = [
+export const CLIENT_EDITABLE = [
   'title',
   'redirect_uris',
   'grant_types',
@@ -63,13 +61,13 @@ const messages = defineMessages({
  * @param served The schema from `@identity-clients`.
  * @param adding Whether this registers a client, which asks two more
  *   questions than an edit does.
- * @param intl For the labels of the two registration-only fields.
+ * @param t For the labels of the two registration-only fields.
  * @returns A Volto schema.
  */
 export function clientSchema(
   served: JsonSchema | undefined,
   adding: boolean,
-  intl: IntlShape,
+  t: Translate,
 ): VoltoSchema {
   const properties: Record<string, Record<string, unknown>> = {};
   const fieldsets: { id: string; title: string; fields: string[] }[] = [];
@@ -77,13 +75,13 @@ export function clientSchema(
 
   if (adding) {
     properties.client_id = {
-      title: intl.formatMessage(messages.clientId),
-      description: intl.formatMessage(messages.clientIdHelp),
+      title: t(messages.clientId),
+      description: t(messages.clientIdHelp),
       type: 'string',
     };
     properties.public = {
-      title: intl.formatMessage(messages.publicClient),
-      description: intl.formatMessage(messages.publicClientHelp),
+      title: t(messages.publicClient),
+      description: t(messages.publicClientHelp),
       type: 'boolean',
     };
     required.push('client_id');
@@ -97,18 +95,18 @@ export function clientSchema(
         ? [
             ...(adding ? ['client_id'] : []),
             ...fieldset.fields.filter(
-              (name) => adding || EDITABLE.includes(name),
+              (name) => adding || CLIENT_EDITABLE.includes(name),
             ),
             ...(adding ? ['public'] : []),
           ]
-        : fieldset.fields.filter((name) => adding || EDITABLE.includes(name));
+        : fieldset.fields.filter(
+            (name) => adding || CLIENT_EDITABLE.includes(name),
+          );
     if (fields.length) {
       fieldsets.push({
         id: fieldset.id,
         title:
-          index === 0 && adding
-            ? intl.formatMessage(messages.registration)
-            : fieldset.title,
+          index === 0 && adding ? t(messages.registration) : fieldset.title,
         fields,
       });
     }
@@ -123,7 +121,9 @@ export function clientSchema(
  * @param client The client, or undefined when registering.
  * @returns Form data.
  */
-export function toFormData(client?: OAuthClient): Record<string, unknown> {
+export function clientToFormData(
+  client?: OAuthClient,
+): Record<string, unknown> {
   if (!client) {
     // `Form` seeds the rest from the schema's own defaults; what it cannot
     // know is that a new registration is meant to work, which is what the
@@ -155,7 +155,7 @@ export function toFormData(client?: OAuthClient): Record<string, unknown> {
  *   the backend accepts, since it refuses the whole request otherwise.
  * @returns The body for POST or PATCH.
  */
-export function fromFormData(
+export function clientFromFormData(
   formData: Record<string, any>,
   adding: boolean,
 ): Record<string, unknown> {
@@ -179,6 +179,8 @@ export function fromFormData(
   // whole request when it sees a field it will not change, so the two lists
   // agreeing is what keeps an edit from failing wholesale.
   return Object.fromEntries(
-    Object.entries(payload).filter(([field]) => EDITABLE.includes(field)),
+    Object.entries(payload).filter(([field]) =>
+      CLIENT_EDITABLE.includes(field),
+    ),
   );
 }

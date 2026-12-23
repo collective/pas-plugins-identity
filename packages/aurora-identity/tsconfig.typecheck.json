@@ -1,7 +1,8 @@
 {
-  "//": "Typechecking only. Maps identity-core's peer dependencies to this package's own copies and includes identity-core's sources, so core is typechecked against this frontend's types. Not in tsconfig.json: Volto turns an add-on's tsconfig paths into webpack aliases, and these point at type declarations, which have no code to bundle.",
+  "//": "Typechecking only. Maps identity-core's peer dependencies to this package's own copies and includes identity-core's sources, so core is typechecked against this frontend's types. Not in tsconfig.json: Volto turns an add-on's tsconfig paths into webpack aliases, and these point at type declarations, which have no code to bundle. strictNullChecks because the control panels import CMS UI's form sources, which narrow types only under it.",
   "extends": "./tsconfig.json",
   "compilerOptions": {
+    "strictNullChecks": true,
     "paths": {
       "@plone-collective/aurora-identity/*": [
         "./*"

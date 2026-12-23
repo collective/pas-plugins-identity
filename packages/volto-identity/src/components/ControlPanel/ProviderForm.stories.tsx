@@ -11,7 +11,10 @@ import {
   USER_FIELDS_STATE,
   withStore,
 } from '../../stories/fixtures';
-import { providerSchema, toFormData } from '../../helpers/providerSchema';
+import {
+  providerSchema,
+  providerToFormData as toFormData,
+} from '@plone-collective/identity-core';
 
 /**
  * The provider form on its own, without the panel around it.
@@ -46,7 +49,9 @@ const KEYCLOAK = CONFIGURED[0];
 const GITHUB = CONFIGURED[1];
 
 const form = (provider: (typeof CONFIGURED)[number], driverId: string) => ({
-  schema: providerSchema(PROVIDER_SCHEMA, DRIVERS, driverId, false, testIntl),
+  schema: providerSchema(PROVIDER_SCHEMA, DRIVERS, driverId, false, (m, v) =>
+    testIntl.formatMessage(m, v),
+  ),
   formData: toFormData(provider),
   onSubmit: () => {},
   onCancel: () => {},
@@ -96,7 +101,7 @@ export const Adding: Story = {
       DRIVERS,
       'oidc-generic',
       true,
-      testIntl,
+      (m, v) => testIntl.formatMessage(m, v),
     ),
     formData: toFormData(undefined, {
       propertymap: DRIVERS[0].default_propertymap,

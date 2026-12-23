@@ -25,6 +25,7 @@ msgstr "Acceso retirado"
 
 #. Default: "Actions"
 #: components/Applications/ApplicationsPanel
+#: components/ControlPanel/messages
 msgid "Actions"
 msgstr "Acciones"
 
@@ -32,6 +33,11 @@ msgstr "Acciones"
 #: components/Identities/IdentitiesList
 msgid "Add another"
 msgstr "Añadir otro"
+
+#. Default: "Add provider"
+#: components/ControlPanel/messages
+msgid "Add provider"
+msgstr "Añadir proveedor"
 
 #. Default: "Allow"
 #: components/Consent/ConsentPanel
@@ -49,10 +55,20 @@ msgstr "¿Permitir a una aplicación de este equipo usar su cuenta?"
 msgid "Allow {client} to use your account?"
 msgstr "¿Permitir a {client} usar su cuenta?"
 
+#. Default: "Allowed groups"
+#: components/ControlPanel/messages
+msgid "Allowed groups"
+msgstr "Grupos permitidos"
+
 #. Default: "An application on this computer asks to act as {user} on {site}."
 #: components/Handoff/HandoffPanel
 msgid "An application on this computer asks to act as {user} on {site}."
 msgstr "Una aplicación de este equipo pide actuar como {user} en {site}."
+
+#. Default: "An export carries every client secret in the clear. Handle the file the way you would handle the secrets inside it."
+#: components/ControlPanel/messages
+msgid "An export carries every client secret in the clear."
+msgstr "Una exportación lleva cada secreto de cliente en claro."
 
 #. Default: "Application"
 #: components/Applications/ApplicationsPanel
@@ -69,6 +85,11 @@ msgstr "Aplicaciones"
 msgid "Authorized"
 msgstr "Autorizado"
 
+#. Default: "Back"
+#: components/ControlPanel/messages
+msgid "Back"
+msgstr "Atrás"
+
 #. Default: "Back to sign-in options"
 #: components/Callback/CallbackCard
 #: components/Login/LoginForm
@@ -80,6 +101,11 @@ msgstr "Volver a las opciones de inicio de sesión"
 msgid "Back to the list"
 msgstr "Volver a la lista"
 
+#. Default: "Back to the providers"
+#: components/ControlPanel/messages
+msgid "Back to the providers"
+msgstr "Volver a los proveedores"
+
 #. Default: "Back to the site"
 #: components/BackLink/BackLink
 msgid "Back to the site"
@@ -87,13 +113,50 @@ msgstr "Volver al sitio"
 
 #. Default: "Cancel"
 #: components/ConfirmDialog/ConfirmDialog
+#: components/ControlPanel/messages
 msgid "Cancel"
 msgstr "Cancelar"
+
+#. Default: "Changes saved"
+#: components/ControlPanel/messages
+msgid "Changes saved"
+msgstr "Cambios guardados"
+
+#. Default: "Choose a file"
+#: components/ControlPanel/messages
+msgid "Choose a file"
+msgstr "Elegir un archivo"
+
+#. Default: "Claim"
+#: helpers/providerForm
+msgid "Claim"
+msgstr "Notificación"
+
+#. Default: "Claim path"
+#: helpers/providerForm
+msgid "Claim path"
+msgstr "Ruta de notificación"
 
 #. Default: "Clear"
 #: components/Login/PasswordForm
 msgid "Clear"
 msgstr "Limpiar"
+
+#. Default: "Client ID"
+#: components/ControlPanel/messages
+#: helpers/clientForm
+msgid "Client ID"
+msgstr "ID de cliente"
+
+#. Default: "Client secret for {clientId}"
+#: components/ControlPanel/messages
+msgid "Client secret for {clientId}"
+msgstr "Secreto de cliente para {clientId}"
+
+#. Default: "Client unregistered"
+#: components/ControlPanel/messages
+msgid "Client unregistered"
+msgstr "Cliente no registrado"
 
 #. Default: "Close"
 #: components/Login/LoginOverlay
@@ -105,6 +168,11 @@ msgstr "Cerrar"
 msgid "Complete your profile"
 msgstr "Complete su perfil"
 
+#. Default: "Confidential"
+#: components/ControlPanel/messages
+msgid "Confidential"
+msgstr "Confidencial"
+
 #. Default: "Confirm your email address"
 #: components/ConfirmEmail/ConfirmEmailCard
 msgid "Confirm your email address"
@@ -114,6 +182,26 @@ msgstr "Confirme su dirección de correo"
 #: components/Callback/CallbackCard
 msgid "Confirming your address"
 msgstr "Confirmando su dirección…"
+
+#. Default: "Copied"
+#: components/ControlPanel/messages
+msgid "Copied"
+msgstr "Copiado"
+
+#. Default: "Copy"
+#: components/ControlPanel/messages
+msgid "Copy"
+msgstr "Copiar"
+
+#. Default: "Delete"
+#: components/ControlPanel/messages
+msgid "Delete"
+msgstr "Eliminar"
+
+#. Default: "Delete this provider? Identities already linked through it keep the stored id and stop resolving."
+#: components/ControlPanel/messages
+msgid "Delete this provider?"
+msgstr "¿Eliminar este proveedor?"
 
 #. Default: "Deny"
 #: components/Consent/ConsentPanel
@@ -125,6 +213,22 @@ msgstr "Denegar"
 #: components/Applications/ApplicationsPanel
 msgid "Details"
 msgstr "Detalles"
+
+#. Default: "Disabled. Its existing access tokens are refused as well: the audience is checked against this registry on every request."
+#: components/ControlPanel/messages
+msgid "Disabled. Its existing access tokens are refused as well."
+msgstr "Deshabilitado. Sus tokens de acceso existentes también se rechazan."
+
+#. Default: "Driver"
+#: components/ControlPanel/messages
+#: helpers/providerForm
+msgid "Driver"
+msgstr "Controlador"
+
+#. Default: "Edit"
+#: components/ControlPanel/messages
+msgid "Edit"
+msgstr "Editar"
 
 #. Default: "Edit your profile"
 #: components/CompleteProfile/CompleteProfileCard
@@ -146,6 +250,61 @@ msgstr "Direcciones de correo"
 #: components/Login/MagicLinkForm
 msgid "Email me a link"
 msgstr "Envíeme un enlace"
+
+#. Default: "Enabled"
+#: components/ControlPanel/messages
+msgid "Enabled"
+msgstr "Habilitado"
+
+#. Default: "Error"
+#: components/ControlPanel/messages
+msgid "Error"
+msgstr "Error"
+
+#. Default: "Everybody"
+#: components/ControlPanel/messages
+msgid "Everybody"
+msgstr "Todos"
+
+#. Default: "Export every provider"
+#: components/ControlPanel/messages
+msgid "Export every provider"
+msgstr "Exportar cada proveedor"
+
+#. Default: "Grants"
+#: components/ControlPanel/messages
+msgid "Grants"
+msgstr "Concesiones"
+
+#. Default: "Group"
+#: helpers/providerForm
+msgid "Group"
+msgstr "Grupo"
+
+#. Default: "Group map"
+#: helpers/providerForm
+msgid "Group map"
+msgstr "Mapa de grupo"
+
+#. Default: "I have saved it"
+#: components/ControlPanel/messages
+msgid "I have saved it"
+msgstr "Lo he guardado"
+
+#. Default: "Id"
+#: components/ControlPanel/messages
+msgid "Id"
+msgstr "ID"
+
+#. Default: "Identity"
+#: helpers/providerForm
+msgid "Identity"
+msgstr "Identidad"
+
+#. Default: "Identity providers"
+#: components/ControlPanel/messages
+msgid "Identity providers"
+msgstr "Proveedores de identidad"
 
 #. Default: "If that address can sign in here, a link is on its way. It works once, and only for a few minutes."
 #: components/Login/MagicLinkForm
@@ -182,6 +341,11 @@ msgstr "Cargando la solicitud…"
 msgid "Loading your sign-in methods"
 msgstr "Cargando sus métodos de inicio de sesión…"
 
+#. Default: "Local group"
+#: helpers/providerForm
+msgid "Local group"
+msgstr "Grupo local"
+
 #. Default: "Log in"
 #: components/Callback/CallbackCard
 msgid "Log in"
@@ -192,10 +356,60 @@ msgstr "Iniciar sesión"
 msgid "Login name"
 msgstr "Nombre de usuario"
 
+#. Default: "Login screen"
+#: components/ControlPanel/messages
+msgid "Login screen"
+msgstr "Pantalla de inicio de sesión"
+
 #. Default: "Make preferred"
 #: components/Identities/ProfileEmails
 msgid "Make preferred"
 msgstr "Hacer preferido"
+
+#. Default: "Mapping"
+#: helpers/providerForm
+msgid "Mapping"
+msgstr "Mapeo"
+
+#. Default: "No"
+#: components/ControlPanel/messages
+msgid "No"
+msgstr "No"
+
+#. Default: "No client has the id {id}."
+#: components/ControlPanel/messages
+msgid "No client has the id {id}."
+msgstr "Ningún cliente tiene el ID {id}."
+
+#. Default: "No clients are registered yet."
+#: components/ControlPanel/messages
+msgid "No clients are registered yet."
+msgstr "Ningún cliente está registrado aún."
+
+#. Default: "No drivers are installed, so there is nothing to configure. Install an add-on that registers one."
+#: components/ControlPanel/messages
+msgid "No drivers are installed."
+msgstr "Ningún controlador está instalado."
+
+#. Default: "No issuer is configured, so this server signs nothing and its discovery document answers 503. Set it under Server settings."
+#: components/ControlPanel/messages
+msgid "No issuer is configured"
+msgstr "No hay ningún emisor configurado, así que este servidor no firma nada y su documento de descubrimiento responde 503. Configúrelo en Configuración del servidor."
+
+#. Default: "No login callback URL is configured, so no provider can complete a sign-in. Set it under Settings."
+#: components/ControlPanel/messages
+msgid "No login callback URL is configured"
+msgstr "Ninguna URL de devolución de llamada de inicio de sesión está configurada"
+
+#. Default: "No provider has the id {id}."
+#: components/ControlPanel/messages
+msgid "No provider has the id {id}."
+msgstr "Ningún proveedor tiene el ID {id}."
+
+#. Default: "No providers are configured yet."
+#: components/ControlPanel/messages
+msgid "No providers are configured yet."
+msgstr "Ningún proveedor está configurado aún."
 
 #. Default: "Nothing"
 #: components/Applications/ApplicationsPanel
@@ -206,6 +420,16 @@ msgstr "Nada"
 #: components/Applications/ApplicationsPanel
 msgid "Nothing beyond the fact that you signed in."
 msgstr "Nada más allá del hecho de que inició sesión."
+
+#. Default: "OAuth clients"
+#: components/ControlPanel/messages
+msgid "OAuth clients"
+msgstr "Clientes OAuth"
+
+#. Default: "Older keys stay in the ring so tokens already issued keep verifying. The ring holds {size}; rotating more than that within one access-token lifetime will invalidate tokens still in flight."
+#: components/ControlPanel/messages
+msgid "Older keys stay in the ring so tokens already issued keep verifying."
+msgstr "Las claves antiguas permanecen en el anillo para que los tokens ya emitidos sigan verificándose. El anillo contiene {size}; rotar más que eso en una duración de token de acceso invalida los tokens aún en tránsito."
 
 #. Default: "Only allow it if you started the sign-in from that application yourself. It will be able to do anything you can do on this site."
 #: components/Handoff/HandoffPanel
@@ -227,25 +451,132 @@ msgstr "Complete {fields} antes de que pueda continuar."
 msgid "Preferred"
 msgstr "Preferido"
 
+#. Default: "Profile field"
+#: helpers/providerForm
+msgid "Profile field"
+msgstr "Campo de perfil"
+
+#. Default: "Property map"
+#: helpers/providerForm
+msgid "Property map"
+msgstr "Mapa de propiedades"
+
+#. Default: "Provider deleted"
+#: components/ControlPanel/messages
+msgid "Provider deleted"
+msgstr "Proveedor eliminado"
+
+#. Default: "Provider group"
+#: helpers/providerForm
+msgid "Provider group"
+msgstr "Grupo de proveedor"
+
+#. Default: "Provider id"
+#: helpers/providerForm
+msgid "Provider id"
+msgstr "ID de proveedor"
+
+#. Default: "Providers"
+#: components/ControlPanel/messages
+msgid "Providers"
+msgstr "Proveedores"
+
+#. Default: "Public (PKCE required)"
+#: components/ControlPanel/messages
+msgid "Public (PKCE required)"
+msgstr "Público (PKCE requerido)"
+
+#. Default: "Public client"
+#: helpers/clientForm
+msgid "Public client"
+msgstr "Cliente público"
+
+#. Default: "Reached {endpoint}"
+#: components/ControlPanel/messages
+msgid "Reached {endpoint}"
+msgstr "Se llegó a {endpoint}"
+
+#. Default: "Reached {endpoint} (no key set published)"
+#: components/ControlPanel/messages
+msgid "Reached {endpoint} (no key set published)"
+msgstr "Se llegó a {endpoint} (no se publicó el conjunto de claves)"
+
 #. Default: "Reads"
 #: components/Applications/ApplicationsPanel
 msgid "Reads"
 msgstr "Lee"
 
+#. Default: "Register a client"
+#: components/ControlPanel/messages
+msgid "Register a client"
+msgstr "Registrar un cliente"
+
+#. Default: "Registered clients"
+#: components/ControlPanel/messages
+msgid "Registered clients"
+msgstr "Clientes registrados"
+
+#. Default: "Registration"
+#: helpers/clientForm
+msgid "Registration"
+msgstr "Registro"
+
 #. Default: "Remove"
+#: components/ControlPanel/messages
 #: components/Identities/IdentitiesList
 msgid "Remove"
 msgstr "Eliminar"
+
+#. Default: "Replace existing file"
+#: components/ControlPanel/messages
+msgid "Replace existing file"
+msgstr "Reemplazar archivo existente"
+
+#. Default: "Rotate secret"
+#: components/ControlPanel/messages
+msgid "Rotate secret"
+msgstr "Rotar secreto"
+
+#. Default: "Rotate signing key"
+#: components/ControlPanel/messages
+msgid "Rotate signing key"
+msgstr "Rotar clave de firma"
+
+#. Default: "Save"
+#: components/ControlPanel/messages
+msgid "Save"
+msgstr "Guardar"
+
+#. Default: "Scope"
+#: components/ControlPanel/messages
+msgid "Scope"
+msgstr "Alcance"
 
 #. Default: "Scopes agreed to"
 #: components/Applications/ApplicationsPanel
 msgid "Scopes agreed to"
 msgstr "Alcances acordados"
 
+#. Default: "Secret for {clientId}"
+#: components/ControlPanel/messages
+msgid "Secret for {clientId}"
+msgstr "Secreto para {clientId}"
+
 #. Default: "Sending"
 #: components/Login/MagicLinkForm
 msgid "Sending"
 msgstr "Enviando"
+
+#. Default: "Server settings"
+#: components/ControlPanel/messages
+msgid "Server settings"
+msgstr "Configuración del servidor"
+
+#. Default: "Settings"
+#: components/ControlPanel/messages
+#: helpers/providerForm
+msgid "Settings"
+msgstr "Configuración"
 
 #. Default: "Sign in"
 #: components/Login/PasswordForm
@@ -267,15 +598,35 @@ msgstr "Métodos de inicio de sesión"
 msgid "Signing in"
 msgstr "Iniciando sesión"
 
+#. Default: "Signing key rotated"
+#: components/ControlPanel/messages
+msgid "Signing key rotated"
+msgstr "Clave de firma rotada"
+
+#. Default: "Signing keys"
+#: components/ControlPanel/messages
+msgid "Signing keys"
+msgstr "Claves de firma"
+
 #. Default: "Signing you in…"
 #: components/Callback/CallbackCard
 msgid "Signing you in"
 msgstr "Iniciando su sesión…"
 
+#. Default: "Site Setup"
+#: components/ControlPanel/messages
+msgid "Site Setup"
+msgstr "Configuración del sitio"
+
 #. Default: "Taking you to {provider}…"
 #: components/Login/LoginForm
 msgid "Taking you to {provider}…"
 msgstr "Llevándolo a {provider}…"
+
+#. Default: "Test connection"
+#: components/ControlPanel/messages
+msgid "Test connection"
+msgstr "Conexión de prueba"
 
 #. Default: "That did not work. Please try again in a little while."
 #: components/Login/MagicLinkForm
@@ -309,10 +660,30 @@ msgstr "Ese enlace de inicio de sesión ya no es válido. Por favor, comience de
 msgid "That sign-in option is not available right now."
 msgstr "Esa opción de inicio de sesión no está disponible en este momento."
 
+#. Default: "The new order could not be saved"
+#: components/ControlPanel/messages
+msgid "The new order could not be saved"
+msgstr "El nuevo orden no pudo ser guardado"
+
 #. Default: "The provider refused the sign-in."
 #: components/Callback/CallbackCard
 msgid "The provider refused the sign-in."
 msgstr "El proveedor rechazó el inicio de sesión."
+
+#. Default: "The providers could not be read, so this form cannot open."
+#: components/ControlPanel/messages
+msgid "The providers could not be read"
+msgstr "Los proveedores no pudieron ser leídos"
+
+#. Default: "The server settings could not be read, so they cannot be edited here."
+#: components/ControlPanel/messages
+msgid "The server settings could not be read"
+msgstr "No se pudo leer la configuración del servidor, así que no se puede editar aquí."
+
+#. Default: "The site settings could not be read, so they cannot be edited here. The most likely cause is a settings field with no registry record, which happens when the add-on gained one and its profile has not been reapplied since."
+#: components/ControlPanel/messages
+msgid "The site settings could not be read"
+msgstr "La configuración del sitio no pudo ser leída"
 
 #. Default: "This application is disabled and is being refused already."
 #: components/Applications/ApplicationsPanel
@@ -329,6 +700,11 @@ msgstr "Esta aplicación ya no está registrada en este sitio."
 msgid "This authorization request cannot be shown."
 msgstr "Esta solicitud de autorización no se puede mostrar."
 
+#. Default: "This is the only time this secret is shown. It is stored hashed and cannot be read back; if it is lost, rotate it."
+#: components/ControlPanel/messages
+msgid "This is the only time this secret is shown."
+msgstr "Esta es la única vez que se muestra este secreto."
+
 #. Default: "This is your only way to sign in. Add another first."
 #: components/Identities/IdentitiesList
 msgid "This is your only way to sign in. Add another first."
@@ -338,6 +714,26 @@ msgstr "Esta es la única forma de iniciar sesión. Agregue otra primero."
 #: components/Callback/CallbackCard
 msgid "This sign-in link is incomplete."
 msgstr "Este enlace de inicio de sesión está incompleto."
+
+#. Default: "Title"
+#: components/ControlPanel/messages
+msgid "Title"
+msgstr "Título"
+
+#. Default: "Type"
+#: components/ControlPanel/messages
+msgid "Type"
+msgstr "Tipo"
+
+#. Default: "Unregister"
+#: components/ControlPanel/messages
+msgid "Unregister"
+msgstr "Anular el registro"
+
+#. Default: "Unregister this client? Every token already minted for it stops being accepted at once."
+#: components/ControlPanel/messages
+msgid "Unregister this client?"
+msgstr "¿Anular el registro de este cliente?"
 
 #. Default: "Verified"
 #: components/Identities/ProfileEmails
@@ -364,6 +760,11 @@ msgstr "¿Retirar acceso para {client}?"
 #: components/Applications/ApplicationsPanel
 msgid "Withdrawing signs it out and makes it ask again."
 msgstr "Retirar lo desconecta en todas partes y hace que pregunte de nuevo la próxima vez. Un token de acceso que ya tiene sigue funcionando hasta {minutes, plural, one {# minuto} other {# minutos}} — este sitio no puede recordar uno que ya fue emitido."
+
+#. Default: "Yes"
+#: components/ControlPanel/messages
+msgid "Yes"
+msgstr "Sí"
 
 #. Default: "You are signed in as {user}."
 #: components/Consent/ConsentPanel
@@ -404,6 +805,16 @@ msgstr "Sus direcciones verificadas"
 #: components/Login/PasswordForm
 msgid "box_forgot_password_option"
 msgstr "¿Olvidó su contraseña?"
+
+#. Default: "Permanent. It is what every token already issued is bound to, so it cannot be changed afterwards."
+#: helpers/clientForm
+msgid "client-id-help"
+msgstr "Permanente. Es a qué está vinculado cada token ya emitido, por lo que no se puede cambiar después."
+
+#. Default: "A native or browser app, which cannot keep a secret. No secret is minted and PKCE becomes mandatory instead."
+#: helpers/clientForm
+msgid "client-public-help"
+msgstr "Una aplicación nativa o de navegador, que no puede guardar un secreto. Ningún secreto se acuña y PKCE se vuelve obligatorio."
 
 #. Default: "Your profile is complete."
 #: components/CompleteProfile/CompleteProfileCard
@@ -486,7 +897,67 @@ msgstr "La dirección que este sitio usa para usted: la primera verificada, o la
 msgid "profile-emails-sent"
 msgstr "Verifique ese buzón. El enlace confirma la dirección; no inicia sesión para nadie."
 
+#. Default: "Which service this provider talks to. It decides the rest of the form, and it cannot be changed afterwards."
+#: helpers/providerForm
+msgid "provider-driver-help"
+msgstr "Qué servicio usa este proveedor. Decide el resto del formulario, y no se puede cambiar después."
+
+#. Default: "The driver's icon, used until one is uploaded."
+#: components/ControlPanel/messages
+msgid "provider-icon-default"
+msgstr "El icono del controlador, utilizado hasta que se cargue uno."
+
+#. Default: "An SVG file. It is drawn in the button, so it takes the button colours; anything else is refused."
+#: components/ControlPanel/messages
+msgid "provider-icon-hint"
+msgstr "Un archivo SVG. Se dibuja en el botón, por lo que toma los colores del botón; cualquier otra cosa se rechaza."
+
+#. Default: "The chosen icon, shown as it was uploaded until saved"
+#: components/ControlPanel/messages
+msgid "provider-icon-preview"
+msgstr "El icono elegido, mostrado tal como se subió hasta que se guarde"
+
+#. Default: "Used in URLs and stored with every identity linked through this provider, so it is permanent."
+#: helpers/providerForm
+msgid "provider-id-help"
+msgstr "Se usa en URLs y se almacena con cada identidad vinculada a través de este proveedor, por lo que es permanente."
+
+#. Default: "Delete {title}"
+#: components/ControlPanel/messages
+msgid "provider-row-delete"
+msgstr "Eliminar {title}"
+
+#. Default: "Edit {title}"
+#: components/ControlPanel/messages
+msgid "provider-row-edit"
+msgstr "Editar {title}"
+
+#. Default: "Export {title}"
+#: components/ControlPanel/messages
+msgid "provider-row-export"
+msgstr "Exportar {title}"
+
+#. Default: "Test connection to {title}"
+#: components/ControlPanel/messages
+msgid "provider-row-test"
+msgstr "Probar la conexión con {title}"
+
+#. Default: "signing"
+#: components/ControlPanel/messages
+msgid "signing"
+msgstr "firma"
+
+#. Default: "verifying only"
+#: components/ControlPanel/messages
+msgid "verifying only"
+msgstr "solo verificación"
+
 #. Default: "{count, plural, one {# field} other {# fields}}"
 #: components/Applications/ApplicationsPanel
 msgid "{count, plural, one {# field} other {# fields}}"
 msgstr "{count, plural, one {# campo} other {# campos}}"
+
+#. Default: "{total} of {size} in the ring, signing with {algorithm}. Public keys are published at {jwks}."
+#: components/ControlPanel/messages
+msgid "{total} of {size} in the ring, signing with {algorithm}."
+msgstr "{total} de {size} en el anillo, firmando con {algorithm}. Las claves públicas se publican en {jwks}."

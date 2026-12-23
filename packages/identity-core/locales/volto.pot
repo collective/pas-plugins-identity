@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Plone\n"
-"POT-Creation-Date: 2026-12-23T20:23:46.883Z\n"
+"POT-Creation-Date: 2026-12-23T20:51:14.164Z\n"
 "Last-Translator: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
 "Language-Team: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -20,12 +20,18 @@ msgstr ""
 
 #. Default: "Actions"
 #: components/Applications/ApplicationsPanel
+#: components/ControlPanel/messages
 msgid "Actions"
 msgstr ""
 
 #. Default: "Add another"
 #: components/Identities/IdentitiesList
 msgid "Add another"
+msgstr ""
+
+#. Default: "Add provider"
+#: components/ControlPanel/messages
+msgid "Add provider"
 msgstr ""
 
 #. Default: "Allow"
@@ -44,9 +50,19 @@ msgstr ""
 msgid "Allow {client} to use your account?"
 msgstr ""
 
+#. Default: "Allowed groups"
+#: components/ControlPanel/messages
+msgid "Allowed groups"
+msgstr ""
+
 #. Default: "An application on this computer asks to act as {user} on {site}."
 #: components/Handoff/HandoffPanel
 msgid "An application on this computer asks to act as {user} on {site}."
+msgstr ""
+
+#. Default: "An export carries every client secret in the clear. Handle the file the way you would handle the secrets inside it."
+#: components/ControlPanel/messages
+msgid "An export carries every client secret in the clear."
 msgstr ""
 
 #. Default: "Application"
@@ -64,6 +80,11 @@ msgstr ""
 msgid "Authorized"
 msgstr ""
 
+#. Default: "Back"
+#: components/ControlPanel/messages
+msgid "Back"
+msgstr ""
+
 #. Default: "Back to sign-in options"
 #: components/Callback/CallbackCard
 #: components/Login/LoginForm
@@ -75,6 +96,11 @@ msgstr ""
 msgid "Back to the list"
 msgstr ""
 
+#. Default: "Back to the providers"
+#: components/ControlPanel/messages
+msgid "Back to the providers"
+msgstr ""
+
 #. Default: "Back to the site"
 #: components/BackLink/BackLink
 msgid "Back to the site"
@@ -82,12 +108,49 @@ msgstr ""
 
 #. Default: "Cancel"
 #: components/ConfirmDialog/ConfirmDialog
+#: components/ControlPanel/messages
 msgid "Cancel"
+msgstr ""
+
+#. Default: "Changes saved"
+#: components/ControlPanel/messages
+msgid "Changes saved"
+msgstr ""
+
+#. Default: "Choose a file"
+#: components/ControlPanel/messages
+msgid "Choose a file"
+msgstr ""
+
+#. Default: "Claim"
+#: helpers/providerForm
+msgid "Claim"
+msgstr ""
+
+#. Default: "Claim path"
+#: helpers/providerForm
+msgid "Claim path"
 msgstr ""
 
 #. Default: "Clear"
 #: components/Login/PasswordForm
 msgid "Clear"
+msgstr ""
+
+#. Default: "Client ID"
+#: components/ControlPanel/messages
+#: helpers/clientForm
+msgid "Client ID"
+msgstr ""
+
+#. Default: "Client secret for {clientId}"
+#: components/ControlPanel/messages
+msgid "Client secret for {clientId}"
+msgstr ""
+
+#. Default: "Client unregistered"
+#: components/ControlPanel/messages
+msgid "Client unregistered"
 msgstr ""
 
 #. Default: "Close"
@@ -100,6 +163,11 @@ msgstr ""
 msgid "Complete your profile"
 msgstr ""
 
+#. Default: "Confidential"
+#: components/ControlPanel/messages
+msgid "Confidential"
+msgstr ""
+
 #. Default: "Confirm your email address"
 #: components/ConfirmEmail/ConfirmEmailCard
 msgid "Confirm your email address"
@@ -108,6 +176,26 @@ msgstr ""
 #. Default: "Confirming your address…"
 #: components/Callback/CallbackCard
 msgid "Confirming your address"
+msgstr ""
+
+#. Default: "Copied"
+#: components/ControlPanel/messages
+msgid "Copied"
+msgstr ""
+
+#. Default: "Copy"
+#: components/ControlPanel/messages
+msgid "Copy"
+msgstr ""
+
+#. Default: "Delete"
+#: components/ControlPanel/messages
+msgid "Delete"
+msgstr ""
+
+#. Default: "Delete this provider? Identities already linked through it keep the stored id and stop resolving."
+#: components/ControlPanel/messages
+msgid "Delete this provider?"
 msgstr ""
 
 #. Default: "Deny"
@@ -119,6 +207,22 @@ msgstr ""
 #. Default: "Details"
 #: components/Applications/ApplicationsPanel
 msgid "Details"
+msgstr ""
+
+#. Default: "Disabled. Its existing access tokens are refused as well: the audience is checked against this registry on every request."
+#: components/ControlPanel/messages
+msgid "Disabled. Its existing access tokens are refused as well."
+msgstr ""
+
+#. Default: "Driver"
+#: components/ControlPanel/messages
+#: helpers/providerForm
+msgid "Driver"
+msgstr ""
+
+#. Default: "Edit"
+#: components/ControlPanel/messages
+msgid "Edit"
 msgstr ""
 
 #. Default: "Edit your profile"
@@ -140,6 +244,61 @@ msgstr ""
 #. Default: "Email me a link"
 #: components/Login/MagicLinkForm
 msgid "Email me a link"
+msgstr ""
+
+#. Default: "Enabled"
+#: components/ControlPanel/messages
+msgid "Enabled"
+msgstr ""
+
+#. Default: "Error"
+#: components/ControlPanel/messages
+msgid "Error"
+msgstr ""
+
+#. Default: "Everybody"
+#: components/ControlPanel/messages
+msgid "Everybody"
+msgstr ""
+
+#. Default: "Export every provider"
+#: components/ControlPanel/messages
+msgid "Export every provider"
+msgstr ""
+
+#. Default: "Grants"
+#: components/ControlPanel/messages
+msgid "Grants"
+msgstr ""
+
+#. Default: "Group"
+#: helpers/providerForm
+msgid "Group"
+msgstr ""
+
+#. Default: "Group map"
+#: helpers/providerForm
+msgid "Group map"
+msgstr ""
+
+#. Default: "I have saved it"
+#: components/ControlPanel/messages
+msgid "I have saved it"
+msgstr ""
+
+#. Default: "Id"
+#: components/ControlPanel/messages
+msgid "Id"
+msgstr ""
+
+#. Default: "Identity"
+#: helpers/providerForm
+msgid "Identity"
+msgstr ""
+
+#. Default: "Identity providers"
+#: components/ControlPanel/messages
+msgid "Identity providers"
 msgstr ""
 
 #. Default: "If that address can sign in here, a link is on its way. It works once, and only for a few minutes."
@@ -177,6 +336,11 @@ msgstr ""
 msgid "Loading your sign-in methods"
 msgstr ""
 
+#. Default: "Local group"
+#: helpers/providerForm
+msgid "Local group"
+msgstr ""
+
 #. Default: "Log in"
 #: components/Callback/CallbackCard
 msgid "Log in"
@@ -187,9 +351,59 @@ msgstr ""
 msgid "Login name"
 msgstr ""
 
+#. Default: "Login screen"
+#: components/ControlPanel/messages
+msgid "Login screen"
+msgstr ""
+
 #. Default: "Make preferred"
 #: components/Identities/ProfileEmails
 msgid "Make preferred"
+msgstr ""
+
+#. Default: "Mapping"
+#: helpers/providerForm
+msgid "Mapping"
+msgstr ""
+
+#. Default: "No"
+#: components/ControlPanel/messages
+msgid "No"
+msgstr ""
+
+#. Default: "No client has the id {id}."
+#: components/ControlPanel/messages
+msgid "No client has the id {id}."
+msgstr ""
+
+#. Default: "No clients are registered yet."
+#: components/ControlPanel/messages
+msgid "No clients are registered yet."
+msgstr ""
+
+#. Default: "No drivers are installed, so there is nothing to configure. Install an add-on that registers one."
+#: components/ControlPanel/messages
+msgid "No drivers are installed."
+msgstr ""
+
+#. Default: "No issuer is configured, so this server signs nothing and its discovery document answers 503. Set it under Server settings."
+#: components/ControlPanel/messages
+msgid "No issuer is configured"
+msgstr ""
+
+#. Default: "No login callback URL is configured, so no provider can complete a sign-in. Set it under Settings."
+#: components/ControlPanel/messages
+msgid "No login callback URL is configured"
+msgstr ""
+
+#. Default: "No provider has the id {id}."
+#: components/ControlPanel/messages
+msgid "No provider has the id {id}."
+msgstr ""
+
+#. Default: "No providers are configured yet."
+#: components/ControlPanel/messages
+msgid "No providers are configured yet."
 msgstr ""
 
 #. Default: "Nothing"
@@ -200,6 +414,16 @@ msgstr ""
 #. Default: "Nothing beyond the fact that you signed in."
 #: components/Applications/ApplicationsPanel
 msgid "Nothing beyond the fact that you signed in."
+msgstr ""
+
+#. Default: "OAuth clients"
+#: components/ControlPanel/messages
+msgid "OAuth clients"
+msgstr ""
+
+#. Default: "Older keys stay in the ring so tokens already issued keep verifying. The ring holds {size}; rotating more than that within one access-token lifetime will invalidate tokens still in flight."
+#: components/ControlPanel/messages
+msgid "Older keys stay in the ring so tokens already issued keep verifying."
 msgstr ""
 
 #. Default: "Only allow it if you started the sign-in from that application yourself. It will be able to do anything you can do on this site."
@@ -222,14 +446,105 @@ msgstr ""
 msgid "Preferred"
 msgstr ""
 
+#. Default: "Profile field"
+#: helpers/providerForm
+msgid "Profile field"
+msgstr ""
+
+#. Default: "Property map"
+#: helpers/providerForm
+msgid "Property map"
+msgstr ""
+
+#. Default: "Provider deleted"
+#: components/ControlPanel/messages
+msgid "Provider deleted"
+msgstr ""
+
+#. Default: "Provider group"
+#: helpers/providerForm
+msgid "Provider group"
+msgstr ""
+
+#. Default: "Provider id"
+#: helpers/providerForm
+msgid "Provider id"
+msgstr ""
+
+#. Default: "Providers"
+#: components/ControlPanel/messages
+msgid "Providers"
+msgstr ""
+
+#. Default: "Public (PKCE required)"
+#: components/ControlPanel/messages
+msgid "Public (PKCE required)"
+msgstr ""
+
+#. Default: "Public client"
+#: helpers/clientForm
+msgid "Public client"
+msgstr ""
+
+#. Default: "Reached {endpoint}"
+#: components/ControlPanel/messages
+msgid "Reached {endpoint}"
+msgstr ""
+
+#. Default: "Reached {endpoint} (no key set published)"
+#: components/ControlPanel/messages
+msgid "Reached {endpoint} (no key set published)"
+msgstr ""
+
 #. Default: "Reads"
 #: components/Applications/ApplicationsPanel
 msgid "Reads"
 msgstr ""
 
+#. Default: "Register a client"
+#: components/ControlPanel/messages
+msgid "Register a client"
+msgstr ""
+
+#. Default: "Registered clients"
+#: components/ControlPanel/messages
+msgid "Registered clients"
+msgstr ""
+
+#. Default: "Registration"
+#: helpers/clientForm
+msgid "Registration"
+msgstr ""
+
 #. Default: "Remove"
+#: components/ControlPanel/messages
 #: components/Identities/IdentitiesList
 msgid "Remove"
+msgstr ""
+
+#. Default: "Replace existing file"
+#: components/ControlPanel/messages
+msgid "Replace existing file"
+msgstr ""
+
+#. Default: "Rotate secret"
+#: components/ControlPanel/messages
+msgid "Rotate secret"
+msgstr ""
+
+#. Default: "Rotate signing key"
+#: components/ControlPanel/messages
+msgid "Rotate signing key"
+msgstr ""
+
+#. Default: "Save"
+#: components/ControlPanel/messages
+msgid "Save"
+msgstr ""
+
+#. Default: "Scope"
+#: components/ControlPanel/messages
+msgid "Scope"
 msgstr ""
 
 #. Default: "Scopes agreed to"
@@ -237,9 +552,25 @@ msgstr ""
 msgid "Scopes agreed to"
 msgstr ""
 
+#. Default: "Secret for {clientId}"
+#: components/ControlPanel/messages
+msgid "Secret for {clientId}"
+msgstr ""
+
 #. Default: "Sending"
 #: components/Login/MagicLinkForm
 msgid "Sending"
+msgstr ""
+
+#. Default: "Server settings"
+#: components/ControlPanel/messages
+msgid "Server settings"
+msgstr ""
+
+#. Default: "Settings"
+#: components/ControlPanel/messages
+#: helpers/providerForm
+msgid "Settings"
 msgstr ""
 
 #. Default: "Sign in"
@@ -262,14 +593,34 @@ msgstr ""
 msgid "Signing in"
 msgstr ""
 
+#. Default: "Signing key rotated"
+#: components/ControlPanel/messages
+msgid "Signing key rotated"
+msgstr ""
+
+#. Default: "Signing keys"
+#: components/ControlPanel/messages
+msgid "Signing keys"
+msgstr ""
+
 #. Default: "Signing you in…"
 #: components/Callback/CallbackCard
 msgid "Signing you in"
 msgstr ""
 
+#. Default: "Site Setup"
+#: components/ControlPanel/messages
+msgid "Site Setup"
+msgstr ""
+
 #. Default: "Taking you to {provider}…"
 #: components/Login/LoginForm
 msgid "Taking you to {provider}…"
+msgstr ""
+
+#. Default: "Test connection"
+#: components/ControlPanel/messages
+msgid "Test connection"
 msgstr ""
 
 #. Default: "That did not work. Please try again in a little while."
@@ -304,9 +655,29 @@ msgstr ""
 msgid "That sign-in option is not available right now."
 msgstr ""
 
+#. Default: "The new order could not be saved"
+#: components/ControlPanel/messages
+msgid "The new order could not be saved"
+msgstr ""
+
 #. Default: "The provider refused the sign-in."
 #: components/Callback/CallbackCard
 msgid "The provider refused the sign-in."
+msgstr ""
+
+#. Default: "The providers could not be read, so this form cannot open."
+#: components/ControlPanel/messages
+msgid "The providers could not be read"
+msgstr ""
+
+#. Default: "The server settings could not be read, so they cannot be edited here."
+#: components/ControlPanel/messages
+msgid "The server settings could not be read"
+msgstr ""
+
+#. Default: "The site settings could not be read, so they cannot be edited here. The most likely cause is a settings field with no registry record, which happens when the add-on gained one and its profile has not been reapplied since."
+#: components/ControlPanel/messages
+msgid "The site settings could not be read"
 msgstr ""
 
 #. Default: "This application is disabled and is being refused already."
@@ -324,6 +695,11 @@ msgstr ""
 msgid "This authorization request cannot be shown."
 msgstr ""
 
+#. Default: "This is the only time this secret is shown. It is stored hashed and cannot be read back; if it is lost, rotate it."
+#: components/ControlPanel/messages
+msgid "This is the only time this secret is shown."
+msgstr ""
+
 #. Default: "This is your only way to sign in. Add another first."
 #: components/Identities/IdentitiesList
 msgid "This is your only way to sign in. Add another first."
@@ -332,6 +708,26 @@ msgstr ""
 #. Default: "This sign-in link is incomplete."
 #: components/Callback/CallbackCard
 msgid "This sign-in link is incomplete."
+msgstr ""
+
+#. Default: "Title"
+#: components/ControlPanel/messages
+msgid "Title"
+msgstr ""
+
+#. Default: "Type"
+#: components/ControlPanel/messages
+msgid "Type"
+msgstr ""
+
+#. Default: "Unregister"
+#: components/ControlPanel/messages
+msgid "Unregister"
+msgstr ""
+
+#. Default: "Unregister this client? Every token already minted for it stops being accepted at once."
+#: components/ControlPanel/messages
+msgid "Unregister this client?"
 msgstr ""
 
 #. Default: "Verified"
@@ -358,6 +754,11 @@ msgstr ""
 #. Default: "Withdrawing signs an application out everywhere and makes it ask you again next time. An access token it already holds keeps working for up to {minutes, plural, one {# minute} other {# minutes}} — this site cannot recall one that was already issued."
 #: components/Applications/ApplicationsPanel
 msgid "Withdrawing signs it out and makes it ask again."
+msgstr ""
+
+#. Default: "Yes"
+#: components/ControlPanel/messages
+msgid "Yes"
 msgstr ""
 
 #. Default: "You are signed in as {user}."
@@ -398,6 +799,16 @@ msgstr ""
 #. Default: "Forgot your password?"
 #: components/Login/PasswordForm
 msgid "box_forgot_password_option"
+msgstr ""
+
+#. Default: "Permanent. It is what every token already issued is bound to, so it cannot be changed afterwards."
+#: helpers/clientForm
+msgid "client-id-help"
+msgstr ""
+
+#. Default: "A native or browser app, which cannot keep a secret. No secret is minted and PKCE becomes mandatory instead."
+#: helpers/clientForm
+msgid "client-public-help"
 msgstr ""
 
 #. Default: "Your profile is complete."
@@ -481,7 +892,67 @@ msgstr ""
 msgid "profile-emails-sent"
 msgstr ""
 
+#. Default: "Which service this provider talks to. It decides the rest of the form, and it cannot be changed afterwards."
+#: helpers/providerForm
+msgid "provider-driver-help"
+msgstr ""
+
+#. Default: "The driver's icon, used until one is uploaded."
+#: components/ControlPanel/messages
+msgid "provider-icon-default"
+msgstr ""
+
+#. Default: "An SVG file. It is drawn in the button, so it takes the button colours; anything else is refused."
+#: components/ControlPanel/messages
+msgid "provider-icon-hint"
+msgstr ""
+
+#. Default: "The chosen icon, shown as it was uploaded until saved"
+#: components/ControlPanel/messages
+msgid "provider-icon-preview"
+msgstr ""
+
+#. Default: "Used in URLs and stored with every identity linked through this provider, so it is permanent."
+#: helpers/providerForm
+msgid "provider-id-help"
+msgstr ""
+
+#. Default: "Delete {title}"
+#: components/ControlPanel/messages
+msgid "provider-row-delete"
+msgstr ""
+
+#. Default: "Edit {title}"
+#: components/ControlPanel/messages
+msgid "provider-row-edit"
+msgstr ""
+
+#. Default: "Export {title}"
+#: components/ControlPanel/messages
+msgid "provider-row-export"
+msgstr ""
+
+#. Default: "Test connection to {title}"
+#: components/ControlPanel/messages
+msgid "provider-row-test"
+msgstr ""
+
+#. Default: "signing"
+#: components/ControlPanel/messages
+msgid "signing"
+msgstr ""
+
+#. Default: "verifying only"
+#: components/ControlPanel/messages
+msgid "verifying only"
+msgstr ""
+
 #. Default: "{count, plural, one {# field} other {# fields}}"
 #: components/Applications/ApplicationsPanel
 msgid "{count, plural, one {# field} other {# fields}}"
+msgstr ""
+
+#. Default: "{total} of {size} in the ring, signing with {algorithm}. Public keys are published at {jwks}."
+#: components/ControlPanel/messages
+msgid "{total} of {size} in the ring, signing with {algorithm}."
 msgstr ""

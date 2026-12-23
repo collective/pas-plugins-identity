@@ -42,7 +42,7 @@ import {
   rotateKey,
   updateClient,
 } from '../../actions';
-import { fromFormData } from '../../helpers/clientSchema';
+import { clientFromFormData as fromFormData } from '@plone-collective/identity-core';
 import ClientsPanel from './ClientsPanel';
 import type { ClientsView } from './ClientsPanel';
 import type { OAuthClient, ServerSettingsPanel } from '../../types';

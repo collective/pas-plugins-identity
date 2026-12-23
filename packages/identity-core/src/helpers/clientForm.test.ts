@@ -12,17 +12,16 @@
  */
 import { describe, expect, it } from 'vitest';
 
+import type { Translate } from '#i18n';
 import {
-  EDITABLE,
+  CLIENT_EDITABLE as EDITABLE,
+  clientFromFormData as fromFormData,
   clientSchema,
-  fromFormData,
-  toFormData,
-} from './clientSchema';
+  clientToFormData as toFormData,
+} from './clientForm';
 import type { OAuthClient } from '../types';
 
-const intl = {
-  formatMessage: (m: { defaultMessage: string }) => m.defaultMessage,
-} as any;
+const t: Translate = (m) => m.defaultMessage;
 
 /** What `@identity-clients` sends: `IClientRecords`, serialized. */
 const SERVED = {
@@ -61,7 +60,7 @@ const SERVED = {
 
 describe('clientSchema', () => {
   it('carries the served properties through untouched', () => {
-    const schema = clientSchema(SERVED, false, intl);
+    const schema = clientSchema(SERVED, false, t);
 
     expect(schema.properties.grant_types).toEqual(
       SERVED.properties.grant_types,
@@ -72,7 +71,7 @@ describe('clientSchema', () => {
     // Not a list this file keeps in step by hand. The vocabulary is built on
     // the backend from what the token endpoint serves and what discovery
     // advertises, so the three can no longer disagree.
-    const schema = clientSchema(SERVED, true, intl);
+    const schema = clientSchema(SERVED, true, t);
 
     expect(
       (schema.properties.grant_types as any).choices.map(
@@ -82,39 +81,37 @@ describe('clientSchema', () => {
   });
 
   it('asks for the permanent id only when registering', () => {
-    expect(clientSchema(SERVED, true, intl).properties.client_id).toBeTruthy();
-    expect(
-      clientSchema(SERVED, false, intl).properties.client_id,
-    ).toBeUndefined();
+    expect(clientSchema(SERVED, true, t).properties.client_id).toBeTruthy();
+    expect(clientSchema(SERVED, false, t).properties.client_id).toBeUndefined();
   });
 
   it('requires the id it cannot invent', () => {
-    expect(clientSchema(SERVED, true, intl).required).toContain('client_id');
+    expect(clientSchema(SERVED, true, t).required).toContain('client_id');
   });
 
   it('offers whether a client is public only at registration', () => {
     // It decides whether a secret is minted, which is a fact about
     // registration rather than a setting.
-    expect(clientSchema(SERVED, true, intl).properties.public).toBeTruthy();
-    expect(clientSchema(SERVED, false, intl).properties.public).toBeUndefined();
+    expect(clientSchema(SERVED, true, t).properties.public).toBeTruthy();
+    expect(clientSchema(SERVED, false, t).properties.public).toBeUndefined();
   });
 
   it('asks nothing an edit cannot change', () => {
-    const schema = clientSchema(SERVED, false, intl);
+    const schema = clientSchema(SERVED, false, t);
     const offered = schema.fieldsets.flatMap((f) => f.fields);
 
     expect(offered.every((field) => EDITABLE.includes(field))).toBe(true);
   });
 
   it('lets an edit restrict a client to some groups', () => {
-    const schema = clientSchema(SERVED, false, intl);
+    const schema = clientSchema(SERVED, false, t);
 
     expect(schema.fieldsets[0].fields).toContain('allowed_groups');
   });
 
   it('survives a backend that sent no schema', () => {
     // An empty form is recoverable; a crash on `schema.fieldsets` is not.
-    const schema = clientSchema(undefined, true, intl);
+    const schema = clientSchema(undefined, true, t);
 
     expect(schema.fieldsets).toEqual([]);
   });

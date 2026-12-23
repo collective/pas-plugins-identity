@@ -23,19 +23,13 @@
  * below decides what a field looks like — that is the backend's answer, in
  * the site's language, and this file must never start having an opinion about
  * it again.
- * @module helpers/providerSchema
+ * @module helpers/providerForm
  */
-import { defineMessages } from 'react-intl';
-
-import {
-  fromGroupRows,
-  fromRows,
-  toGroupRows,
-  toRows,
-} from '@plone-collective/identity-core';
+import { defineMessages } from '#i18n';
+import type { Translate } from '#i18n';
 import type { Driver, JsonSchema, VoltoSchema } from '../types';
-
-import type { IntlShape } from 'react-intl';
+import { fromGroupRows, toGroupRows } from './groupmap';
+import { fromRows, toRows } from './propertymap';
 
 /**
  * Prefix a driver setting carries in form data.
@@ -139,7 +133,7 @@ export function suggestedProviderId(
  * @param drivers Every registered driver, each carrying its settings schema.
  * @param driverId The driver whose settings to render.
  * @param adding Whether this is the add form, which asks two more questions.
- * @param intl For the labels of the fields that exist only in this form.
+ * @param t For the labels of the fields that exist only in this form.
  * @returns A Volto schema.
  */
 export function providerSchema(
@@ -147,7 +141,7 @@ export function providerSchema(
   drivers: Driver[],
   driverId: string | undefined,
   adding: boolean,
-  intl: IntlShape,
+  t: Translate,
 ): VoltoSchema {
   const properties: Record<string, Record<string, unknown>> = {};
   const fieldsets: { id: string; title: string; fields: string[] }[] = [];
@@ -161,13 +155,13 @@ export function providerSchema(
     // and the id becomes the record prefix. Both are answered once, at
     // creation, and neither exists on a provider that already exists.
     properties.driver = {
-      title: intl.formatMessage(messages.driver),
-      description: intl.formatMessage(messages.driverHelp),
+      title: t(messages.driver),
+      description: t(messages.driverHelp),
       choices: drivers.map((d) => [d.id, d.title]),
     };
     properties.id = {
-      title: intl.formatMessage(messages.providerId),
-      description: intl.formatMessage(messages.providerIdHelp),
+      title: t(messages.providerId),
+      description: t(messages.providerIdHelp),
       type: 'string',
     };
     required.push('driver', 'id');
@@ -194,8 +188,7 @@ export function providerSchema(
     if (!fields.length) return;
     fieldsets.push({
       id: fieldset.id,
-      title:
-        index === 0 ? intl.formatMessage(messages.identity) : fieldset.title,
+      title: index === 0 ? t(messages.identity) : fieldset.title,
       fields,
     });
   });
@@ -241,7 +234,7 @@ export function providerSchema(
             : `${SETTINGS_FIELDSET}-${driverFieldset.id}`,
         title:
           driverFieldset.id === 'default'
-            ? intl.formatMessage(messages.settings)
+            ? t(messages.settings)
             : driverFieldset.title,
         fields,
       });
@@ -249,7 +242,7 @@ export function providerSchema(
   } else if (settingFields.length) {
     fieldsets.push({
       id: SETTINGS_FIELDSET,
-      title: intl.formatMessage(messages.settings),
+      title: t(messages.settings),
       fields: settingFields,
     });
   }
@@ -258,14 +251,14 @@ export function providerSchema(
   // Dict widget, so they are edited as rows and converted below. That is a
   // widget gap rather than a schema this file invented.
   properties.propertymap = {
-    title: intl.formatMessage(messages.propertymap),
+    title: t(messages.propertymap),
     widget: 'object_list',
     schema: rowSchema(
-      intl.formatMessage(messages.propertymapRow),
-      { name: 'claim', title: intl.formatMessage(messages.claimPath) },
+      t(messages.propertymapRow),
+      { name: 'claim', title: t(messages.claimPath) },
       {
         name: 'field',
-        title: intl.formatMessage(messages.profileField),
+        title: t(messages.profileField),
         // A picker over the fields a login writes, not a text box. The two
         // sides of this row are asymmetric for the same reason the group
         // map's are: a claim path is whatever the far end publishes and
@@ -284,14 +277,14 @@ export function providerSchema(
   const hasGroups = Boolean(settings.properties?.group_claim);
   if (hasGroups) {
     properties.groupmap = {
-      title: intl.formatMessage(messages.groupmap),
+      title: t(messages.groupmap),
       widget: 'object_list',
       schema: rowSchema(
-        intl.formatMessage(messages.groupmapRow),
-        { name: 'group', title: intl.formatMessage(messages.providerGroup) },
+        t(messages.groupmapRow),
+        { name: 'group', title: t(messages.providerGroup) },
         {
           name: 'local',
-          title: intl.formatMessage(messages.localGroup),
+          title: t(messages.localGroup),
           // A pick from this site's groups, for the reason the property
           // map's target is one: a typed id with a typo granted nothing.
           vocabulary: targetVocabulary(served, 'groupmap'),
@@ -301,7 +294,7 @@ export function providerSchema(
   }
   fieldsets.push({
     id: MAPPING_FIELDSET,
-    title: intl.formatMessage(messages.mapping),
+    title: t(messages.mapping),
     fields: hasGroups ? ['propertymap', 'groupmap'] : ['propertymap'],
   });
 
@@ -390,7 +383,7 @@ function targetVocabulary(
  * @param defaults Seeds for a provider being added.
  * @returns Flat form data.
  */
-export function toFormData(
+export function providerToFormData(
   provider: Record<string, any> | undefined,
   defaults?: {
     propertymap?: Record<string, string>;
@@ -426,6 +419,45 @@ export function toFormData(
 }
 
 /**
+ * The add form's values, for the driver chosen and what was typed so far.
+ *
+ * Choosing a driver rebuilds the form, since the driver decides its schema.
+ * What survives is what still means the same thing: the provider's own typed
+ * fields. The previous driver's settings and both mappings are dropped, and
+ * the new driver's default mappings seed the form instead. The id follows the
+ * driver until somebody types one of their own.
+ *
+ * @param drivers Every registered driver.
+ * @param driverId The driver chosen.
+ * @param draft What the form held before the driver changed.
+ * @param idTouched Whether the id was typed rather than suggested.
+ * @returns Flat form data for the add form.
+ */
+export function providerAddValues(
+  drivers: Driver[],
+  driverId: string | undefined,
+  draft: Record<string, unknown>,
+  idTouched: boolean,
+): Record<string, unknown> {
+  const driver = drivers.find((d) => d.id === driverId);
+  return {
+    ...providerToFormData(undefined, {
+      propertymap: driver?.default_propertymap,
+      groupmap: driver?.default_groupmap,
+    }),
+    ...Object.fromEntries(
+      Object.entries(draft).filter(
+        ([key]) =>
+          !key.startsWith(CONFIG_PREFIX) &&
+          key !== 'propertymap' &&
+          key !== 'groupmap',
+      ),
+    ),
+    ...(idTouched ? {} : { id: suggestedProviderId(drivers, driverId) }),
+  };
+}
+
+/**
  * Turn submitted form data back into the API payload.
  *
  * Only shape, never validation. Every rule about what a value may be lives on
@@ -436,7 +468,7 @@ export function toFormData(
  * @param formData What the form submitted.
  * @returns The body for POST or PATCH.
  */
-export function fromFormData(
+export function providerFromFormData(
   formData: Record<string, any>,
 ): Record<string, unknown> {
   const config: Record<string, unknown> = {};

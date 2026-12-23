@@ -33,7 +33,9 @@
     "@plone-collective/identity-core": "workspace:*"
   },
   "peerDependencies": {
+    "@plone/cmsui": "catalog:",
     "@plone/components": "catalog:",
+    "@plone/helpers": "catalog:",
     "@plone/icons": "catalog:",
     "@plone/layout": "catalog:",
     "@plone/quanta": "catalog:",
@@ -47,7 +49,9 @@
     "react-router": "catalog:"
   },
   "devDependencies": {
+    "@plone/cmsui": "catalog:",
     "@plone/components": "catalog:",
+    "@plone/helpers": "catalog:",
     "@plone/icons": "catalog:",
     "@plone/layout": "catalog:",
     "@plone/quanta": "catalog:",

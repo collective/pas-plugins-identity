@@ -61,14 +61,15 @@ import {
   PROVIDER_ADD_PATH,
   PROVIDERS_SETTINGS_PATH,
 } from '../../config/routes';
-import { downloadText, inOrder } from '@plone-collective/identity-core';
 import {
-  CONFIG_PREFIX,
-  fromFormData,
+  downloadText,
+  inOrder,
+  providerAddValues,
+  providerFromFormData as fromFormData,
   providerSchema,
+  providerToFormData as toFormData,
   suggestedProviderId,
-  toFormData,
-} from '../../helpers/providerSchema';
+} from '@plone-collective/identity-core';
 import type { ConfiguredProvider, Driver, ProviderExport } from '../../types';
 
 import './ProvidersControlPanel.scss';
@@ -361,7 +362,7 @@ const ProvidersControlPanel: React.FC = () => {
         driverList,
         adding ? draftDriver : current?.driver,
         adding,
-        intl,
+        (message, values) => intl.formatMessage(message, values),
       ),
     [servedSchema, driverList, adding, draftDriver, current?.driver, intl],
   );
@@ -373,32 +374,13 @@ const ProvidersControlPanel: React.FC = () => {
   // driver's settings -- those mean nothing to the driver just chosen. What
   // replaces them is `Form`'s own job: it seeds an add form from the schema's
   // defaults, which is how the driver's sane values reach the fields.
+  //
+  // The mapping goes the way the settings do when the driver changes: it
+  // is written in the claim names of the driver that was chosen. The id
+  // suggestion is read on the remount a driver change causes, so it
+  // follows the driver for as long as the operator lets it.
   const formData = adding
-    ? {
-        ...toFormData(undefined, {
-          propertymap: driverList.find((d) => d.id === draftDriver)
-            ?.default_propertymap,
-          groupmap: driverList.find((d) => d.id === draftDriver)
-            ?.default_groupmap,
-        }),
-        ...Object.fromEntries(
-          Object.entries(draft.current).filter(
-            // The mapping goes the way the settings do when the driver
-            // changes: it is written in the claim names of the driver that
-            // was chosen, so carrying it over would keep a map for a
-            // provider that no longer exists.
-            ([key]) =>
-              !key.startsWith(CONFIG_PREFIX) &&
-              key !== 'propertymap' &&
-              key !== 'groupmap',
-          ),
-        ),
-        // Read on the remount a driver change causes, so the suggestion
-        // follows the driver for as long as the operator lets it.
-        ...(idTouched
-          ? {}
-          : { id: suggestedProviderId(driverList, draftDriver) }),
-      }
+    ? providerAddValues(driverList, draftDriver, draft.current, idTouched)
     : toFormData(current);
 
   const onSubmit = (data: Record<string, unknown>) => {

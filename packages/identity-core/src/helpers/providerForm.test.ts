@@ -11,24 +11,24 @@
  */
 import { describe, expect, it } from 'vitest';
 
+import type { Translate } from '#i18n';
+import {
+  GROUPS_VOCABULARY,
+  USER_FIELDS_VOCABULARY,
+} from '../constants/vocabularies';
 import {
   CONFIG_PREFIX,
   MAPPING_FIELDSET,
   SETTINGS_FIELDSET,
-  fromFormData,
+  providerAddValues,
+  providerFromFormData as fromFormData,
   providerSchema,
+  providerToFormData as toFormData,
   suggestedProviderId,
-  toFormData,
-} from './providerSchema';
-import {
-  GROUPS_VOCABULARY,
-  USER_FIELDS_VOCABULARY,
-} from '@plone-collective/identity-core';
+} from './providerForm';
 import type { Driver, VoltoSchema } from '../types';
 
-const intl = {
-  formatMessage: (m: { defaultMessage: string }) => m.defaultMessage,
-} as any;
+const t: Translate = (m) => m.defaultMessage;
 
 /**
  * What `@identity-providers` sends: `IProviderForm`, serialized.
@@ -129,7 +129,7 @@ describe('providerSchema', () => {
   it('carries the served properties through untouched', () => {
     // The point of the whole change: whatever the backend decided about a
     // field — its widget, its title, its type — arrives unaltered.
-    const schema = providerSchema(SERVED, DRIVERS, 'github', false, intl);
+    const schema = providerSchema(SERVED, DRIVERS, 'github', false, t);
 
     expect(schema.properties.icon).toEqual(SERVED.properties.icon);
     expect(schema.properties.background_color).toEqual(
@@ -142,7 +142,7 @@ describe('providerSchema', () => {
     // is how the widget learns what the button draws while nothing is
     // uploaded.
     const drivers = [{ ...GITHUB, default_icon: '<svg/>' }, OIDC];
-    const schema = providerSchema(SERVED, drivers, 'github', false, intl);
+    const schema = providerSchema(SERVED, drivers, 'github', false, t);
 
     expect(schema.properties.icon).toEqual({
       ...SERVED.properties.icon,
@@ -154,13 +154,13 @@ describe('providerSchema', () => {
     // The served schema is shared by every render of the form, and the next
     // driver chosen may have no icon at all.
     const drivers = [{ ...GITHUB, default_icon: '<svg/>' }, OIDC];
-    providerSchema(SERVED, drivers, 'github', false, intl);
+    providerSchema(SERVED, drivers, 'github', false, t);
 
     expect(SERVED.properties.icon).not.toHaveProperty('default_icon');
   });
 
   it('keeps the backend fieldsets and their order', () => {
-    const schema = providerSchema(SERVED, DRIVERS, 'github', false, intl);
+    const schema = providerSchema(SERVED, DRIVERS, 'github', false, t);
 
     expect(schema.fieldsets.map((f) => f.id)).toEqual([
       'default',
@@ -173,7 +173,7 @@ describe('providerSchema', () => {
   it('prefixes the driver settings so the two halves cannot collide', () => {
     // A driver may perfectly well declare a `title`, and it is not the
     // provider's.
-    const schema = providerSchema(SERVED, DRIVERS, 'github', false, intl);
+    const schema = providerSchema(SERVED, DRIVERS, 'github', false, t);
 
     expect(schema.properties[`${CONFIG_PREFIX}client_id`]).toEqual({
       title: 'Client ID',
@@ -183,14 +183,14 @@ describe('providerSchema', () => {
   });
 
   it('carries required through from both halves', () => {
-    const schema = providerSchema(SERVED, DRIVERS, 'github', false, intl);
+    const schema = providerSchema(SERVED, DRIVERS, 'github', false, t);
 
     expect(schema.required).toContain('title');
     expect(schema.required).toContain(`${CONFIG_PREFIX}client_secret`);
   });
 
   it('renders the driver settings in the order the driver declared', () => {
-    const schema = providerSchema(SERVED, DRIVERS, 'github', false, intl);
+    const schema = providerSchema(SERVED, DRIVERS, 'github', false, t);
     const settings = schema.fieldsets.find((f) => f.id === SETTINGS_FIELDSET);
 
     expect(settings?.fields).toEqual([
@@ -200,8 +200,8 @@ describe('providerSchema', () => {
   });
 
   it('asks for the driver and the id only while adding', () => {
-    const adding = providerSchema(SERVED, DRIVERS, 'github', true, intl);
-    const editing = providerSchema(SERVED, DRIVERS, 'github', false, intl);
+    const adding = providerSchema(SERVED, DRIVERS, 'github', true, t);
+    const editing = providerSchema(SERVED, DRIVERS, 'github', false, t);
 
     expect(adding.fieldsets[0].fields.slice(0, 2)).toEqual(['driver', 'id']);
     expect(editing.properties.driver).toBeUndefined();
@@ -211,7 +211,7 @@ describe('providerSchema', () => {
   it('survives a backend that sent no schema', () => {
     // A client talking to an older backend, or a request that failed. An
     // empty form is recoverable; a crash on `schema.fieldsets` is not.
-    const schema = providerSchema(undefined, DRIVERS, 'github', false, intl);
+    const schema = providerSchema(undefined, DRIVERS, 'github', false, t);
 
     expect(schema.fieldsets.map((f) => f.id)).toEqual([
       SETTINGS_FIELDSET,
@@ -224,8 +224,8 @@ describe('providerSchema', () => {
     // `group_claim` field in its settings schema, and this is the same
     // switch. GitHub declares none, so mapping them is a question with no
     // answer -- and a map stored against such a provider grants nothing.
-    const withGroups = providerSchema(SERVED, DRIVERS, 'oidc', false, intl);
-    const without = providerSchema(SERVED, DRIVERS, 'github', false, intl);
+    const withGroups = providerSchema(SERVED, DRIVERS, 'oidc', false, t);
+    const without = providerSchema(SERVED, DRIVERS, 'github', false, t);
 
     expect(withGroups.properties.groupmap).toBeDefined();
     expect(
@@ -243,7 +243,7 @@ describe('providerSchema', () => {
     // label of every row and for the noun on the add button. Without it the
     // tab renders `UNDEFINED #1` above `+ Add undefined`, with the right data
     // underneath and no error anywhere.
-    const schema = providerSchema(SERVED, DRIVERS, 'oidc', false, intl);
+    const schema = providerSchema(SERVED, DRIVERS, 'oidc', false, t);
 
     expect(schema.properties.propertymap?.schema).toHaveProperty(
       'title',
@@ -256,7 +256,7 @@ describe('providerSchema', () => {
     // They were the raw field names -- `claim`, `field`, `group`, `local` --
     // which reached the form lowercase and untranslated, the only labels here
     // no catalogue could reach.
-    const schema = providerSchema(SERVED, DRIVERS, 'oidc', false, intl);
+    const schema = providerSchema(SERVED, DRIVERS, 'oidc', false, t);
     const property = schema.properties.propertymap?.schema as VoltoSchema;
     const group = schema.properties.groupmap?.schema as VoltoSchema;
 
@@ -271,7 +271,7 @@ describe('providerSchema', () => {
     // `email`, `portrait` and `username` were all accepted, stored, and
     // dropped on every login. The URL is the backend's, lifted rather than
     // assembled here.
-    const schema = providerSchema(SERVED, DRIVERS, 'oidc', false, intl);
+    const schema = providerSchema(SERVED, DRIVERS, 'oidc', false, t);
     const property = schema.properties.propertymap?.schema as VoltoSchema;
 
     expect((property.properties.field as any).vocabulary['@id']).toBe(
@@ -281,7 +281,7 @@ describe('providerSchema', () => {
 
   it('leaves the claim path a text box', () => {
     // It is whatever the far end publishes, and nothing here enumerates it.
-    const schema = providerSchema(SERVED, DRIVERS, 'oidc', false, intl);
+    const schema = providerSchema(SERVED, DRIVERS, 'oidc', false, t);
     const property = schema.properties.propertymap?.schema as VoltoSchema;
 
     expect(property.properties.claim).not.toHaveProperty('vocabulary');
@@ -290,7 +290,7 @@ describe('providerSchema', () => {
   it("makes the group map's local side a picker over the served groups", () => {
     // A typed id with a typo, or a title where the id belongs, saved without
     // complaint and granted nothing at every login.
-    const schema = providerSchema(SERVED, DRIVERS, 'oidc', false, intl);
+    const schema = providerSchema(SERVED, DRIVERS, 'oidc', false, t);
     const group = schema.properties.groupmap?.schema as VoltoSchema;
 
     expect((group.properties.local as any).vocabulary['@id']).toBe(
@@ -300,7 +300,7 @@ describe('providerSchema', () => {
 
   it("leaves the group map's provider side a text box", () => {
     // The far end's own group names, which nothing here enumerates.
-    const schema = providerSchema(SERVED, DRIVERS, 'oidc', false, intl);
+    const schema = providerSchema(SERVED, DRIVERS, 'oidc', false, t);
     const group = schema.properties.groupmap?.schema as VoltoSchema;
 
     expect(group.properties.group).not.toHaveProperty('vocabulary');
@@ -318,7 +318,7 @@ describe('providerSchema', () => {
       },
     };
 
-    const schema = providerSchema(older, DRIVERS, 'oidc', false, intl);
+    const schema = providerSchema(older, DRIVERS, 'oidc', false, t);
     const property = schema.properties.propertymap?.schema as VoltoSchema;
     const group = schema.properties.groupmap?.schema as VoltoSchema;
 
@@ -332,7 +332,7 @@ describe('providerSchema', () => {
     // form asks the question with a picker over the registered drivers, and
     // only while adding -- so the served description of it must not arrive
     // last and overwrite that.
-    const adding = providerSchema(SERVED, DRIVERS, 'github', true, intl);
+    const adding = providerSchema(SERVED, DRIVERS, 'github', true, t);
 
     expect(adding.properties.driver?.choices).toEqual([
       ['github', 'GitHub'],
@@ -346,7 +346,7 @@ describe('providerSchema', () => {
     // this file rebuilds both as row editors in a fieldset of its own. A
     // field named in two fieldsets is rendered in both, once as a `Dict`
     // that Volto has no widget for.
-    const schema = providerSchema(SERVED, DRIVERS, 'oidc', false, intl);
+    const schema = providerSchema(SERVED, DRIVERS, 'oidc', false, t);
     const listed = schema.fieldsets.flatMap((f) => f.fields);
 
     expect(listed.filter((name) => name === 'propertymap')).toHaveLength(1);
@@ -358,7 +358,7 @@ describe('providerSchema', () => {
   });
 
   it('survives a driver that is not registered', () => {
-    const schema = providerSchema(SERVED, DRIVERS, 'gone', false, intl);
+    const schema = providerSchema(SERVED, DRIVERS, 'gone', false, t);
 
     expect(schema.fieldsets.map((f) => f.id)).toEqual([
       'default',
@@ -467,7 +467,7 @@ describe('providerSchema and the driver fieldsets', () => {
   ];
 
   it('gives each driver fieldset a tab of its own', () => {
-    const schema = providerSchema(SERVED, GROUPED, 'oidc-generic', false, intl);
+    const schema = providerSchema(SERVED, GROUPED, 'oidc-generic', false, t);
 
     expect(schema.fieldsets.map((f) => f.id)).toEqual([
       'default',
@@ -482,14 +482,14 @@ describe('providerSchema and the driver fieldsets', () => {
   it("namespaces them so a driver's fieldset cannot collide with the provider's", () => {
     // The backend serves a `default` fieldset on both halves of this form,
     // and two tabs with one id is a form that renders one of them.
-    const schema = providerSchema(SERVED, GROUPED, 'oidc-generic', false, intl);
+    const schema = providerSchema(SERVED, GROUPED, 'oidc-generic', false, t);
     const ids = schema.fieldsets.map((f) => f.id);
 
     expect(new Set(ids).size).toBe(ids.length);
   });
 
   it("keeps the driver's own titles, which the backend translated", () => {
-    const schema = providerSchema(SERVED, GROUPED, 'oidc-generic', false, intl);
+    const schema = providerSchema(SERVED, GROUPED, 'oidc-generic', false, t);
     const groups = schema.fieldsets.find(
       (f) => f.id === `${SETTINGS_FIELDSET}-groups`,
     );
@@ -499,7 +499,7 @@ describe('providerSchema and the driver fieldsets', () => {
 
   it("labels the driver's unnamed fieldset as Settings", () => {
     // It is the one the driver did not name, so there is no title to keep.
-    const schema = providerSchema(SERVED, GROUPED, 'oidc-generic', false, intl);
+    const schema = providerSchema(SERVED, GROUPED, 'oidc-generic', false, t);
     const settings = schema.fieldsets.find((f) => f.id === SETTINGS_FIELDSET);
 
     expect(settings?.title).toBe('Settings');
@@ -510,7 +510,7 @@ describe('providerSchema and the driver fieldsets', () => {
   });
 
   it('prefixes every field in every fieldset', () => {
-    const schema = providerSchema(SERVED, GROUPED, 'oidc-generic', false, intl);
+    const schema = providerSchema(SERVED, GROUPED, 'oidc-generic', false, t);
     const driverTabs = schema.fieldsets.filter((f) =>
       f.id.startsWith(SETTINGS_FIELDSET),
     );
@@ -525,7 +525,7 @@ describe('providerSchema and the driver fieldsets', () => {
   it('places every driver setting in exactly one tab', () => {
     // A field in no tab is invisible in the form; one in two tabs is edited
     // in two places.
-    const schema = providerSchema(SERVED, GROUPED, 'oidc-generic', false, intl);
+    const schema = providerSchema(SERVED, GROUPED, 'oidc-generic', false, t);
     const placed = schema.fieldsets
       .filter((f) => f.id.startsWith(SETTINGS_FIELDSET))
       .flatMap((f) => f.fields);
@@ -544,10 +544,71 @@ describe('providerSchema and the driver fieldsets', () => {
     // Which is what every driver looked like before the backend grouped
     // them, and what a third-party driver that never declares one looks like
     // now.
-    const schema = providerSchema(SERVED, DRIVERS, 'github', false, intl);
+    const schema = providerSchema(SERVED, DRIVERS, 'github', false, t);
 
     expect(
       schema.fieldsets.filter((f) => f.id.startsWith(SETTINGS_FIELDSET)),
     ).toHaveLength(1);
+  });
+});
+
+describe('providerAddValues', () => {
+  const SEEDED: Driver[] = [
+    { ...GITHUB, default_propertymap: { login: 'username' } },
+    { ...OIDC, default_groupmap: { admins: 'Site Administrators' } },
+  ];
+
+  it("seeds the mappings with the chosen driver's defaults", () => {
+    const values = providerAddValues(SEEDED, 'github', {}, false);
+
+    expect(values.propertymap).toEqual([
+      { '@id': expect.any(String), claim: 'login', field: 'username' },
+    ]);
+  });
+
+  it('keeps the typed provider fields across a driver change', () => {
+    const values = providerAddValues(
+      SEEDED,
+      'oidc',
+      { title: 'Staff', enabled: false, driver: 'oidc' },
+      false,
+    );
+
+    expect(values).toMatchObject({
+      title: 'Staff',
+      enabled: false,
+      driver: 'oidc',
+    });
+  });
+
+  it("drops the previous driver's settings and mappings", () => {
+    const values = providerAddValues(
+      SEEDED,
+      'oidc',
+      {
+        [`${CONFIG_PREFIX}client_id`]: 'abc',
+        propertymap: [{ '@id': 'x', claim: 'login', field: 'username' }],
+      },
+      false,
+    );
+
+    expect(values).not.toHaveProperty(`${CONFIG_PREFIX}client_id`);
+    expect(values.propertymap).toEqual([]);
+    expect(values.groupmap).toEqual([
+      {
+        '@id': expect.any(String),
+        group: 'admins',
+        local: 'Site Administrators',
+      },
+    ]);
+  });
+
+  it('suggests the id from the driver until one is typed', () => {
+    expect(providerAddValues(SEEDED, 'oidc', { id: 'github' }, false).id).toBe(
+      'openid-connect',
+    );
+    expect(providerAddValues(SEEDED, 'oidc', { id: 'mine' }, true).id).toBe(
+      'mine',
+    );
   });
 });
