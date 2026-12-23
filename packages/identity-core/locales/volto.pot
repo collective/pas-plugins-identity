@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Plone\n"
-"POT-Creation-Date: 2026-12-23T21:37:20.104Z\n"
+"POT-Creation-Date: 2026-12-23T22:17:41.489Z\n"
 "Last-Translator: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
 "Language-Team: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -964,6 +964,11 @@ msgstr ""
 #. Default: "A native or browser app, which cannot keep a secret. No secret is minted and PKCE becomes mandatory instead."
 #: helpers/clientForm
 msgid "client-public-help"
+msgstr ""
+
+#. Default: "Log out"
+#: components/CompleteProfile/CompleteProfileCard
+msgid "complete-profile-logout"
 msgstr ""
 
 #. Default: "Your profile is complete."

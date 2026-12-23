@@ -9,13 +9,21 @@
  *
  * Saving the form lands on the profile's view, where `ProfileGate` sees the
  * profile released and returns the user to where they were going.
+ *
+ * Unlike the login page, it renders Volto's toolbar: the user is signed in,
+ * and held here on every route, so the toolbar's personal tools are the only
+ * way they have to log out instead.
  * @module components/CompleteProfile/CompleteProfile
  */
 import React, { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { useDispatch, useSelector } from 'react-redux';
+import { useLocation } from 'react-router-dom';
 import { defineMessages, useIntl } from 'react-intl';
 import { Helmet } from '@plone/volto/helpers/Helmet/Helmet';
 import config from '@plone/volto/registry';
+import Toolbar from '@plone/volto/components/manage/Toolbar/Toolbar';
+import { useClient } from '@plone/volto/hooks/client/useClient';
 
 import {
   CompleteProfileCard,
@@ -46,6 +54,8 @@ const CompleteProfile: React.FC<CompleteProfileProps> = ({
   const intl = useIntl();
   const dispatch = useDispatch();
   const asked = useRef(false);
+  const { pathname } = useLocation();
+  const isClient = useClient();
 
   const token = useSelector((state: any) => state.userSession?.token);
   const profile = useSelector((state: any) => state.myProfile);
@@ -79,6 +89,16 @@ const CompleteProfile: React.FC<CompleteProfileProps> = ({
           />
         </VoltoIdentityUI>
       )}
+      {isClient &&
+        token &&
+        createPortal(
+          <Toolbar
+            pathname={pathname}
+            hideDefaultViewButtons
+            inner={<span />}
+          />,
+          document.getElementById('toolbar') as HTMLElement,
+        )}
     </div>
   );
 };

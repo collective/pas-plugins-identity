@@ -187,6 +187,7 @@
     "box_forgot_password_option": "Esqueceu sua senha?",
     "client-id-help": "Permanente. É como todos os tokens já emitidos são vinculados, portanto não pode ser alterado depois.",
     "client-public-help": "Um app nativo ou de navegador, que não pode manter um segredo. Nenhum segredo é cunhado e PKCE se torna obrigatório em vez disso.",
+    "complete-profile-logout": "Sair",
     "complete-profile-nothing": "Seu perfil está completo.",
     "confirm-email-continue": "Continuar",
     "confirm-email-description": "Você tem mais de um endereço de email verificado. Escolha o que este site deve usar para você.",

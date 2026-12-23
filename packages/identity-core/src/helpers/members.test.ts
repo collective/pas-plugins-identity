@@ -66,6 +66,16 @@ describe('toCandidates', () => {
     ]);
   });
 
+  it('reads the batch `@users?search=` answers with', () => {
+    // plone.restapi batches the people it finds; only groups come as a list.
+    const candidates = toCandidates(
+      { items: [{ id: 'bob', fullname: 'Bob', username: 'bob' }] },
+      [],
+    );
+
+    expect(candidates.map((candidate) => candidate.id)).toEqual(['bob']);
+  });
+
   it('falls back to the id for somebody without a name', () => {
     expect(toCandidates([{ id: 'x1' }], [])[0].title).toBe('x1');
   });

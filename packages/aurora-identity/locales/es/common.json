@@ -187,6 +187,7 @@
     "box_forgot_password_option": "¿Olvidó su contraseña?",
     "client-id-help": "Permanente. Es a qué está vinculado cada token ya emitido, por lo que no se puede cambiar después.",
     "client-public-help": "Una aplicación nativa o de navegador, que no puede guardar un secreto. Ningún secreto se acuña y PKCE se vuelve obligatorio.",
+    "complete-profile-logout": "Cerrar sesión",
     "complete-profile-nothing": "Tu perfil está completo.",
     "confirm-email-continue": "Continuar",
     "confirm-email-description": "Tiene más de una dirección de correo verificada. Elija la que este sitio debe usar para usted.",

@@ -964,6 +964,11 @@ msgstr ""
 msgid "client-public-help"
 msgstr ""
 
+#. Default: "Log out"
+#: components/CompleteProfile/CompleteProfileCard
+msgid "complete-profile-logout"
+msgstr ""
+
 #. Default: "Your profile is complete."
 #: components/CompleteProfile/CompleteProfileCard
 msgid "complete-profile-nothing"

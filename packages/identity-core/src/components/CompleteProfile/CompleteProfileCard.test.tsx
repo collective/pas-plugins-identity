@@ -39,6 +39,27 @@ describe('CompleteProfileCard', () => {
     ).toBe('/@@edit/profiles/alice');
   });
 
+  it('offers the way to log out when given one', () => {
+    render(
+      <CompleteProfileCard
+        held
+        missing={[]}
+        editHref="/x"
+        logoutHref="/logout"
+      />,
+    );
+
+    expect(screen.getByText('Log out').closest('a')?.getAttribute('href')).toBe(
+      '/logout',
+    );
+  });
+
+  it('offers no way to log out of its own when given none', () => {
+    render(<CompleteProfileCard held missing={[]} editHref="/x" />);
+
+    expect(screen.queryByText('Log out')).toBeNull();
+  });
+
   it('lets a complete profile carry on', () => {
     render(
       <CompleteProfileCard

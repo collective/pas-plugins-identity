@@ -129,8 +129,14 @@ describe('the members page', () => {
 
   it('searches people by name and email, and groups, for candidates', async () => {
     fakeBackend({
+      // A batch, as plone.restapi answers `@users?search=`; groups come as
+      // a bare list.
       'GET /@users?search=bo&limit=10': () =>
-        Response.json([{ id: 'bob', fullname: 'Bob', username: 'bob' }]),
+        Response.json({
+          '@id': 'http://site.example/@users',
+          items: [{ id: 'bob', fullname: 'Bob', username: 'bob' }],
+          items_total: 1,
+        }),
       'GET /@groups?query=bo': () =>
         Response.json([{ id: 'board', title: 'Board' }]),
     });

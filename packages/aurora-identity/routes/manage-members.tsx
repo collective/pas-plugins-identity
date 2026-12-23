@@ -40,6 +40,7 @@ import type {
   GroupListing,
   GroupMember,
   GroupMembers,
+  Listing,
   UserListing,
 } from '@plone-collective/identity-core';
 
@@ -144,9 +145,9 @@ export async function action({
     const [users, groups] = await Promise.all([
       call(
         `/@users?search=${encodeURIComponent(query)}&limit=${CANDIDATE_LIMIT}`,
-      ).then(jsonOf<UserListing[]>),
+      ).then(jsonOf<Listing<UserListing>>),
       call(`/@groups?query=${encodeURIComponent(query)}`).then(
-        jsonOf<GroupListing[]>,
+        jsonOf<Listing<GroupListing>>,
       ),
     ]);
     return { intent, query, candidates: toCandidates(users, groups) };

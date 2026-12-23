@@ -80,24 +80,45 @@ export function memberPageOf(search: string): number {
   return Number.isFinite(page) && page > 1 ? page : 1;
 }
 
+/** A listing as plone.restapi answers it: a list, or a batch holding one. */
+export type Listing<T> = T[] | { items?: T[] | null } | null | undefined;
+
+/**
+ * The entries of a listing, whichever shape it came in.
+ *
+ * `@users?search=` answers with a batch, `{items, items_total}`, and
+ * `@groups?query=` with a bare list. Volto's reducers take either; a frontend
+ * reading the answer itself has to as well.
+ *
+ * @param listing The answer.
+ * @returns Its entries; none for anything else.
+ */
+export function listingItems<T>(listing: Listing<T>): T[] {
+  if (Array.isArray(listing)) return listing;
+  const items = listing?.items;
+  return Array.isArray(items) ? items : [];
+}
+
 /**
  * Turn the backend's search results into candidates to add.
  *
- * @param users From `@users?search=`.
+ * @param users From `@users?search=`: a batch, or the list inside it.
  * @param groups From `@groups?query=`.
  * @returns Groups first, at most `CANDIDATE_LIMIT` of them, then people.
  */
 export function toCandidates(
-  users: UserListing[] | null | undefined,
-  groups: GroupListing[] | null | undefined,
+  users: Listing<UserListing>,
+  groups: Listing<GroupListing>,
 ): Candidate[] {
   return [
-    ...(groups ?? []).slice(0, CANDIDATE_LIMIT).map((group) => ({
-      id: group.id,
-      title: group.title || group.id,
-      type: 'group' as const,
-    })),
-    ...(users ?? []).map((user) => ({
+    ...listingItems(groups)
+      .slice(0, CANDIDATE_LIMIT)
+      .map((group) => ({
+        id: group.id,
+        title: group.title || group.id,
+        type: 'group' as const,
+      })),
+    ...listingItems(users).map((user) => ({
       id: user.id,
       title: user.fullname || user.username || user.id,
       type: 'user' as const,

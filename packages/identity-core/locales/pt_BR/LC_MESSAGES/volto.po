@@ -969,6 +969,11 @@ msgstr "Permanente. É como todos os tokens já emitidos são vinculados, portan
 msgid "client-public-help"
 msgstr "Um app nativo ou de navegador, que não pode manter um segredo. Nenhum segredo é cunhado e PKCE se torna obrigatório em vez disso."
 
+#. Default: "Log out"
+#: components/CompleteProfile/CompleteProfileCard
+msgid "complete-profile-logout"
+msgstr "Sair"
+
 #. Default: "Your profile is complete."
 #: components/CompleteProfile/CompleteProfileCard
 msgid "complete-profile-nothing"

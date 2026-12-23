@@ -6,7 +6,7 @@
  * missing fields by the labels the form gives them -- and where the one link
  * on the page goes.
  */
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import React from 'react';
 import { MemoryRouter } from 'react-router-dom';
@@ -17,6 +17,13 @@ import { IntlProvider } from '../../testing';
 import CompleteProfile from './CompleteProfile';
 import { COMPLETE_PROFILE_PATH } from '../../config/paths';
 import { GET_MY_PROFILE } from '../../constants/ActionTypes';
+
+// Volto's toolbar reads slices of the store this page does not own; a stub
+// that says where it was put is all these tests need of it, for the reason
+// `Identities.test.tsx` gives. `vi.mock` is hoisted above the imports.
+vi.mock('@plone/volto/components/manage/Toolbar/Toolbar', () => ({
+  default: () => <span data-testid="toolbar" />,
+}));
 
 const IDLE = { loading: false, loaded: false, error: null, data: null };
 const LOADED = { loading: false, loaded: true, error: null };
@@ -53,6 +60,30 @@ function mount(state: any) {
 }
 
 describe('CompleteProfile', () => {
+  // The page portals its toolbar into Volto's `#toolbar`, which only the app
+  // shell renders.
+  beforeEach(() => {
+    const toolbar = document.createElement('div');
+    toolbar.id = 'toolbar';
+    document.body.appendChild(toolbar);
+  });
+
+  afterEach(() => {
+    document.getElementById('toolbar')?.remove();
+  });
+
+  it("gives a held user Volto's toolbar, the way to log out", () => {
+    // Held here on every route, the toolbar's personal tools are the only
+    // way out that does not go through the profile form.
+    mount({ myProfile: { ...LOADED, data: HELD } });
+
+    expect(
+      document
+        .getElementById('toolbar')
+        ?.querySelector('[data-testid=toolbar]'),
+    ).not.toBeNull();
+  });
+
   it('asks for the profile when nobody has', () => {
     const dispatched = mount({ myProfile: IDLE });
 

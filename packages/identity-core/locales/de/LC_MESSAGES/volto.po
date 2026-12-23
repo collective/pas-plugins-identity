@@ -964,6 +964,11 @@ msgstr "Dauerhaft. Es ist das, an das bereits jedes ausgegebene Token gebunden i
 msgid "client-public-help"
 msgstr "Eine native oder Browser-App, die kein Geheimnis bewahren kann. Kein Geheimnis wird geprägt und PKCE wird stattdessen erforderlich."
 
+#. Default: "Log out"
+#: components/CompleteProfile/CompleteProfileCard
+msgid "complete-profile-logout"
+msgstr "Abmelden"
+
 #. Default: "Your profile is complete."
 #: components/CompleteProfile/CompleteProfileCard
 msgid "complete-profile-nothing"

@@ -187,6 +187,7 @@
     "box_forgot_password_option": "Passwort vergessen?",
     "client-id-help": "Dauerhaft. Es ist das, an das bereits jedes ausgegebene Token gebunden ist, daher kann es danach nicht geändert werden.",
     "client-public-help": "Eine native oder Browser-App, die kein Geheimnis bewahren kann. Kein Geheimnis wird geprägt und PKCE wird stattdessen erforderlich.",
+    "complete-profile-logout": "Abmelden",
     "complete-profile-nothing": "Ihr Profil ist vollständig.",
     "confirm-email-continue": "Fortfahren",
     "confirm-email-description": "Sie haben mehr als eine verifizierte E-Mail-Adresse. Wählen Sie diejenige aus, die diese Website für Sie verwenden soll.",
