@@ -86,7 +86,7 @@ test.describe('Signing in through Dex', () => {
 
     // Told what is missing, with the way to the form.
     await expect(page).toHaveURL(/\/identity\/complete-profile$/);
-    await expect(page.getByRole('status')).toContainText(/location/i);
+    await expect(page.locator('#main').getByRole('status')).toContainText(/location/i);
 
     await page.goto('/');
     await expect(page).toHaveURL(/\/identity\/complete-profile$/);

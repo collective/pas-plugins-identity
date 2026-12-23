@@ -30,6 +30,12 @@ test.describe("Aurora's profile gate", () => {
     await expect(
       page.getByRole('link', { name: 'Edit your profile' }),
     ).toHaveAttribute('href', /^\/@@edit\//);
+    // Held on every page, they can still leave, as Volto's toolbar lets them
+    // on its own page.
+    await expect(page.getByRole('link', { name: 'Log out' })).toHaveAttribute(
+      'href',
+      '/logout',
+    );
 
     // Wherever they go, they are held, and the gate remembers where.
     await page.goto('/search');

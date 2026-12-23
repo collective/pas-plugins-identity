@@ -78,8 +78,8 @@ test.describe('A magic link', () => {
     await page.goto(link);
     // Signed in, and held until the new Profile has a name.
     await expect(
-      page.getByRole('heading', { name: 'Complete your profile' }),
-    ).toBeVisible();
+      page.locator('.identity-login-card .title'),
+    ).toHaveText('Complete your profile');
     await expect(page).toHaveURL(/\/identity\/complete-profile$/);
 
     await context.clearCookies();
