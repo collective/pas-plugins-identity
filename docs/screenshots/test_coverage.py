@@ -1,14 +1,12 @@
 """Report which screenshots still have no script, and check the cycle closes.
 
-Two checks, and only one of them runs today.
-
 :func:`test_report` never opens a browser. It prints what is still missing, so
 ``make screenshots-coverage`` answers "what is left" without starting anything.
 
 :func:`test_every_screenshot_has_a_script` is the one that closes the cycle: a
 screenshot referenced in the Markdown with nothing to capture it is a
-placeholder that will ship. It is skipped while coverage is being built up, and
-the skip comes off once the scripts cover every referenced screen.
+placeholder that will ship. The scripts cover every referenced screen, so a
+page that references a new one fails here until a script captures it.
 """
 
 from .discovery import pending
@@ -32,10 +30,6 @@ def test_report() -> None:
         print("Nothing pending.")
 
 
-@pytest.mark.skip(
-    reason="Coverage is still being built up. Remove this skip once the scripts "
-    "cover every screenshot the Markdown references."
-)
 def test_every_screenshot_has_a_script() -> None:
     """Every referenced screenshot must have been captured for real."""
     missing = pending()

@@ -47,24 +47,40 @@ Storybook is built from this repository and published beside these pages.
 
 <!-- source: packages/volto-identity/src/config/routes.ts -->
 
-| Path | Constant | Component | Layer |
-|---|---|---|---|
-| `/login`, `/**/login` |—| `Login` | core |
-| `/login-identity` | `CALLBACK_PATH` | `Callback` | core |
-| `/first-login` | `FIRST_LOGIN_PATH` | `FirstLogin` | core |
-| `/confirm-email` | `CONFIRM_EMAIL_PATH` | `ConfirmEmail` | core |
-| `/login-handoff` | `HANDOFF_PATH` | `Handoff` | core |
-| `/fallback_login` | `FALLBACK_LOGIN_PATH` | Volto's own `Login` | core |
-| `/identities` | `IDENTITIES_PATH` | `Identities` | core |
-| `/controlpanel/identity-providers` | `CONTROLPANEL_PATH` | `ProvidersControlPanel` | core |
-| `/controlpanel/identity-providers/settings` | `PROVIDERS_SETTINGS_PATH` | `ProvidersControlPanel` | core |
-| `/controlpanel/identity-providers/add` | `PROVIDER_ADD_PATH` | `ProvidersControlPanel` | core |
-| `/controlpanel/identity-providers/:providerId/edit` | `PROVIDER_EDIT_PATH` | `ProvidersControlPanel` | core |
-| `/controlpanel/users/:userid/account` | `USER_ACCOUNT_PATH` | `UserAccount` | core |
-| `/**/manage-members` | `MANAGE_MEMBERS_PATH` | `ManageMembers` | core |
-| `/oauth-consent` | `CONSENT_PATH` | `Consent` | server |
-| `/applications` | `APPLICATIONS_PATH` | `Applications` | server |
-| `/controlpanel/identity-clients` | `CLIENTS_CONTROLPANEL_PATH` | `ClientsControlPanel` | server |
+Each page's path, in Volto and in Aurora, is in {doc}`pages`. The constants are
+exported from `config/paths`, and from `config/routes` as before.
+
+<!-- source: packages/volto-identity/src/config/paths.ts -->
+
+| Page | Path | Constant | Component | Layer |
+|---|---|---|---|---|
+| `login` | `/login`, `/**/login` | `LOGIN_PATH` | `Login` | core |
+| `fallbackLogin` | `/fallback_login` | `FALLBACK_LOGIN_PATH` | Volto's own `Login` | core |
+| `callback` | `/login-identity` | `CALLBACK_PATH` | `Callback` | core |
+| `signInMethods` | `/identity/sign-in-methods` | `SIGN_IN_METHODS_PATH` | `Identities` | core |
+| `confirmEmail` | `/identity/confirm-email` | `CONFIRM_EMAIL_PATH` | `ConfirmEmail` | core |
+| `completeProfile` | `/identity/complete-profile` | `COMPLETE_PROFILE_PATH` | `CompleteProfile` | core |
+| `firstLogin` | `/identity/first-login` | `FIRST_LOGIN_PATH` | `FirstLogin` | core |
+| `loginHandoff` | `/identity/login-handoff` | `HANDOFF_PATH` | `Handoff` | core |
+| `providers` | `/controlpanel/identity-providers` | `CONTROLPANEL_PATH` | `ProvidersControlPanel` | core |
+| `providersSettings` | `/controlpanel/identity-providers/settings` | `PROVIDERS_SETTINGS_PATH` | `ProvidersControlPanel` | core |
+| `providerAdd` | `/controlpanel/identity-providers/add` | `PROVIDER_ADD_PATH` | `ProvidersControlPanel` | core |
+| `providerEdit` | `/controlpanel/identity-providers/:providerId/edit` | `PROVIDER_EDIT_PATH` | `ProvidersControlPanel` | core |
+| `userAccount` | `/controlpanel/users/:userid/account` | `USER_ACCOUNT_PATH` | `UserAccount` | core |
+| `manageMembers` | `/**/manage-members` | `MANAGE_MEMBERS_PATH` | `ManageMembers` | core |
+| `oauthConsent` | `/oauth-consent` | `CONSENT_PATH` | `Consent` | server |
+| `applications` | `/identity/applications` | `APPLICATIONS_PATH` | `Applications` | server |
+| `clients` | `/controlpanel/identity-clients` | `CLIENTS_CONTROLPANEL_PATH` | `ClientsControlPanel` | server |
+
+`/identity` and everything below it is in `nonContentRoutes`, so Volto fetches
+no content for those pages.
+
+The paths the account pages had up to `1.0.0a18`—`/identities`, `/applications`,
+`/confirm-email`, `/first-login` and `/login-handoff`—redirect to their new
+paths, keeping the query string, through `LegacyRedirect`. The redirects go
+away in the first beta release.
+
+<!-- source: packages/volto-identity/src/components/LegacyRedirect/LegacyRedirect.tsx -->
 
 `/login-identity` matches the `callback_url` registry default, which is what
 makes the callback work with no configuration. See {doc}`settings`.
@@ -72,14 +88,14 @@ makes the callback work with no configuration. See {doc}`settings`.
 `/fallback_login` keeps Volto's own username-and-password form reachable whether
 or not it is shown on `/login`.
 
-`/confirm-email` is where `ProfileGate` and `/first-login` send a user whose
-profile is waiting only on an address confirmation, rather than to the edit form.
-A profile that is also missing fields goes to the edit form first. See
-{doc}`profiles-and-groups`.
+`ProfileGate` holds a user whose profile is incomplete. It sends them to
+`/identity/confirm-email` when the profile waits only on an address
+confirmation, and to `/identity/complete-profile` otherwise. That page names the
+missing fields, under the labels `missing_titles` gives them, and links to the
+profile's edit form and to `/logout`. The gate keeps the user there on every
+other page, so that link is their way to sign out. See {doc}`profiles-and-groups`.
 
-`ProfileGate` says why each time it redirects, as a toast: the fields the profile
-is waiting for, under the labels `missing_titles` gives them. A redirect on its
-own tells a user only that something is wrong.
+<!-- source: packages/identity-core/src/helpers/profileGate.ts, packages/volto-identity/src/components/ProfileGate/ProfileGate.tsx, packages/volto-identity/src/components/CompleteProfile/CompleteProfile.tsx -->
 
 `/**/manage-members` is below a group's own URL, as Volto's `/sharing` is below
 an item's, and is in `nonContentRoutes` so Volto loads the group beneath it.
@@ -175,10 +191,10 @@ sign-in the provider refused does not go straight back to that provider.
 
 ## Handing the token to a local application
 
-<!-- source: packages/volto-identity/src/helpers/handoff.ts -->
+<!-- source: packages/identity-core/src/helpers/handoff.ts -->
 <!-- source: packages/volto-identity/src/components/Login/Login.tsx -->
 <!-- source: packages/volto-identity/src/components/Handoff/Handoff.tsx -->
-<!-- source: packages/volto-identity/src/components/Handoff/HandoffPanel.tsx -->
+<!-- source: packages/identity-core/src/components/Handoff/HandoffPanel.tsx -->
 
 A command-line tool on the person's own computer can ask the login page for a
 token. The contract is the one `volto-authomatic` defines, so one client works
@@ -187,7 +203,7 @@ against both add-ons.
 | Step | Value |
 |---|---|
 | The tool opens | `/login?return_url=<loopback URL>&state=<state>` |
-| After sign-in | `/login-handoff` asks the person to allow or deny it |
+| After sign-in | `/identity/login-handoff` asks the person to allow or deny it |
 | On Allow | The browser posts `token` and `state` to the loopback URL, as `application/x-www-form-urlencoded` |
 | On Deny | Nothing is sent, and the person goes to the site root |
 
@@ -206,7 +222,7 @@ A `return_url` is a loopback URL when all of these hold:
 | A loopback `return_url` without a `state`, with an empty one, or with two | Refused: the sign-in goes on, and lands on the site root |
 | Two `return_url` values | Refused, as above |
 | Any other absolute `return_url` | Not a handoff; lands on the site root |
-| Visitor already signed in | Sent to `/login-handoff` straight away |
+| Visitor already signed in | Sent to `/identity/login-handoff` straight away |
 
 The token is the browser's own session token, the one
 `plone.restapi`'s `@login-renew` accepts. With the JWT plugin's `store_tokens` on, renewing it
@@ -218,7 +234,7 @@ across a provider redirect, an emailed magic link and the profile gate. It
 never reaches the backend. Any other visit to `/login` forgets it, except
 `/login?choose=1`.
 
-`/login-handoff` is not one of the profile gate's exempt paths.
+`/identity/login-handoff` is not one of the profile gate's exempt paths.
 
 ## Expansion on content requests
 
@@ -388,8 +404,8 @@ The add-on registers no menu entry in the frontend.
 | `profile` | Profile | `/personal-information` | signed in, without a Profile |
 | `identity_profile` | Profile | The user's Profile | signed in, with a Profile |
 | `preferences` | Preferences | The preferences panel | signed in |
-| `identities` | Sign-in methods | `/identities` | signed in |
-| `applications` | Applications | `/applications` | signed in, `server` layer |
+| `identities` | Sign-in methods | `/identity/sign-in-methods` | signed in |
+| `applications` | Applications | `/identity/applications` | signed in, `server` layer |
 | `plone_setup` | Site Setup | `/controlpanel` | the user has Plone Site Setup: Overview |
 
 `profile`, `preferences` and `plone_setup` share their ids with the
@@ -407,6 +423,7 @@ Reducers and `appExtras`.
 ## Related
 
 - [Storybook](https://collective.github.io/pas-plugins-identity/storybook/)—every component, rendered
+- {doc}`pages`—every page at its path in both frontends, side by side
 - {doc}`endpoints`—the REST services these routes call
 - {doc}`stability`—what may change between alpha releases
 - {doc}`/how-to-guides/install/frontend`—installing it

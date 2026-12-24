@@ -110,7 +110,7 @@ Then map the ones that mean something here—see {doc}`/how-to-guides/accounts/m
 
 1. Open `/login`. The button is there.
 2. Sign in. You are sent to the provider and returned signed in.
-3. `/identities` lists the identity.
+3. `/identity/sign-in-methods` lists the identity.
 4. The audit log has an `authenticated` entry.
 
 If any step fails, {doc}`/how-to-guides/operate/troubleshoot` is organized by exactly these symptoms.

@@ -97,7 +97,7 @@ ids you care about—see {doc}`/how-to-guides/accounts/map-provider-groups`.
 ## Verify
 
 1. `/login` shows the button, and signing in returns you signed in.
-2. `/identities` lists the identity.
+2. `/identity/sign-in-methods` lists the identity.
 3. The audit log has an `authenticated` entry.
 4. If you configured groups, a mapped group appears in the user's membership.
 

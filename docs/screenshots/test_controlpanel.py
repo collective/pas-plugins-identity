@@ -29,7 +29,7 @@ def test_provider_form_tabs(page_as_admin, shot) -> None:
     page_as_admin.wait_for_load_state("networkidle")
 
     row = page_as_admin.locator("tr", has_text="GitHub")
-    row.get_by_label("Edit").click()
+    row.get_by_role("link", name="Edit GitHub").click()
 
     # Prove the form opened. A click that lands on nothing leaves the list on
     # screen, and the capture then shows the wrong page without failing.

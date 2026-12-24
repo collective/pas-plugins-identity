@@ -66,8 +66,8 @@ applied, the `personal_tools` actions link to Aurora's pages.
 |---|---|---|
 | `profile` | `/personal-information` | `/@@personal-information` |
 | `preferences` | `preferences` | `/@@personal-preferences` |
-| `identities` | `/identities` | `/@@identities` |
-| `applications`, `server` layer | `/applications` | `/@@applications` |
+| `identities` | `/identity/sign-in-methods` | `/@@identity/sign-in-methods` |
+| `applications`, `server` layer | `/identity/applications` | `/@@identity/applications` |
 | `plone_setup` | `/controlpanel` | `/@@controlpanel` |
 
 `identity_profile` answers Aurora's `@@personal-information` on a site without
