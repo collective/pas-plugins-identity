@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { MyProfile } from '@plone-collective/identity-core';
 
 import { COMPLETE_PROFILE_PATH, gateTarget, profileEditPath } from './gate';
-import { CONFIRM_EMAIL_PATH, CONSENT_PATH } from './paths';
+import { CONFIRM_EMAIL_PATH, CONSENT_PATH, FIRST_LOGIN_PATH } from './paths';
 
 const HELD: MyProfile = {
   '@id': 'http://localhost:3000/@my-profile',
@@ -32,10 +32,20 @@ describe('gateTarget', () => {
     expect(gateTarget(HELD, '/@@edit/profiles/alice')).toBeNull();
   });
 
-  it('never holds them on the way in or out', () => {
-    for (const path of ['/login', '/logout', '/login-identity', CONSENT_PATH]) {
-      expect(gateTarget(HELD, path)).toBeNull();
-    }
+  it.each([
+    '/login',
+    '/logout',
+    '/login-identity',
+    '/login-identity/start/github',
+    FIRST_LOGIN_PATH,
+    CONSENT_PATH,
+  ])('never holds them on the way in or out: %s', (path) => {
+    expect(gateTarget(HELD, path)).toBeNull();
+  });
+
+  it('sends them to the namespaced pages', () => {
+    expect(COMPLETE_PROFILE_PATH).toBe('/@@identity/complete-profile');
+    expect(CONFIRM_EMAIL_PATH).toBe('/@@identity/confirm-email');
   });
 
   it('asks for the address first when that is all that is missing', () => {

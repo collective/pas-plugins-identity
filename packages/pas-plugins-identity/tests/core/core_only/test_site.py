@@ -44,7 +44,7 @@ class TestTheInstall:
         self.acl_users = api.portal.get_tool("acl_users")
 
     def test_core_is_installed(self):
-        assert self.setup.getLastVersionForProfile(CORE_PROFILE) == ("1000",)
+        assert self.setup.getLastVersionForProfile(CORE_PROFILE) == ("1001",)
 
     def test_contenttypes_is_not(self):
         profile_id = f"{PACKAGE_NAME}:contenttypes"

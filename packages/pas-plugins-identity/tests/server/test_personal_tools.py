@@ -41,7 +41,7 @@ class TestApplications:
 
     def test_a_member_is_offered_it(self):
         actions = personal_tools(self.portal, "bob")
-        assert {"id": "applications", "url": "/applications"} in actions
+        assert {"id": "applications", "url": "/identity/applications"} in actions
 
     def test_it_comes_before_site_setup(self):
         ids = [action["id"] for action in personal_tools(self.portal, "boss")]

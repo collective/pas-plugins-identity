@@ -107,7 +107,7 @@ once, and returns you here signed in.
 
 ## Verify
 
-- `/identities` on this site lists the new identity, naming the provider.
+- `/identity/sign-in-methods` on this site lists the new identity, naming the provider.
 - The audit log has an `authenticated` entry for it—see {doc}`/how-to-guides/operate/read-the-audit-log`.
 - The user's profile carries the fullname, email and, if you mapped them, the
   website, description, location and portrait that came across.
@@ -118,7 +118,7 @@ once, and returns you here signed in.
   in, and this site's server fetches discovery from it. In containers those are
   often different networks and the same URL has to work in both.
 - **Consent is asked once** per user and client. To see it again, withdraw the
-  application's access from `/applications` on the other site.
+  application's access from `/identity/applications` on the other site.
 
 ## Related
 

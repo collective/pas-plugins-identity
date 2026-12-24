@@ -126,20 +126,22 @@ With the redirect on, `/login?choose=1` still shows the button, and so does `/lo
 
 ## What the add-on registers
 
-Ten routes:
+These pages, among others; {doc}`/reference/pages` lists every one:
 
 | Path | What it is |
 |---|---|
 | `/login` and `/**/login` | The provider list, replacing Volto's login |
 | `/login-identity` | The callback providers redirect back to |
-| `/first-login` | The gate a new account passes through once |
 | `/fallback_login` | Volto's own login form, kept reachable |
-| `/identities` | Manage your own sign-in methods |
+| `/identity/sign-in-methods` | Manage your own sign-in methods |
+| `/identity/first-login` | The gate a new account passes through once |
+| `/identity/complete-profile` | Where the profile gate holds a user whose profile is missing fields |
 | `/oauth-consent` | The consent screen, `server` layer |
-| `/applications` | Applications using your data, `server` layer |
+| `/identity/applications` | Applications using your data, `server` layer |
 | `/controlpanel/identity-providers` | The provider control panel |
 | `/controlpanel/identity-clients` | The client control panel, `server` layer |
 | `/controlpanel/users/:userid/account` | One user's sign-in methods, for administrators |
+| `/**/manage-members` | A group's members, below the group |
 
 It also registers views for the `UserProfile` and `UserGroup` content types, a `provider_icon` widget, reducers, and a menu entry.
 

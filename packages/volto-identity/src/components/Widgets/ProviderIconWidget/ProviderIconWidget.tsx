@@ -37,6 +37,12 @@ import React, { useState } from 'react';
 import { defineMessages, useIntl } from 'react-intl';
 import { FileTrigger } from 'react-aria-components';
 import { Button } from '@plone/components';
+import {
+  ICON_ACCEPTED as ACCEPTED,
+  ICON_ENVELOPE as ENVELOPE,
+  envelopeOf,
+  iconSource,
+} from '@plone-collective/identity-core';
 
 import FormFieldWrapper from '@plone/volto/components/manage/Widgets/FormFieldWrapper';
 
@@ -65,64 +71,6 @@ const messages = defineMessages({
     defaultMessage: 'The chosen icon, shown as it was uploaded until saved',
   },
 });
-
-/** What the envelope looks like, and how its two halves are named. */
-const ENVELOPE = /^filenameb64:([^;]*);datab64:(.*)$/;
-
-/** The file types the picker offers. */
-const ACCEPTED = ['image/svg+xml', '.svg'];
-
-/**
- * Read the SVG source out of a stored value.
- *
- * @param value The field value, either an envelope or empty.
- * @returns The source, or an empty string when there is nothing to draw.
- */
-export function iconSource(value: unknown): string {
-  const match = ENVELOPE.exec(String(value ?? ''));
-  if (!match) {
-    return '';
-  }
-  try {
-    // `atob` gives one byte per character, which is not the same as UTF-8
-    // text: an icon carrying a non-ASCII character in a title would come back
-    // mojibake without this step.
-    const bytes = Uint8Array.from(atob(match[2]), (c) => c.charCodeAt(0));
-    return new TextDecoder().decode(bytes);
-  } catch {
-    // A value that is not decodable is not a crash: the field shows empty and
-    // the operator uploads again.
-    return '';
-  }
-}
-
-/**
- * Encode text as the base64 of its UTF-8 bytes.
- *
- * @param text Any text, a file name included.
- * @returns The base64, which `atob` and Python's `b64decode` both read back
- *   as those bytes.
- */
-export function base64Utf8(text: string): string {
-  const bytes = new TextEncoder().encode(text);
-  let binary = '';
-  bytes.forEach((byte) => {
-    binary += String.fromCharCode(byte);
-  });
-  return btoa(binary);
-}
-
-/**
- * Wrap a file read as a data URL in the envelope the field stores.
- *
- * @param name The file's name.
- * @param dataUrl What `FileReader.readAsDataURL` gave.
- * @returns The envelope, or null when the data URL is not base64.
- */
-export function envelopeOf(name: string, dataUrl: string): string | null {
-  const parsed = /^data:[^,]*;base64,(.*)$/.exec(dataUrl);
-  return parsed ? `filenameb64:${base64Utf8(name)};datab64:${parsed[1]}` : null;
-}
 
 interface ProviderIconWidgetProps {
   id: string;

@@ -6,6 +6,7 @@ site carries no marker.
 """
 
 from . import PROFILE
+from .test_registration import LATEST
 from pas.plugins.identity import PACKAGE_NAME
 from pas.plugins.identity.core.interfaces import IUsersAsContent
 from pas.plugins.identity.core.pas import EXTRACTOR
@@ -19,6 +20,10 @@ import pytest
 
 
 LAYERS = (f"{PACKAGE_NAME}:core", f"{PACKAGE_NAME}:contenttypes")
+
+#: Where the chain leaves each: the split records both at 1000, and
+#: ``default`` 1015 then runs ``core``'s 1001.
+AFTER_THE_CHAIN = [("1001",), ("1000",)]
 
 
 @pytest.fixture
@@ -44,10 +49,24 @@ class TestTheLayersAreRecorded:
         api.portal.set_registry_record("pas.plugins.identity.audit_max_days", 7)
         upgrade_from("1013")
 
-    @pytest.mark.parametrize("profile_id", LAYERS)
-    def test_the_profile_is_installed(self, profile_id: str):
-        """At its own version, read from its own metadata."""
-        assert self.setup.getLastVersionForProfile(profile_id) == ("1000",)
+    def test_the_profiles_are_installed(self):
+        """At the split's version, then moved on by the steps after it."""
+        assert [
+            self.setup.getLastVersionForProfile(p) for p in LAYERS
+        ] == AFTER_THE_CHAIN
+
+    def test_the_split_records_the_version_it_shipped(self, setup_tool):
+        """Not today's: that would mark ``core``'s later steps done without
+        running them."""
+        for profile_id in LAYERS:
+            setup_tool.unsetLastVersionForProfile(profile_id)
+
+        record_layer_profiles(setup_tool)
+
+        assert [setup_tool.getLastVersionForProfile(p) for p in LAYERS] == [
+            ("1000",),
+            ("1000",),
+        ]
 
     def test_the_site_is_marked(self):
         assert IUsersAsContent.providedBy(self.portal)
@@ -93,13 +112,20 @@ class TestFromEveryPublishedVersion:
     def test_the_site_lands_on_the_split(
         self, version, before_the_split, setup_tool, upgrade_from
     ):
+        # Where every site before the split has Sign-in methods. The steps
+        # after the split move it, which only happens if the split recorded
+        # ``core`` at the version it shipped rather than today's.
+        tools = api.portal.get_tool("portal_actions")["personal_tools"]
+        tools["identities"]._setPropValue("url_expr", "string:/identities")
+
         upgrade_from(version)
 
-        assert setup_tool.getLastVersionForProfile(PROFILE) == ("1014",)
-        assert [setup_tool.getLastVersionForProfile(p) for p in LAYERS] == [
-            ("1000",),
-            ("1000",),
-        ]
+        assert tools["identities"].url_expr == "string:/identity/sign-in-methods"
+
+        assert setup_tool.getLastVersionForProfile(PROFILE) == (LATEST,)
+        assert [
+            setup_tool.getLastVersionForProfile(p) for p in LAYERS
+        ] == AFTER_THE_CHAIN
         assert IUsersAsContent.providedBy(before_the_split)
 
 
@@ -125,10 +151,9 @@ class TestAfterTheUpgrade:
     def test_running_the_step_again_changes_nothing(self):
         record_layer_profiles(self.setup)
 
-        assert [self.setup.getLastVersionForProfile(p) for p in LAYERS] == [
-            ("1000",),
-            ("1000",),
-        ]
+        assert [
+            self.setup.getLastVersionForProfile(p) for p in LAYERS
+        ] == AFTER_THE_CHAIN
         assert IUsersAsContent.providedBy(self.portal)
 
     def test_a_returning_user_is_still_a_profile(self, make_profile):

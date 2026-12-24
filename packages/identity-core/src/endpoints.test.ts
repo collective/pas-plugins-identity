@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { endpoints } from './endpoints';
+import { CLIENTS_CONFIGLET, PROVIDERS_CONFIGLET, endpoints } from './endpoints';
 
 describe('endpoints', () => {
   it.each([
@@ -54,6 +54,14 @@ describe('endpoints', () => {
     [
       endpoints.providerTest('github'),
       '/@identity-providers/github/test-connection',
+    ],
+    [
+      endpoints.controlpanel(PROVIDERS_CONFIGLET),
+      '/@controlpanels/identity-providers',
+    ],
+    [
+      endpoints.controlpanel(CLIENTS_CONFIGLET),
+      '/@controlpanels/identity-clients',
     ],
   ])('builds %s', (built, expected) => {
     expect(built).toBe(expected);

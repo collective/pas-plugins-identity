@@ -81,7 +81,7 @@ the accounts yourself. See {doc}`/how-to-guides/accounts/control-account-creatio
 
 1. `/login` shows the Google button.
 2. Signing in returns you signed in.
-3. `/identities` lists the identity; the subject is Google's `sub`.
+3. `/identity/sign-in-methods` lists the identity; the subject is Google's `sub`.
 4. The audit log has an `authenticated` entry.
 
 ## Known quirks

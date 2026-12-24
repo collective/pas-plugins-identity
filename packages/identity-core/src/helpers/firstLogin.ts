@@ -7,7 +7,8 @@
  * @module helpers/firstLogin
  */
 
-import { holdTarget, rememberReturn } from './profileGate';
+import { holdTarget, isHeld, rememberReturn } from './profileGate';
+import type { PagePaths } from './pages';
 
 import type { MyProfile } from '../types';
 
@@ -49,24 +50,23 @@ export function toAppPath(url: string, apiPath = ''): string {
  * means "carry on where you were going". Diverting on anything else would
  * trap a user with a deliberately sparse profile in a loop they cannot leave.
  *
- * They land on the **edit form** rather than on the profile. The profile is
- * missing something the site requires, and a read-only page showing them that
- * asks for an extra click to reach the only thing they can do about it.
+ * They land on the `completeProfile` page, which names what is missing and
+ * links to the edit form: the page the profile gate sends them to as well.
  *
  * A profile held only for an address confirmation lands them on the page
  * that asks for it instead, because the edit form has no way to give one.
  *
  * @param profile The `@my-profile` answer, or null before it has loaded.
  * @param fallback Where the user was heading.
- * @param apiPath The backend's base URL, when it differs from the frontend's.
+ * @param paths The frontend's pages.
  * @returns The path to navigate to.
  */
 export function afterLogin(
   profile: MyProfile | null | undefined,
   fallback: string,
-  apiPath = '',
+  paths: Pick<PagePaths, 'confirmEmail' | 'completeProfile'>,
 ): string {
-  if (!profile?.profile || profile.review_state !== 'incomplete') {
+  if (!isHeld(profile)) {
     return fallback;
   }
   // Where they were heading is not thrown away, it is parked. `ProfileGate`
@@ -75,5 +75,5 @@ export function afterLogin(
   // In the demo that dead end was a user stranded on the identity provider,
   // mid-way through signing in to a different site.
   rememberReturn(fallback);
-  return holdTarget(profile, apiPath);
+  return holdTarget(profile!, paths);
 }

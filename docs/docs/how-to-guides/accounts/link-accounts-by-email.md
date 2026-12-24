@@ -80,7 +80,7 @@ Sign in with the new provider, using an address that already belongs to an
 account here.
 
 - You land on the **existing** account, not a new one.
-- `/identities` for that account lists both sign-in methods.
+- `/identity/sign-in-methods` for that account lists both sign-in methods.
 - The audit log has an `identity-linked` entry, and an `email-verified` one.
 
 If a second account was created instead, one of the three switches is off, or the

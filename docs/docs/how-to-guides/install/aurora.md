@@ -81,8 +81,8 @@ in Aurora's documentation.
 ## Apply the backend's `aurora` profile
 
 The backend's user menu links into the frontend, and the two frontends keep
-the account pages at different paths: Volto at `/identities`, Aurora at
-`/@@identities`, beside the CMS UI's `@@personal-information`. The links are
+the account pages at different paths: Volto under `/identity`, Aurora under
+`/@@identity`, beside the CMS UI's `@@personal-information`. The links are
 Volto's unless the site applies the `pas.plugins.identity:aurora` profile.
 
 Name it in your policy package's `metadata.xml`, after the add-on:

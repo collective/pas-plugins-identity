@@ -21,6 +21,7 @@ import { defineMessages, useIntl } from 'react-intl';
 import { useHistory, useLocation } from 'react-router-dom';
 
 import VoltoPagination from '@plone/volto/components/theme/Pagination/Pagination';
+import { memberPageOf, PAGE_PARAMETER } from '@plone-collective/identity-core';
 
 import { MEMBERS_PAGE_SIZE } from '../../../actions';
 
@@ -45,8 +46,8 @@ const Pagination = VoltoPagination as unknown as React.ComponentType<{
   ) => void;
 }>;
 
-/** The query-string parameter the page is kept in. */
-export const PAGE_PARAMETER = 'page';
+/** The query-string parameter the page is kept in: `identity-core`'s. */
+export { PAGE_PARAMETER };
 
 const messages = defineMessages({
   pages: { id: 'group-view-pages', defaultMessage: 'Pages of members' },
@@ -60,11 +61,7 @@ const messages = defineMessages({
  */
 export function useMemberPage(): number {
   const { search } = useLocation();
-  const page = parseInt(
-    new URLSearchParams(search).get(PAGE_PARAMETER) ?? '',
-    10,
-  );
-  return Number.isFinite(page) && page > 1 ? page : 1;
+  return memberPageOf(search);
 }
 
 export interface MembersPaginationProps {

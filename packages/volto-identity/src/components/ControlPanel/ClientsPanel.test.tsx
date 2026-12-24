@@ -48,7 +48,7 @@ const KEYS: SigningKeyRing = {
  * The `add`, `edit` and loaded `settings` views are not rendered here: they
  * are Volto's `Form`,
  * which needs a store and a router this renderer does not provide. What they
- * put on the wire is `helpers/clientSchema`'s own test, and how they look is
+ * put on the wire is identity-core's `helpers/clientForm` test, and how they look is
  * the stories'.
  */
 function renderPanel(

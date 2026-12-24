@@ -31,7 +31,7 @@ the driver's own fieldsets:
 3. a **Mapping** tab composed in the frontend, holding the property map and the
    group map.
 
-<!-- source: packages/volto-identity/src/helpers/providerSchema.ts -->
+<!-- source: packages/identity-core/src/helpers/providerForm.ts -->
 
 | Driver | Tabs |
 |---|---|

@@ -288,3 +288,175 @@ export async function stopServingAuthorization(): Promise<void> {
   });
   await authorizationServer(false);
 }
+
+/**
+ * Ask the site something as the Manager, failing the test when it refuses.
+ *
+ * @param method The HTTP method.
+ * @param path The service path, below the site's `++api++`.
+ * @param body The JSON body, if any.
+ * @param what What is being done, for the error.
+ * @returns The answer.
+ */
+async function ask(
+  method: string,
+  path: string,
+  body: unknown,
+  what: string,
+): Promise<Response> {
+  const answer = await fetch(`${SITE}/++api++${path}`, {
+    method,
+    headers,
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  if (!answer.ok) {
+    throw new Error(`${what} failed: ${answer.status} ${await answer.text()}`);
+  }
+  return answer;
+}
+
+/** The path of an item below the site, from its `@id`. */
+function sitePath(id: string): string {
+  return new URL(id).pathname.replace(new URL(SITE).pathname, '');
+}
+
+/** A member the Manager's tests create, with a password. */
+export const MEMBER = {
+  id: 'aurora-member',
+  password: 'aurora-member-secret-181',
+  fullname: 'Aurora Member',
+  email: 'aurora-member@example.org',
+};
+
+/**
+ * Create {@link MEMBER}, removing one a stopped run left behind first.
+ *
+ * The acceptance server is not reset between tests, so a test file that
+ * creates the member removes it after itself, with `removeMember`.
+ *
+ * @returns The path of the member's Profile, below the site.
+ */
+export async function addMember(): Promise<string> {
+  await removeMember();
+  await ask(
+    'POST',
+    '/@users',
+    {
+      username: MEMBER.id,
+      email: MEMBER.email,
+      password: MEMBER.password,
+      fullname: MEMBER.fullname,
+    },
+    'Adding the member',
+  );
+  const search = await ask(
+    'GET',
+    `/@search?portal_type=UserProfile&getId=${MEMBER.id}`,
+    undefined,
+    'Finding the Profile',
+  );
+  const [profile] = ((await search.json()) as { items: { '@id': string }[] })
+    .items;
+  if (!profile) {
+    throw new Error(`No Profile was created for ${MEMBER.id}`);
+  }
+  return sitePath(profile['@id']);
+}
+
+/** Remove {@link MEMBER}, if it is there. */
+export async function removeMember(): Promise<void> {
+  await fetch(`${SITE}/++api++/@users/${MEMBER.id}`, {
+    method: 'DELETE',
+    headers,
+  });
+}
+
+/**
+ * Create a group, removing one a stopped run left behind first.
+ *
+ * Groups are content here, so the group also gets a page.
+ *
+ * @param id The group's id.
+ * @param members User ids to add to it.
+ * @returns The path of the group's page, below the site.
+ */
+export async function addGroup(
+  id: string,
+  members: string[] = [],
+): Promise<string> {
+  await removeGroup(id);
+  await ask('POST', '/@groups', { groupname: id, title: id }, `Adding ${id}`);
+  if (members.length) {
+    await ask(
+      'PATCH',
+      `/@groups/${id}`,
+      { users: Object.fromEntries(members.map((member) => [member, true])) },
+      `Adding members to ${id}`,
+    );
+  }
+  const search = await ask(
+    'GET',
+    `/@search?portal_type=UserGroup&getId=${id}`,
+    undefined,
+    `Finding the page of ${id}`,
+  );
+  const [group] = ((await search.json()) as { items: { '@id': string }[] })
+    .items;
+  if (!group) {
+    throw new Error(`No page was created for the group ${id}`);
+  }
+  return sitePath(group['@id']);
+}
+
+/**
+ * Remove a group, if it is there.
+ *
+ * @param id The group's id.
+ */
+export async function removeGroup(id: string): Promise<void> {
+  await fetch(`${SITE}/++api++/@groups/${id}`, { method: 'DELETE', headers });
+}
+
+/**
+ * Create a published page holding the given blocks, in order, removing one
+ * a stopped run left behind first.
+ *
+ * @param id The page's id, below the site root.
+ * @param blocks The blocks, each with its `@type`.
+ * @returns The page's path, below the site.
+ */
+export async function addPage(
+  id: string,
+  blocks: Record<string, unknown>[],
+): Promise<string> {
+  await removePage(id);
+  const ids = blocks.map((_, index) => `block-${index}`);
+  await ask(
+    'POST',
+    '/',
+    {
+      '@type': 'Document',
+      id,
+      title: id,
+      blocks: Object.fromEntries(ids.map((key, i) => [key, blocks[i]])),
+      blocks_layout: { items: ids },
+    },
+    `Adding the page ${id}`,
+  );
+  await ask(
+    'POST',
+    `/${id}/@workflow/publish`,
+    undefined,
+    `Publishing ${id}`,
+  );
+  return `/${id}`;
+}
+
+/**
+ * Remove a page below the site root, if it is there.
+ *
+ * @param id The page's id.
+ */
+export async function removePage(id: string): Promise<void> {
+  await fetch(`${SITE}/++api++/${id}`, { method: 'DELETE', headers });
+}

@@ -13,7 +13,7 @@
  * ```tsx
  * <Callback onToken={(token, cameFrom) => {
  *   dispatch(loginSuccess(token));
- *   history.push(`/first-login?return_url=${encodeURIComponent(cameFrom)}`);
+ *   history.push(`${FIRST_LOGIN_PATH}?return_url=${encodeURIComponent(cameFrom)}`);
  * }} />
  * ```
  *
@@ -27,10 +27,9 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useHistory, useLocation } from 'react-router-dom';
 import { defineMessages, useIntl } from 'react-intl';
 
-import config from '@plone/volto/registry';
-
 import { getMyProfile } from '../../actions';
 import { afterLogin, returnUrl } from '@plone-collective/identity-core';
+import { PATHS } from '../../config/paths';
 import LoginPanel from '../Login/LoginPanel';
 
 import './FirstLogin.scss';
@@ -40,17 +39,7 @@ const messages = defineMessages({
   working: { id: 'Signing you in', defaultMessage: 'Signing you in…' },
 });
 
-interface FirstLoginProps {
-  /**
-   * Backend base URL, stripped from the profile URL the backend reports.
-   * Defaults to Volto's `apiPath`, for the reason `ProfileGate` gives.
-   */
-  apiPath?: string;
-}
-
-const FirstLogin: React.FC<FirstLoginProps> = ({
-  apiPath = config.settings.apiPath ?? '',
-}) => {
+const FirstLogin: React.FC = () => {
   const intl = useIntl();
   const dispatch = useDispatch();
   const history = useHistory();
@@ -86,9 +75,9 @@ const FirstLogin: React.FC<FirstLoginProps> = ({
     navigated.current = true;
     const fallback = returnUrl(location.search, '/');
     history.replace(
-      profile?.error ? fallback : afterLogin(profile.data, fallback, apiPath),
+      profile?.error ? fallback : afterLogin(profile.data, fallback, PATHS),
     );
-  }, [profile, history, location.search, apiPath]);
+  }, [profile, history, location.search]);
 
   return (
     // The same card the callback and the login page are: this is the last

@@ -4,7 +4,7 @@
  *
  * Every way in ends here when a handoff is pending: a provider's callback, a
  * magic link, the password form, and a visitor who arrived already signed
- * in. See `helpers/handoff` for the contract.
+ * in. See `identity-core`'s `helpers/handoff` for the contract.
  *
  * The request and the token are taken once, when the page first has both,
  * and the page renders from that copy. Allow clears the pending request
@@ -20,30 +20,20 @@ import { useHistory } from 'react-router-dom';
 
 import {
   clearHandoff,
+  HandoffPanel,
+  nameFromToken,
   pendingHandoff,
+  restartUrl,
   type HandoffRequest,
-} from '../../helpers/handoff';
-import { nameFromToken } from '@plone-collective/identity-core';
-import HandoffPanel from './HandoffPanel';
+} from '@plone-collective/identity-core';
+import VoltoIdentityUI from '../IdentityUI/VoltoIdentityUI';
 
 interface Snapshot {
   request: HandoffRequest;
   token: string;
 }
 
-/**
- * The login page URL that starts a handoff again.
- *
- * @param request The pending request.
- * @returns A site-relative URL.
- */
-export function restartUrl(request: HandoffRequest): string {
-  const params = new URLSearchParams({
-    return_url: request.returnUrl,
-    state: request.state,
-  });
-  return `/login?${params.toString()}`;
-}
+export { restartUrl };
 
 const Handoff: React.FC = () => {
   const { push, replace } = useHistory();
@@ -88,14 +78,16 @@ const Handoff: React.FC = () => {
   }
 
   return (
-    <HandoffPanel
-      request={snapshot.request}
-      token={snapshot.token}
-      user={nameFromToken(snapshot.token)}
-      site={typeof window === 'undefined' ? '' : window.location.host}
-      onAllow={onAllow}
-      onDeny={onDeny}
-    />
+    <VoltoIdentityUI>
+      <HandoffPanel
+        request={snapshot.request}
+        token={snapshot.token}
+        user={nameFromToken(snapshot.token)}
+        site={typeof window === 'undefined' ? '' : window.location.host}
+        onAllow={onAllow}
+        onDeny={onDeny}
+      />
+    </VoltoIdentityUI>
   );
 };
 

@@ -21,7 +21,7 @@
       <property name="description"
                 i18n:translate=""
       />
-      <property name="url_expr">string:/applications</property>
+      <property name="url_expr">string:/identity/applications</property>
       <property name="link_target" />
       <property name="icon_expr">string:plug</property>
       <property name="available_expr">python:member is not None</property>

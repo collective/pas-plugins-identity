@@ -18,10 +18,19 @@ import {
   signIn,
 } from '../backend';
 import { expect, test } from '../fixtures';
+import {
+  IDENTITY_PAGES,
+  type IdentityPage,
+} from '../../../packages/identity-core/src/helpers/pages';
 
 interface Route {
   /** What the route is, for the test's title. */
   name: string;
+  /**
+   * The page of `identity-core`'s table the route draws; none for the two
+   * content views, which are not pages.
+   */
+  page?: IdentityPage;
   /** The path, below the site. */
   path: string;
   /** Who opens it: the Manager, the member, or nobody. */
@@ -40,44 +49,91 @@ test.beforeEach(async () => {
 /** The routes, built once the site has a Profile and a group to point at. */
 function routes(): Route[] {
   return [
-    { name: 'the login page', path: '/login', as: 'anonymous' },
-    { name: 'the fallback login', path: '/fallback_login', as: 'anonymous' },
-    { name: 'a sign-in methods page', path: '/identities', as: 'member' },
-    { name: 'the applications page', path: '/applications', as: 'member' },
+    { name: 'the login page', page: 'login', path: '/login', as: 'anonymous' },
+    { name: 'the fallback login', page: 'fallbackLogin', path: '/fallback_login', as: 'anonymous' },
     {
-      name: 'the providers control panel',
+      name: 'a sign-in methods page', page: 'signInMethods',
+      path: '/identity/sign-in-methods',
+      as: 'member',
+    },
+    {
+      name: 'the applications page', page: 'applications',
+      path: '/identity/applications',
+      as: 'member',
+    },
+    {
+      name: 'the providers control panel', page: 'providers',
       path: '/controlpanel/identity-providers',
       as: 'manager',
     },
     {
-      name: 'the providers settings',
+      name: 'the providers settings', page: 'providersSettings',
       path: '/controlpanel/identity-providers/settings',
       as: 'manager',
     },
     {
-      name: 'the add-provider form',
+      name: 'the add-provider form', page: 'providerAdd',
       path: '/controlpanel/identity-providers/add',
       as: 'manager',
     },
     {
-      name: 'a provider edit form',
+      name: 'a provider edit form', page: 'providerEdit',
       path: '/controlpanel/identity-providers/acme/edit',
       as: 'manager',
     },
     {
-      name: 'the OAuth clients control panel',
+      name: 'the OAuth clients control panel', page: 'clients',
       path: '/controlpanel/identity-clients',
       as: 'manager',
     },
     {
-      name: "a user's account panel",
+      name: "a user's account panel", page: 'userAccount',
       path: `/controlpanel/users/${MEMBER.id}/account`,
       as: 'manager',
+    },
+    {
+      name: 'a provider callback that was refused',
+      page: 'callback',
+      path: '/login-identity?error=access_denied',
+      as: 'anonymous',
+    },
+    {
+      name: 'the email confirmation, without a link',
+      page: 'confirmEmail',
+      path: '/identity/confirm-email',
+      as: 'member',
+    },
+    {
+      name: 'the complete-profile page',
+      page: 'completeProfile',
+      path: '/identity/complete-profile',
+      as: 'member',
+    },
+    {
+      // A member with nothing missing is sent on to the site's root.
+      name: 'the first-login page',
+      page: 'firstLogin',
+      path: '/identity/first-login',
+      as: 'member',
+    },
+    {
+      // No handoff pending: the page says so.
+      name: 'the login handoff',
+      page: 'loginHandoff',
+      path: '/identity/login-handoff',
+      as: 'member',
+    },
+    {
+      // No authorization request: the page says so.
+      name: 'the OAuth consent page',
+      page: 'oauthConsent',
+      path: '/oauth-consent',
+      as: 'member',
     },
     { name: 'a Profile', path: profile, as: 'manager' },
     { name: "a group's page", path: group, as: 'manager' },
     {
-      name: "a group's member management",
+      name: "a group's member management", page: 'manageMembers',
       path: `${group}/manage-members`,
       as: 'manager',
     },
@@ -113,7 +169,7 @@ async function settled(page: Page): Promise<void> {
 
 // The table is built from paths only known once the site is seeded, so the
 // tests are generated per index and read their route inside the test.
-const COUNT = 13;
+const COUNT = 19;
 
 for (let index = 0; index < COUNT; index += 1) {
   test(`route ${index + 1} passes an accessibility scan`, async ({
@@ -173,6 +229,11 @@ for (let index = 0; index < COUNT; index += 1) {
 
 test('the route table and COUNT agree', () => {
   expect(routes()).toHaveLength(COUNT);
+});
+
+test('the route table opens every page identity-core names', () => {
+  const opened = new Set(routes().map((route) => route.page));
+  expect(IDENTITY_PAGES.filter((page) => !opened.has(page))).toEqual([]);
 });
 
 test.describe('In Brazilian Portuguese', () => {

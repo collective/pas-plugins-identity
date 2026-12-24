@@ -1,10 +1,9 @@
 /**
  * Why a signed-in user is being held, and the way to finish.
  *
- * The profile gate holds a user whose profile is missing required fields.
- * The Volto add-on sends them straight to the edit form and says why in a
- * toast. A frontend with no toast to say it in sends them here first: this
- * names what is missing and links to the form.
+ * The profile gate holds a user whose profile is missing required fields,
+ * and both frontends send them here first, to their `completeProfile` page:
+ * this names what is missing and links to the form.
  * @module components/CompleteProfile/CompleteProfileCard
  */
 import React from 'react';
@@ -31,6 +30,7 @@ const messages = defineMessages({
     defaultMessage: 'Please fill in {fields} before you can continue.',
   },
   edit: { id: 'Edit your profile', defaultMessage: 'Edit your profile' },
+  logout: { id: 'complete-profile-logout', defaultMessage: 'Log out' },
   nothing: {
     id: 'complete-profile-nothing',
     defaultMessage: 'Your profile is complete.',
@@ -52,6 +52,14 @@ export interface CompleteProfileCardProps {
   editHref: string | null;
   /** Where to go once the profile is complete. */
   continueHref?: string;
+  /**
+   * Where logging out is, offered while the profile is held.
+   *
+   * The gate holds the user on every page, so a frontend that gives this
+   * page no other way to log out passes one: Aurora's CMS UI frame has no
+   * personal tools here. Volto's toolbar has them, so Volto passes none.
+   */
+  logoutHref?: string;
 }
 
 const CompleteProfileCard: React.FC<CompleteProfileCardProps> = ({
@@ -59,6 +67,7 @@ const CompleteProfileCard: React.FC<CompleteProfileCardProps> = ({
   held,
   editHref,
   continueHref = '/',
+  logoutHref,
 }) => {
   const { t, Link } = useIdentityUI();
 
@@ -79,6 +88,11 @@ const CompleteProfileCard: React.FC<CompleteProfileCardProps> = ({
               >
                 {t(messages.edit)}
               </Link>
+            </p>
+          ) : null}
+          {logoutHref ? (
+            <p>
+              <Link href={logoutHref}>{t(messages.logout)}</Link>
             </p>
           ) : null}
         </div>

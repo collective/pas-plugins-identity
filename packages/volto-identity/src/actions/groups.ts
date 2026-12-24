@@ -15,10 +15,10 @@ import {
   SEARCH_GROUP_MEMBERS,
   UNNEST_GROUP,
 } from '../constants/ActionTypes';
-import { endpoints } from '@plone-collective/identity-core';
+import { endpoints, MEMBERS_PAGE_SIZE } from '@plone-collective/identity-core';
 
 /** How many members a page of a group's membership shows. */
-export const MEMBERS_PAGE_SIZE = 10;
+export { MEMBERS_PAGE_SIZE };
 
 interface MembersRequestOptions {
   /** Case-insensitive substring, matched against name and login. */

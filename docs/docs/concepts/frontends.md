@@ -17,16 +17,15 @@ A site runs one of them.
 The sign-in it offers is the same either way, because the package ships one add-on for each, built on a shared core.
 
 `@plone-collective/identity-core`
-:   What both frontends share: the REST payload types, a table of every REST path, the helpers that need no framework, the login components, and the card a provider's redirect lands on.
+:   What both frontends share: the REST payload types, a table of every REST path, the table of every page, the helpers that need no framework, and the components both add-ons render, from the login form to a user's account panel.
 
 `@plone-collective/volto-identity`
 :   The Volto add-on.
-    Everything this package's frontend does: sign-in, the identities page, the profile, consent, and the control panels.
 
 `@plone-collective/aurora-identity`
 :   The Plone Aurora add-on.
-    Sign-in: the login page, starting a sign-in with a provider, and finishing it.
-    For a signed-in user, the sign-in methods page, `/identities` in Volto and `/@@identities` in Aurora, and its entry among the header's tools, the email confirmation page, the profile gate, the applications page, and the consent screen of an authorization server.
+
+Both add-ons do the same things: sign-in, the account pages a signed-in user visits, the profile gate, the consent screen of an authorization server, the control panels, the sign-in block, and the views of a Profile and a group.
 
 <!-- packages/identity-core/src/index.ts, packages/aurora-identity/index.ts -->
 
@@ -132,7 +131,8 @@ A login page visited with `?choose` shows the options, whatever the second setti
 The add-on's other pages are a user's account pages, like `@plone/cmsui`'s own `@@personal-preferences`, so they are added under `@plone/cmsui`'s layout, beside its personal pages.
 That layout loads Quanta's stylesheet, which the pages need: Aurora's `IdentityUIProvider` lends the core Quanta's text field and tabs, and they are styled with Tailwind classes that only that stylesheet defines.
 A page registered at the top of Aurora's route tree would render without it.
-They follow that layout's convention too, at `@@` paths: `/@@identities`, `/@@applications`.
+They follow that layout's convention too, at `@@` paths, under one prefix: `/@@identity/sign-in-methods`, `/@@identity/applications`.
+Volto's are under `/identity`, without the `@@`, because Volto loads any path with an `@@` segment from the backend.
 The backend's user menu points at Volto's paths unless the site applies its `aurora` profile, which switches every entry to Aurora's.
 They are signed-in pages: a visitor without a session is sent to `/login`.
 The site's header still leads to them, from the user's tools.
@@ -147,16 +147,15 @@ The CMS UI shows its toolbar only to a user who can edit, so for everybody else 
 ## The profile gate
 
 While a signed-in user's profile is missing required fields, both add-ons hold them until it is complete, then send them on to where they were going.
-They decide it the same way, with the core's helpers, and hold the user differently:
+They decide it with the same function in the core, and send the user to the same page: complete-profile, which names the missing fields and links to the edit form.
+A profile waiting only on an address confirmation goes to the confirm-email page instead, since the edit form cannot give one.
 
-| | Volto | Aurora |
-|---|---|---|
-| Sent to | The profile's edit form | `/@@complete-profile`, which names the missing fields and links to the edit form |
-| Told why | A toast, as it redirects | On that page |
-| The profile asked for | As an expansion of the content request Volto makes anyway | With a request of its own, on every page a signed-in user opens |
+The page explains the hold rather than a message over the edit form, because Aurora's edit form belongs to `@plone/cmsui`, where the add-on cannot say anything.
+Volto used to redirect to the edit form with a toast; it sends the user to the page now, so both frontends hold a user the same way.
 
-Aurora shows no toast that every page carries, and its edit form belongs to `@plone/cmsui`, where the add-on cannot say anything, so the page is what explains the hold.
-Its content request expands a fixed list an add-on cannot add to, so the profile costs one more request.
+The two differ in how they learn the profile's state.
+Volto asks for it as an expansion of the content request it makes anyway.
+Aurora's content request expands a fixed list an add-on cannot add to, so the profile costs one more request, on every page a signed-in user opens.
 
 The gate runs on every page that has the site's header, from the header's tools.
 The add-on's own pages are in the CMS UI's frame, without that header, so it does not run there.
@@ -193,16 +192,24 @@ The consent screen is `/oauth-consent` in Volto and `/@@oauth-consent` in Aurora
 
 Every request Aurora passes on also goes through Aurora's own request handling first, which fetches the site root's content for it.
 
-## What Aurora does not have yet
+## The same pages in both
 
-The Aurora add-on covers everything a user meets: signing in, the sign-in methods page, the email confirmation page, the profile gate, the applications page and the consent screen.
-The control panels exist in the Volto add-on only.
-Neither has the first-login route: Volto offers it to sites that route to it, and nothing in either add-on does.
+A site moving from Volto to Aurora loses no page.
+Every page one add-on has, the other has too, and a test in each add-on enforces it: the core lists the pages, the blocks, the content types given a view and the widgets, and each add-on fails its tests when one of them has no registration there.
+A page differs between the two in its path, which follows each frontend's convention, and in details each frontend draws its own way, such as a toast in Volto where Aurora puts a status line on the page.
+The paths are in {doc}`/reference/pages`, with the two frontends' pages side by side; the details are in {doc}`/reference/aurora`.
+
+<!-- packages/identity-core/src/helpers/pages.ts, packages/identity-core/src/constants/registrations.ts -->
+
+The rule covers pages, not routes.
+Aurora has routes that draw nothing, because it does on its server what a Volto deployment does in the browser or at the web server: starting a sign-in, and passing the authorization server's endpoints on to the backend.
+
 The core and the Aurora add-on are published to npm with the other packages, from the first release after 1.0.0a18.
 
 ## Related
 
 - {doc}`/how-to-guides/install/frontend` and {doc}`/how-to-guides/install/aurora`—install the add-on for your frontend
+- {doc}`/reference/pages`—every page at its path in both frontends
 - {doc}`/reference/frontend` and {doc}`/reference/aurora`—what each add-on registers
 - {doc}`mental-model`
 - {doc}`layers`

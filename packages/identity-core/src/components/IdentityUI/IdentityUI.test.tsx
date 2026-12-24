@@ -7,6 +7,7 @@ import type { TabProps } from 'react-aria-components';
 
 import { IdentityUIProvider, useIdentityUI } from './IdentityUI';
 import IdentitiesList from '../Identities/IdentitiesList';
+import MemberRow from '../GroupView/MemberRow';
 import PasswordForm from '../Login/PasswordForm';
 import type { TextFieldProps } from '../TextField/TextField';
 
@@ -57,6 +58,57 @@ describe('IdentityUIProvider', () => {
     expect(
       document.querySelector('a[href="/reset-password"]')?.textContent,
     ).toBe('Forgot your password?');
+  });
+
+  it('turns a backend URL into a path by dropping its origin', () => {
+    render(
+      <ul>
+        <MemberRow
+          groupId="staff"
+          member={{
+            '@id': 'x',
+            id: 'alice',
+            fullname: 'Alice',
+            login: 'alice',
+            profile_url: 'https://backend.example/identity-profiles/alice',
+            through: ['staff'],
+            type: 'user',
+          }}
+        />
+      </ul>,
+    );
+
+    expect(document.querySelector('a')?.getAttribute('href')).toBe(
+      '/identity-profiles/alice',
+    );
+  });
+
+  it("turns it into a path the frontend's way when it lends one", () => {
+    render(
+      <IdentityUIProvider
+        toPath={(url) => url.replace('https://backend.example/api', '')}
+      >
+        <ul>
+          <MemberRow
+            groupId="staff"
+            member={{
+              '@id': 'x',
+              id: 'alice',
+              fullname: 'Alice',
+              login: 'alice',
+              profile_url:
+                'https://backend.example/api/identity-profiles/alice',
+              through: ['staff'],
+              type: 'user',
+            }}
+          />
+        </ul>
+      </IdentityUIProvider>,
+    );
+
+    expect(document.querySelector('a')?.getAttribute('href')).toBe(
+      '/identity-profiles/alice',
+    );
   });
 
   it("renders React Aria's text field when a frontend lends none", () => {

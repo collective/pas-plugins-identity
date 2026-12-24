@@ -22,7 +22,10 @@ import deleteSVG from '@plone/volto/icons/delete.svg';
 import pencilSVG from '@plone/volto/icons/pencil.svg';
 import refreshSVG from '@plone/volto/icons/refresh.svg';
 
-import { clientSchema, toFormData } from '../../helpers/clientSchema';
+import {
+  clientSchema,
+  clientToFormData as toFormData,
+} from '@plone-collective/identity-core';
 import type {
   JsonSchema,
   OAuthClient,
@@ -327,7 +330,9 @@ const ClientsPanel: React.FC<ClientsPanelProps> = ({
             ? intl.formatMessage(messages.add)
             : current?.title || current?.client_id
         }
-        schema={clientSchema(schema, adding, intl)}
+        schema={clientSchema(schema, adding, (message, values) =>
+          intl.formatMessage(message, values),
+        )}
         formData={toFormData(adding ? undefined : current)}
         requestError={error}
         onSubmit={onSubmit}

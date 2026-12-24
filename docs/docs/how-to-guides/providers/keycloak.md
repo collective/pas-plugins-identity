@@ -162,7 +162,7 @@ An unmapped Keycloak group grants nothing here and is never created. See
 ## Verify
 
 1. `/login` shows the button, and signing in returns you signed in.
-2. `/identities` lists the identity with a UUID subject.
+2. `/identity/sign-in-methods` lists the identity with a UUID subject.
 3. The new account's userid is the realm username.
 4. A mapped group appears in the user's Plone group membership.
 5. The audit log has an `authenticated` entry.

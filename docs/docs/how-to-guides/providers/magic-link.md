@@ -66,7 +66,7 @@ Following the link signs you in and burns the token.
 
 - The audit log has a `magic-link-sent` entry, then `magic-link-confirmed`.
 - Following the same link twice fails the second time.
-- `/identities` lists an identity for the address.
+- `/identity/sign-in-methods` lists an identity for the address.
 
 ## What the token guarantees
 

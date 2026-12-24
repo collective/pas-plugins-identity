@@ -16,6 +16,7 @@ import { Container } from '@plone/quanta';
 import {
   CompleteProfileCard,
   endpoints,
+  LOGOUT_PATH,
 } from '@plone-collective/identity-core';
 import type { MyProfile } from '@plone-collective/identity-core';
 
@@ -52,6 +53,9 @@ export default function CompleteProfile() {
           held={held}
           missing={missing}
           editHref={editHref}
+          // Held on every page, and the CMS UI frame shows no personal
+          // tools here: without it, the only way out is the form.
+          logoutHref={LOGOUT_PATH}
         />
       </Container>
     </AuroraIdentityUI>

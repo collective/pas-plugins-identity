@@ -12,6 +12,7 @@ import type { ReactNode } from 'react';
 import { useIntl } from 'react-intl';
 import { Link as RouterLink } from 'react-router-dom';
 import Icon from '@plone/volto/components/theme/Icon/Icon';
+import { flattenToAppURL } from '@plone/volto/helpers/Url/Url';
 import aheadSVG from '@plone/volto/icons/ahead.svg';
 import backSVG from '@plone/volto/icons/back.svg';
 import clearSVG from '@plone/volto/icons/clear.svg';
@@ -45,7 +46,8 @@ const icons = {
 };
 
 /**
- * Lend the components inside Volto's translations, router and icons.
+ * Lend the components inside Volto's translations, router and icons, and
+ * its `flattenToAppURL`, which also strips a configured API path.
  *
  * @param props The components to lend them to.
  * @returns The provider.
@@ -59,6 +61,7 @@ export default function VoltoIdentityUI({ children }: { children: ReactNode }) {
       Link={VoltoLink}
       icons={icons}
       locale={intl.locale}
+      toPath={flattenToAppURL}
     >
       {children}
     </IdentityUIProvider>

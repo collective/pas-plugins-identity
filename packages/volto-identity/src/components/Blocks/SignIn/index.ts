@@ -4,8 +4,9 @@ import userSVG from '@plone/volto/icons/user.svg';
 import SignInEdit from './Edit';
 import SignInView from './View';
 import { signInBlockSchema } from './schema';
+import { SIGN_IN_BLOCK } from '@plone-collective/identity-core';
 
-export const SIGN_IN_BLOCK = 'identitySignIn';
+export { SIGN_IN_BLOCK };
 
 const IdentitySignInBlockInfo: BlockConfigBase = {
   id: SIGN_IN_BLOCK,

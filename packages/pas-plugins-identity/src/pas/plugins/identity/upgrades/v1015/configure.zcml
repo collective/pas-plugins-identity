@@ -1,0 +1,19 @@
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    xmlns:genericsetup="http://namespaces.zope.org/genericsetup"
+    >
+  <!-- The add-ons control panel upgrades default and nothing else, and
+       default holds no files since 1014: what changed is core's, at 1001.
+       See the module docstring. -->
+  <genericsetup:upgradeSteps
+      profile="pas.plugins.identity:default"
+      source="1014"
+      destination="1015"
+      >
+    <genericsetup:upgradeStep
+        title="Upgrade the core and contenttypes profiles"
+        description="Runs the upgrade steps of the two profiles default is made of."
+        handler=".upgrade_layer_profiles"
+        />
+  </genericsetup:upgradeSteps>
+</configure>

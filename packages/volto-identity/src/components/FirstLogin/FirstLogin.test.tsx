@@ -15,10 +15,11 @@ import config from '@plone/volto/registry';
 import { IntlProvider } from '../../testing';
 
 import FirstLogin from './FirstLogin';
+import { COMPLETE_PROFILE_PATH, FIRST_LOGIN_PATH } from '../../config/paths';
 
 /** Render the route and report where the router ended up. */
-function landing(state: any): { path: string } {
-  const seen = { path: '/first-login' };
+function landing(state: any, entry = FIRST_LOGIN_PATH): { path: string } {
+  const seen = { path: entry };
   const Spy = () => {
     seen.path = useLocation().pathname;
     return null;
@@ -31,7 +32,7 @@ function landing(state: any): { path: string } {
   render(
     <Provider store={store as any}>
       <IntlProvider locale="en">
-        <MemoryRouter initialEntries={['/first-login']}>
+        <MemoryRouter initialEntries={[entry]}>
           <FirstLogin />
           <Route path="*" component={Spy} />
         </MemoryRouter>
@@ -54,7 +55,7 @@ function mount(state: any) {
   render(
     <Provider store={store as any}>
       <IntlProvider locale="en">
-        <MemoryRouter initialEntries={['/first-login']}>
+        <MemoryRouter initialEntries={[FIRST_LOGIN_PATH]}>
           <FirstLogin />
         </MemoryRouter>
       </IntlProvider>
@@ -84,9 +85,7 @@ describe('FirstLogin', () => {
     expect(document.querySelector('[role="status"]')).not.toBeNull();
   });
 
-  it("strips the backend's site path when Volto talks to it directly", () => {
-    // Without a proxy rewriting URLs, the backend reports the profile under
-    // its own site path, which the app's routes do not carry.
+  it('sends a user whose profile is incomplete to be told what is missing', () => {
     const seen = landing({
       userSession: { token: 'a-token' },
       myProfile: {
@@ -102,7 +101,23 @@ describe('FirstLogin', () => {
       },
     });
 
-    expect(config.settings.apiPath).toMatch(/\/[^/]+$/);
-    expect(seen.path).toBe('/identity-profiles/alice/edit');
+    expect(seen.path).toBe(COMPLETE_PROFILE_PATH);
+  });
+
+  it('carries on to where the sign-in was going otherwise', () => {
+    const seen = landing(
+      {
+        userSession: { token: 'a-token' },
+        myProfile: {
+          loading: false,
+          loaded: true,
+          error: null,
+          data: { '@id': '/@my-profile', userid: 'alice', profile: null },
+        },
+      },
+      `${FIRST_LOGIN_PATH}?return_url=%2Fnews`,
+    );
+
+    expect(seen.path).toBe('/news');
   });
 });

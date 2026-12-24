@@ -345,7 +345,7 @@ request through.
 | 6 | The user holds `Manager` or `Site Administrator` | A required field nobody can supply must not lock the site. |
 | 7 | The gate is switched off | `enforce_required_profile_fields`. |
 | 8 | The user has no incomplete profile | Nothing to hold them for. |
-| 9 | The profile is waiting only on an address confirmation | The edit form cannot give one. The Volto add-on asks at `/confirm-email`. |
+| 9 | The profile is waiting only on an address confirmation | The edit form cannot give one. Both frontend add-ons ask on their confirm-email page. |
 | 10 | The profile is already in the traversed path | Its edit form, its widgets, its save. Redirecting the target is a loop. |
 
 Exempt path segments:

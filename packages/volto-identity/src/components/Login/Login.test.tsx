@@ -11,10 +11,10 @@ import {
 } from '../../constants/ActionTypes';
 import {
   clearHandoff,
-  HANDOFF_PATH,
   pendingHandoff,
   storeHandoff,
-} from '../../helpers/handoff';
+} from '@plone-collective/identity-core';
+import { HANDOFF_PATH } from '../../config/paths';
 import * as redirectModule from '../../helpers/redirectToSoleProvider';
 import * as showPloneLoginModule from '../../helpers/showPloneLogin';
 

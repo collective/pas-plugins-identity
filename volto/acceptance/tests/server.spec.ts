@@ -129,7 +129,7 @@ test.describe('The consent screen', () => {
     await page.getByRole('button', { name: 'Allow' }).click();
     await backAtTheClient(page);
 
-    await page.goto('/applications');
+    await page.goto('/identity/applications');
     const row = page.getByRole('row').filter({ hasText: CLIENT.title });
     await expect(row).toBeVisible();
 

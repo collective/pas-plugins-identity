@@ -1,0 +1,22 @@
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    xmlns:genericsetup="http://namespaces.zope.org/genericsetup"
+    >
+  <!-- Sign-in methods moved under the frontends' namespace: /identity in
+       Volto, /@@identity in Aurora. The actions import step, as 1013's was,
+       because the wanted state is exactly what actions.xml declares, and it
+       merges: a property is set only where actions.xml names it. A site that
+       runs Aurora gets its URLs back from core.subscribers.personal_tools,
+       after this import as after every other. -->
+  <genericsetup:upgradeSteps
+      profile="pas.plugins.identity:core"
+      source="1000"
+      destination="1001"
+      >
+    <genericsetup:upgradeDepends
+        title="Point Sign-in methods at the frontend's identity namespace"
+        import_profile="pas.plugins.identity:core"
+        import_steps="actions"
+        />
+  </genericsetup:upgradeSteps>
+</configure>

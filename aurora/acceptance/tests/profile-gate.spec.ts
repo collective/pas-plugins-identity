@@ -23,17 +23,23 @@ test.describe("Aurora's profile gate", () => {
     await signInWithDex(page);
 
     // Held, and told why, by the label the form gives the field.
-    await expect(page).toHaveURL(/\/@@complete-profile$/);
+    await expect(page).toHaveURL(/\/@@identity\/complete-profile$/);
     await expect(page.getByRole('status')).toContainText(
       /Please fill in .+ before you can continue\./,
     );
     await expect(
       page.getByRole('link', { name: 'Edit your profile' }),
     ).toHaveAttribute('href', /^\/@@edit\//);
+    // Held on every page, they can still leave, as Volto's toolbar lets them
+    // on its own page.
+    await expect(page.getByRole('link', { name: 'Log out' })).toHaveAttribute(
+      'href',
+      '/logout',
+    );
 
     // Wherever they go, they are held, and the gate remembers where.
     await page.goto('/search');
-    await expect(page).toHaveURL(/\/@@complete-profile$/);
+    await expect(page).toHaveURL(/\/@@identity\/complete-profile$/);
 
     // Completed -- here by an administrator, where a person would use the
     // form -- the next page lets them through, on to where they were going.

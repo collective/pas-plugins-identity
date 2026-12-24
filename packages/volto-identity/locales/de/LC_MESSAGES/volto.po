@@ -44,25 +44,10 @@ msgstr "Anbieter hinzufügen"
 msgid "Add {item}"
 msgstr "Hinzufügen {item}"
 
-#. Default: "Allow"
-#: components/Handoff/HandoffPanel
-msgid "Allow"
-msgstr "Erlauben"
-
-#. Default: "Allow an application on this computer to use your account?"
-#: components/Handoff/HandoffPanel
-msgid "Allow an application on this computer to use your account?"
-msgstr "Einer Anwendung auf diesem Computer erlauben, Ihr Konto zu verwenden?"
-
 #. Default: "Allowed groups"
 #: components/ControlPanel/ClientsPanel
 msgid "Allowed groups"
 msgstr "Erlaubte Gruppen"
-
-#. Default: "An application on this computer asks to act as {user} on {site}."
-#: components/Handoff/HandoffPanel
-msgid "An application on this computer asks to act as {user} on {site}."
-msgstr "Eine Anwendung auf diesem Computer möchte als {user} auf {site} handeln."
 
 #. Default: "An export carries every client secret in the clear. Handle the file the way you would handle the secrets inside it."
 #: components/ControlPanel/ProvidersControlPanel
@@ -73,11 +58,6 @@ msgstr "Ein Export trägt alle Client-Geheimnisse im Klartext. Behandeln Sie die
 #: components/Applications/Applications
 msgid "Applications"
 msgstr "Anwendungen"
-
-#. Default: "Authenticated with"
-#: components/Welcome/WelcomeCard
-msgid "Authenticated with"
-msgstr "Authentifiziert mit"
 
 #. Default: "Authorize"
 #: components/Consent/Consent
@@ -119,24 +99,8 @@ msgstr "Änderungen gespeichert"
 msgid "Choose a file"
 msgstr "Wählen Sie eine Datei"
 
-#. Default: "Choose how you would like to sign in."
-#: components/Login/useLogin
-msgid "Choose how you would like to sign in."
-msgstr "Wählen Sie, wie Sie sich anmelden möchten."
-
-#. Default: "Claim"
-#: helpers/providerSchema
-msgid "Claim"
-msgstr "Anspruch"
-
-#. Default: "Claim path"
-#: helpers/providerSchema
-msgid "Claim path"
-msgstr "Anspruchspfad"
-
 #. Default: "Client ID"
 #: components/ControlPanel/ClientsPanel
-#: helpers/clientSchema
 msgid "Client ID"
 msgstr "Client-ID"
 
@@ -156,7 +120,7 @@ msgid "Collection"
 msgstr "Sammlung"
 
 #. Default: "Complete your profile"
-#: components/ProfileGate/ProfileGate
+#: components/CompleteProfile/CompleteProfile
 msgid "Complete your profile"
 msgstr "Vollständigen Sie Ihr Profil"
 
@@ -167,7 +131,6 @@ msgstr "Vertraulich"
 
 #. Default: "Confirm your email address"
 #: components/ConfirmEmail/ConfirmEmail
-#: components/ProfileGate/ProfileGate
 msgid "Confirm your email address"
 msgstr "Bestätigen Sie Ihre E-Mail-Adresse"
 
@@ -186,11 +149,6 @@ msgstr "Kopiert"
 msgid "Copy"
 msgstr "Kopieren"
 
-#. Default: "Default"
-#: components/Blocks/SignIn/schema
-msgid "Default"
-msgstr "Standard"
-
 #. Default: "Delete"
 #: components/ControlPanel/ConfirmModal
 #: components/ControlPanel/RenderUsers
@@ -202,16 +160,6 @@ msgstr "Löschen"
 msgid "Delete this provider?"
 msgstr "Diesen Anbieter löschen? Identitäten, die bereits damit verknüpft sind, behalten die gespeicherte ID bei und werden nicht mehr aufgelöst."
 
-#. Default: "Deny"
-#: components/Handoff/HandoffPanel
-msgid "Deny"
-msgstr "Ablehnen"
-
-#. Default: "Disabled"
-#: components/ControlPanel/UserAccountPanel
-msgid "Disabled"
-msgstr "Deaktiviert"
-
 #. Default: "Disabled. Its existing access tokens are refused as well: the audience is checked against this registry on every request."
 #: components/ControlPanel/ClientsPanel
 msgid "Disabled. Its existing access tokens are refused as well."
@@ -219,7 +167,6 @@ msgstr "Deaktiviert. Seine vorhandenen Zugriffstokens werden ebenfalls abgelehnt
 
 #. Default: "Driver"
 #: components/ControlPanel/ProvidersTable
-#: helpers/providerSchema
 msgid "Driver"
 msgstr "Treiber"
 
@@ -234,16 +181,6 @@ msgstr "Bearbeiten"
 #: components/Widgets/OrderedListTable/OrderedListTable
 msgid "Edit {item}"
 msgstr "Bearbeiten {item}"
-
-#. Default: "Editing"
-#: components/Blocks/SignIn/schema
-msgid "Editing"
-msgstr "Bearbeitung"
-
-#. Default: "Email addresses"
-#: components/ControlPanel/UserAccountPanel
-msgid "Email addresses"
-msgstr "E-Mail-Adressen"
 
 #. Default: "Enabled"
 #: components/ControlPanel/ClientsPanel
@@ -289,26 +226,6 @@ msgstr "Konzentrieren auf"
 msgid "Grants"
 msgstr "Gewährungen"
 
-#. Default: "Group"
-#: helpers/providerSchema
-msgid "Group"
-msgstr "Gruppe"
-
-#. Default: "Group map"
-#: helpers/providerSchema
-msgid "Group map"
-msgstr "Gruppenzuordnung"
-
-#. Default: "Groups in this group"
-#: components/Views/GroupsView/GroupView
-msgid "Groups in this group"
-msgstr "Gruppen in dieser Gruppe"
-
-#. Default: "Hello {fullname}!"
-#: components/Blocks/SignIn/schema
-msgid "Hello {fullname}!"
-msgstr "Hallo {fullname}!"
-
 #. Default: "I have saved it"
 #: components/ControlPanel/SecretReveal
 msgid "I have saved it"
@@ -319,35 +236,15 @@ msgstr "Ich habe es gespeichert"
 msgid "Id"
 msgstr "ID"
 
-#. Default: "Identity"
-#: helpers/providerSchema
-msgid "Identity"
-msgstr "Identität"
-
 #. Default: "Identity providers"
 #: components/ControlPanel/ProvidersControlPanel
 msgid "Identity providers"
 msgstr "Identitätsanbieter"
 
-#. Default: "Last login"
-#: components/Welcome/WelcomeCard
-msgid "Last login"
-msgstr "Letzte Anmeldung"
-
-#. Default: "Last signed in"
-#: components/ControlPanel/UserAccountPanel
-msgid "Last signed in"
-msgstr "Zuletzt angemeldet"
-
 #. Default: "Link"
 #: components/Toolbar/Toolbar
 msgid "Link"
 msgstr "Verknüpfung"
-
-#. Default: "Link to their profile"
-#: components/Blocks/SignIn/schema
-msgid "Link to their profile"
-msgstr "Verknüpfung zu ihrem Profil"
 
 #. Default: "Loading"
 #: components/ControlPanel/ProvidersControlPanel
@@ -369,15 +266,9 @@ msgstr "Schlüssel werden geladen…"
 msgid "Loading settings"
 msgstr "Einstellungen werden geladen…"
 
-#. Default: "Local group"
-#: helpers/providerSchema
-msgid "Local group"
-msgstr "Lokale Gruppe"
-
 #. Default: "Log in"
 #: components/Callback/Callback
 #: components/FirstLogin/FirstLogin
-#: components/Login/useLogin
 msgid "Log in"
 msgstr "Anmelden"
 
@@ -390,16 +281,6 @@ msgstr "Anmeldungsbildschirm"
 #: components/Toolbar/PersonalTools
 msgid "Logout"
 msgstr "Abmelden"
-
-#. Default: "Mapping"
-#: helpers/providerSchema
-msgid "Mapping"
-msgstr "Zuordnung"
-
-#. Default: "Members"
-#: components/Views/GroupsView/GroupView
-msgid "Members"
-msgstr "Mitglieder"
 
 #. Default: "Menu closed"
 #: components/Toolbar/Toolbar
@@ -457,11 +338,6 @@ msgstr "Kein Anbieter hat die ID {id}."
 msgid "No providers are configured yet."
 msgstr "Noch keine Anbieter konfiguriert."
 
-#. Default: "Not configured"
-#: components/ControlPanel/UserAccountPanel
-msgid "Not configured"
-msgstr "Nicht konfiguriert"
-
 #. Default: "OAuth clients"
 #: components/ControlPanel/ClientsControlPanel
 msgid "OAuth clients"
@@ -472,20 +348,10 @@ msgstr "OAuth-Clients"
 msgid "Older keys stay in the ring so tokens already issued keep verifying."
 msgstr "Ältere Schlüssel bleiben im Ring, damit bereits ausgegebene Tokens die Verifizierung weiterhin durchführen. Der Ring hält {size}; Das Drehen von mehr als diesem innerhalb einer Zugriffstoken-Lebensdauer invalidiert noch immer Tokens."
 
-#. Default: "Only allow it if you started the sign-in from that application yourself. It will be able to do anything you can do on this site."
-#: components/Handoff/HandoffPanel
-msgid "Only allow it if you started the sign-in from that application yourself."
-msgstr "Erlauben Sie dies nur, wenn Sie die Anmeldung selbst in dieser Anwendung gestartet haben. Sie kann dann alles tun, was Sie auf dieser Website tun können."
-
 #. Default: "Page"
 #: components/Toolbar/Toolbar
 msgid "Page"
 msgstr "Seite"
-
-#. Default: "Part of"
-#: components/Views/GroupsView/GroupView
-msgid "Part of"
-msgstr "Teil von"
 
 #. Default: "Personal Information"
 #: components/Toolbar/Toolbar
@@ -502,50 +368,10 @@ msgstr "Persönliche Voreinstellungen"
 msgid "Personal tools"
 msgstr "Persönliche Werkzeuge"
 
-#. Default: "Plain text. {username} is the name the user signs in with, and {fullname} their full name."
-#: components/Blocks/SignIn/schema
-msgid "Plain text. {username} is the name the user signs in with, and {fullname} their full name."
-msgstr "Nur Text. {username} ist der Name, mit dem sich der Benutzer anmeldet, und {fullname} sein vollständiger Name."
-
-#. Default: "Please fill in {fields} before you can continue."
-#: components/ProfileGate/ProfileGate
-msgid "Please fill in {fields} before you can continue."
-msgstr "Bitte füllen Sie {fields} aus, bevor Sie fortfahren können."
-
-#. Default: "Preferred email"
-#: components/Welcome/WelcomeCard
-msgid "Preferred email"
-msgstr "Bevorzugte E-Mail"
-
-#. Default: "Preview the sign-in options"
-#: components/Blocks/SignIn/schema
-msgid "Preview the sign-in options"
-msgstr "Vorschau der Anmeldeoptionen"
-
-#. Default: "Profile field"
-#: helpers/providerSchema
-msgid "Profile field"
-msgstr "Profilfeld"
-
-#. Default: "Property map"
-#: helpers/providerSchema
-msgid "Property map"
-msgstr "Eigenschaftszuordnung"
-
 #. Default: "Provider deleted"
 #: components/ControlPanel/ProvidersControlPanel
 msgid "Provider deleted"
 msgstr "Anbieter gelöscht"
-
-#. Default: "Provider group"
-#: helpers/providerSchema
-msgid "Provider group"
-msgstr "Anbieter-Gruppe"
-
-#. Default: "Provider id"
-#: helpers/providerSchema
-msgid "Provider id"
-msgstr "Anbieter-ID"
 
 #. Default: "Providers"
 #: components/ControlPanel/ProvidersTable
@@ -557,11 +383,6 @@ msgstr "Anbieter"
 msgid "Public (PKCE required)"
 msgstr "Öffentlich (PKCE erforderlich)"
 
-#. Default: "Public client"
-#: helpers/clientSchema
-msgid "Public client"
-msgstr "Öffentlicher Client"
-
 #. Default: "Reached {endpoint}"
 #: components/ControlPanel/ProvidersControlPanel
 msgid "Reached {endpoint}"
@@ -571,11 +392,6 @@ msgstr "Erreicht {endpoint}"
 #: components/ControlPanel/ProvidersControlPanel
 msgid "Reached {endpoint} (no key set published)"
 msgstr "Erreicht {endpoint} (kein Schlüsselsatz veröffentlicht)"
-
-#. Default: "Recent activity"
-#: components/ControlPanel/UserAccountPanel
-msgid "Recent activity"
-msgstr "Aktuelle Aktivität"
 
 #. Default: "Register a client"
 #: components/ControlPanel/ClientsControlPanel
@@ -587,11 +403,6 @@ msgstr "Registrieren Sie einen Client"
 #: components/ControlPanel/ClientsPanel
 msgid "Registered clients"
 msgstr "Registrierte Clients"
-
-#. Default: "Registration"
-#: helpers/clientSchema
-msgid "Registration"
-msgstr "Registrierung"
 
 #. Default: "Remove"
 #: components/Widgets/ProviderIconWidget/ProviderIconWidget
@@ -637,7 +448,6 @@ msgstr "Servereinstellungen"
 
 #. Default: "Settings"
 #: components/ControlPanel/ProvidersControlPanel
-#: helpers/providerSchema
 msgid "Settings"
 msgstr "Einstellungen"
 
@@ -646,18 +456,7 @@ msgstr "Einstellungen"
 msgid "Shrink toolbar"
 msgstr "Symbolleiste verkleinern"
 
-#. Default: "Sign in with your account on this site."
-#: components/Login/useLogin
-msgid "Sign in with your account on this site."
-msgstr "Melden Sie sich mit Ihrem Konto auf dieser Website an."
-
-#. Default: "Sign-in"
-#: components/Blocks/SignIn/schema
-msgid "Sign-in"
-msgstr "Anmeldung"
-
 #. Default: "Sign-in methods"
-#: components/ControlPanel/UserAccountPanel
 #: components/Identities/Identities
 msgid "Sign-in methods"
 msgstr "Anmeldemethoden"
@@ -703,11 +502,6 @@ msgstr "Die Servereinstellungen konnten nicht gelesen werden und können daher h
 msgid "The site settings could not be read"
 msgstr "Die Website-Einstellungen konnten nicht gelesen werden, daher können sie hier nicht bearbeitet werden. Die wahrscheinlichste Ursache ist ein Einstellungsfeld ohne Registrierungsdatensatz, was passiert, wenn das Add-on einen erhielt und sein Profil seitdem nicht erneut angewendet wurde."
 
-#. Default: "Their preferred email"
-#: components/Blocks/SignIn/schema
-msgid "Their preferred email"
-msgstr "Ihre bevorzugte E-Mail"
-
 #. Default: "This is the only time this secret is shown. It is stored hashed and cannot be read back; if it is lost, rotate it."
 #: components/ControlPanel/SecretReveal
 msgid "This is the only time this secret is shown."
@@ -739,36 +533,6 @@ msgstr "Registrierung aufheben"
 msgid "Unregister this client?"
 msgstr "Diesen Client nicht registrieren? Jedes bereits geprägte Token wird sofort nicht mehr akzeptiert."
 
-#. Default: "Verified"
-#: components/ControlPanel/UserAccountPanel
-msgid "Verified"
-msgstr "Verifiziert"
-
-#. Default: "Welcome"
-#: components/Welcome/WelcomeCard
-msgid "Welcome"
-msgstr "Willkommen"
-
-#. Default: "Welcome message"
-#: components/Blocks/SignIn/schema
-msgid "Welcome message"
-msgstr "Willkommensnachricht"
-
-#. Default: "What they signed in with"
-#: components/Blocks/SignIn/schema
-msgid "What they signed in with"
-msgstr "Womit sie sich anmeldeten"
-
-#. Default: "When they last signed in"
-#: components/Blocks/SignIn/schema
-msgid "When they last signed in"
-msgstr "Wann sie sich zuletzt anmeldeten"
-
-#. Default: "While editing only: show what a visitor who is not signed in sees."
-#: components/Blocks/SignIn/schema
-msgid "While editing only: show what a visitor who is not signed in sees."
-msgstr "Nur beim Bearbeiten: Zeigen Sie, was ein nicht angemeldeter Besucher sieht."
-
 #. Default: "Withdraw access"
 #: components/Applications/Applications
 msgid "Withdraw access"
@@ -785,78 +549,20 @@ msgstr "Zugriff für {client} zurückziehen? Es wird überall abgemeldet und mus
 msgid "Yes"
 msgstr "Ja"
 
-#. Default: "Your profile"
-#: components/Welcome/WelcomeCard
-msgid "Your profile"
-msgstr "Ihr Profil"
-
-#. Default: "Your profile needs a few more details before you can continue."
-#: components/ProfileGate/ProfileGate
-msgid "Your profile needs a few more details before you can continue."
-msgstr "Ihr Profil benötigt ein paar weitere Details, bevor Sie fortfahren können."
-
-#. Default: "Permanent. It is what every token already issued is bound to, so it cannot be changed afterwards."
-#: helpers/clientSchema
-msgid "client-id-help"
-msgstr "Dauerhaft. Es ist das, an das bereits jedes ausgegebene Token gebunden ist, daher kann es danach nicht geändert werden."
-
-#. Default: "A native or browser app, which cannot keep a secret. No secret is minted and PKCE becomes mandatory instead."
-#: helpers/clientSchema
-msgid "client-public-help"
-msgstr "Eine native oder Browser-App, die kein Geheimnis bewahren kann. Kein Geheimnis wird geprägt und PKCE wird stattdessen erforderlich."
-
-#. Default: "directly"
-#: components/Views/GroupsView/MembersCount
-msgid "group-view-direct-total"
-msgstr "direkt"
-
-#. Default: "through nested groups"
-#: components/Views/GroupsView/MembersCount
-msgid "group-view-inherited-total"
-msgstr "durch verschachtelte Gruppen"
-
 #. Default: "Loading members…"
 #: components/ManageMembers/ManageMembersPanel
-#: components/Views/GroupsView/GroupView
-#: components/Views/GroupsView/MemberResults
 msgid "group-view-loading"
 msgstr "Mitglieder werden geladen…"
 
-#. Default: "Manage members"
-#: components/Views/GroupsView/GroupView
-msgid "group-view-manage"
-msgstr "Mitglieder verwalten"
-
-#. Default: "{count, plural, one {member} other {members}}"
-#: components/Views/GroupsView/MembersCount
-msgid "group-view-members-total"
-msgstr "{count, plural, one {Mitglied} other {Mitglieder}}"
-
-#. Default: "Everybody in these groups is in this one as well, at any depth."
-#: components/Views/GroupsView/GroupView
-msgid "group-view-nested-help"
-msgstr "Jeder in diesen Gruppen ist auch in dieser, in beliebiger Tiefe."
-
 #. Default: "Nobody in this group matches “{query}”."
 #: components/ManageMembers/ManageMembersPanel
-#: components/Views/GroupsView/MemberResults
 msgid "group-view-no-match"
 msgstr "Niemand in dieser Gruppe passt zu „{query}“."
-
-#. Default: "Nobody is in this group yet."
-#: components/Views/GroupsView/GroupView
-msgid "group-view-no-members"
-msgstr "Bisher niemand in dieser Gruppe."
 
 #. Default: "Pages of members"
 #: components/Views/GroupsView/MembersPagination
 msgid "group-view-pages"
 msgstr "Seiten der Mitglieder"
-
-#. Default: "You can see this group but not who is in it. A membership list is visible to its own members and to somebody who manages users."
-#: components/Views/GroupsView/GroupView
-msgid "group-view-refused"
-msgstr "Sie können diese Gruppe sehen, aber nicht wer darin ist. Eine Mitgliederliste ist sichtbar für ihre eigenen Mitglieder und für jemanden, der Benutzer verwaltet."
 
 #. Default: "Search members"
 #: components/Views/GroupsView/MemberSearch
@@ -870,14 +576,8 @@ msgstr "Name oder Anmeldename"
 
 #. Default: "Searching…"
 #: components/ManageMembers/AddMembers
-#: components/Views/GroupsView/MemberResults
 msgid "group-view-searching"
 msgstr "Suche läuft…"
-
-#. Default: "through {groups}"
-#: components/Views/GroupsView/MemberRow
-msgid "group-view-through"
-msgstr "durch {groups}"
 
 #. Default: "Add members"
 #: components/ManageMembers/AddMembers
@@ -965,11 +665,6 @@ msgstr "Mitglied entfernt"
 msgid "manage-members-title"
 msgstr "Mitglieder von {group}"
 
-#. Default: "not verified"
-#: components/Welcome/WelcomeCard
-msgid "not verified"
-msgstr "nicht verifiziert"
-
 #. Default: "Remove this entry from the list? It is gone once the form is saved."
 #: components/Widgets/OrderedListTable/OrderedListTable
 msgid "ordered-list-confirm-delete"
@@ -980,11 +675,6 @@ msgstr "Diesen Eintrag aus der Liste entfernen? Es ist weg, sobald das Formular 
 msgid "ordered-list-delete-row"
 msgstr "{title} löschen"
 
-#. Default: "{value} is already on the list."
-#: components/Widgets/OrderedStringListWidget/OrderedStringListWidget
-msgid "ordered-list-duplicate"
-msgstr "{value} ist bereits in der Liste."
-
 #. Default: "Edit {title}"
 #: components/Widgets/OrderedListTable/OrderedListTable
 msgid "ordered-list-edit-row"
@@ -994,21 +684,6 @@ msgstr "{title} bearbeiten"
 #: components/Widgets/OrderedListTable/OrderedListTable
 msgid "ordered-list-empty"
 msgstr "Es wurde noch nichts hinzugefügt."
-
-#. Default: "You have more than one verified email address. Choose the one this site should use for you before you continue."
-#: components/ProfileGate/ProfileGate
-msgid "profile-gate-confirm-email"
-msgstr "Sie haben mehr als eine verifizierte E-Mail-Adresse. Wählen Sie diejenige aus, die diese Website für Sie verwenden soll, bevor Sie fortfahren."
-
-#. Default: "Unnamed user"
-#: components/Views/ProfileView
-msgid "profile-view-unnamed"
-msgstr "Unbenannter Benutzer"
-
-#. Default: "Which service this provider talks to. It decides the rest of the form, and it cannot be changed afterwards."
-#: helpers/providerSchema
-msgid "provider-driver-help"
-msgstr "Mit welchem Service dieser Anbieter spricht. Es entscheidet über den Rest des Formulars und kann danach nicht geändert werden."
 
 #. Default: "The driver's icon, used until one is uploaded."
 #: components/Widgets/ProviderIconWidget/ProviderIconWidget
@@ -1024,11 +699,6 @@ msgstr "Eine SVG-Datei. Sie wird in der Schaltfläche gezeichnet, daher werden d
 #: components/Widgets/ProviderIconWidget/ProviderIconWidget
 msgid "provider-icon-preview"
 msgstr "Das gewählte Symbol, wie hochgeladen angezeigt, bis gespeichert wird"
-
-#. Default: "Used in URLs and stored with every identity linked through this provider, so it is permanent."
-#: helpers/providerSchema
-msgid "provider-id-help"
-msgstr "In URLs verwendet und mit jeder Identität gespeichert, die über diesen Anbieter verknüpft ist, daher ist es dauerhaft."
 
 #. Default: "Delete {title}"
 #: components/ControlPanel/ProvidersTable
@@ -1059,76 +729,6 @@ msgstr "signiert"
 #: components/UserMenu/UserAvatar
 msgid "user avatar"
 msgstr "Benutzer-Avatar"
-
-#. Default: "The provider is switched off, so this identity cannot sign anybody in."
-#: components/ControlPanel/UserAccountPanel
-msgid "user-account-disabled-help"
-msgstr "Der Anbieter ist ausgeschaltet, daher kann sich über diese Identität niemand anmelden."
-
-#. Default: "That could not be read."
-#: components/ControlPanel/UserAccountPanel
-msgid "user-account-failed"
-msgstr "Das konnte nicht gelesen werden."
-
-#. Default: "The provider was removed while this identity was still stored against it. Nobody can sign in through it, and nothing was deleted."
-#: components/ControlPanel/UserAccountPanel
-msgid "user-account-gone-help"
-msgstr "Der Anbieter wurde entfernt, während diese Identität noch dagegen gespeichert war. Niemand kann sich über ihn anmelden, und nichts wurde gelöscht."
-
-#. Default: "last used {date}"
-#: components/ControlPanel/UserAccountPanel
-msgid "user-account-last-used"
-msgstr "zuletzt verwendet {date}"
-
-#. Default: "linked {date}"
-#: components/ControlPanel/UserAccountPanel
-msgid "user-account-linked"
-msgstr "verknüpft {date}"
-
-#. Default: "Loading…"
-#: components/ControlPanel/UserAccountPanel
-msgid "user-account-loading"
-msgstr "Wird geladen…"
-
-#. Default: "Not in the retained log"
-#: components/ControlPanel/UserAccountPanel
-msgid "user-account-never"
-msgstr "Nicht im Audit-Protokoll"
-
-#. Default: "Not the same as never: the authentication log is bounded, so an account dormant longer than the retention period has had its entries dropped."
-#: components/ControlPanel/UserAccountPanel
-msgid "user-account-never-help"
-msgstr "Nicht dasselbe wie nie: Das Authentifizierungs-Protokoll ist begrenzt, daher hatte ein Konto, das länger als die Aufbewahrungsdauer ruhte, seine Einträge gelöscht."
-
-#. Default: "never used"
-#: components/ControlPanel/UserAccountPanel
-msgid "user-account-never-used"
-msgstr "nie verwendet"
-
-#. Default: "This account has no profile, so it carries no addresses."
-#: components/ControlPanel/UserAccountPanel
-msgid "user-account-no-addresses"
-msgstr "Dieses Konto hat kein Profil, daher hat es keine Adressen."
-
-#. Default: "Nothing recorded."
-#: components/ControlPanel/UserAccountPanel
-msgid "user-account-no-events"
-msgstr "Nichts aufgezeichnet."
-
-#. Default: "This account signs in with a password only."
-#: components/ControlPanel/UserAccountPanel
-msgid "user-account-no-providers"
-msgstr "Dieses Konto meldet sich nur mit einem Passwort an."
-
-#. Default: "What this account is made of"
-#: components/ControlPanel/UserAccountPanel
-msgid "user-account-sections"
-msgstr "Woraus dieses Konto besteht"
-
-#. Default: "verified"
-#: components/Welcome/WelcomeCard
-msgid "verified"
-msgstr "verifiziert"
 
 #. Default: "verifying only"
 #: components/ControlPanel/ClientsPanel

@@ -42,6 +42,6 @@ def test_login_card(anonymous_page, shot) -> None:
 @pytest.mark.site(RP)
 def test_identities_page(page_as_admin, shot) -> None:
     """A person's own sign-in methods."""
-    page_as_admin.goto(f"{RP}/identities")
+    page_as_admin.goto(f"{RP}/identity/sign-in-methods")
     page_as_admin.wait_for_load_state("networkidle")
     shot.capture("identities-page")

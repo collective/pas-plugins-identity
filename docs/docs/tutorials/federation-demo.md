@@ -109,7 +109,7 @@ Consent is recorded once per user and client, and the second visit reuses it.
 
 ## Look at the identity you just created
 
-Open <http://plone.localhost/identities>.
+Open <http://plone.localhost/identity/sign-in-methods>.
 
 ```{image} /_static/screens/identities-page.png
 :alt: The sign-in methods page, listing one federated identity and the provider it came from
@@ -215,7 +215,7 @@ A client secret appears exactly once, in the response that mints it.
 
 ## Withdraw consent
 
-Open <http://plone.localhost>, and then, on the provider, visit <http://id.localhost/applications>.
+Open <http://plone.localhost>, and then, on the provider, visit <http://id.localhost/identity/applications>.
 
 The relying party is listed as an application that uses your data.
 Withdraw its access.

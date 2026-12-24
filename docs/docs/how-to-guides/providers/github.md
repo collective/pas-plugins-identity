@@ -105,7 +105,7 @@ add the accounts yourself. See {doc}`/how-to-guides/accounts/control-account-cre
 
 1. `/login` shows the GitHub button.
 2. Signing in returns you to the site, signed in.
-3. `/identities` lists the identity, and the subject is a GitHub numeric id.
+3. `/identity/sign-in-methods` lists the identity, and the subject is a GitHub numeric id.
 4. The audit log has an `authenticated` entry.
 
 ## Known quirks

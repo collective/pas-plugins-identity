@@ -15,22 +15,18 @@ import { defineMessages, useIntl } from 'react-intl';
 import { SearchField } from '@plone/components';
 import { Button, Label } from 'semantic-ui-react';
 
+import { SEARCH_DELAY } from '@plone-collective/identity-core';
+import type { Candidate } from '@plone-collective/identity-core';
+
 import '@plone/components/src/styles/basic/SearchField.css';
 
 import './AddMembers.scss';
 
 /** How long typing has to pause before the search is sent. */
-export const CANDIDATE_SEARCH_DELAY = 300;
+export const CANDIDATE_SEARCH_DELAY = SEARCH_DELAY;
 
-/** Somebody, or some group, who could be added. */
-export interface Candidate {
-  id: string;
-  /** The person's name or the group's title. */
-  title: string;
-  type: 'user' | 'group';
-  /** A login or an email, to tell two people of one name apart. */
-  detail?: string;
-}
+/** Somebody, or some group, who could be added: `identity-core`'s. */
+export type { Candidate };
 
 const messages = defineMessages({
   heading: { id: 'manage-members-add', defaultMessage: 'Add members' },

@@ -23,6 +23,12 @@ const GRANTS = '/@oauth-grants';
 /** `@identity-keys`: the keys this site signs its tokens with. */
 const KEYS = '/@identity-keys';
 
+/** The configlet of the providers control panel, and of its settings. */
+export const PROVIDERS_CONFIGLET = 'identity-providers';
+
+/** The configlet of the OAuth clients control panel, and of its settings. */
+export const CLIENTS_CONFIGLET = 'identity-clients';
+
 export const endpoints = {
   /**
    * One user's account, with its audit trail.
@@ -237,5 +243,16 @@ export const endpoints = {
   /** @param providerId The provider whose connection to test. */
   providerTest(providerId: string): string {
     return `${PROVIDERS}/${enc(providerId)}/test-connection`;
+  },
+
+  /**
+   * A control panel's settings: its schema and values, and where to `PATCH`
+   * them.
+   *
+   * @param configlet The configlet id, `PROVIDERS_CONFIGLET` or
+   *   `CLIENTS_CONFIGLET`.
+   */
+  controlpanel(configlet: string): string {
+    return `/@controlpanels/${enc(configlet)}`;
   },
 };

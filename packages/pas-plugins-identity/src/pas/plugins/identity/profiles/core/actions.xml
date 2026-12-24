@@ -90,7 +90,7 @@
       <property name="description"
                 i18n:translate=""
       />
-      <property name="url_expr">string:/identities</property>
+      <property name="url_expr">string:/identity/sign-in-methods</property>
       <property name="link_target" />
       <property name="icon_expr">string:plone-login</property>
       <property name="available_expr">python:member is not None</property>

@@ -17,6 +17,7 @@
 import { useState } from 'react';
 import config from '@plone/registry';
 import {
+  getAuthFromRequest,
   redirectIfLoggedInLoader,
   setAuthOnResponse,
 } from '@plone/react-router';
@@ -31,10 +32,10 @@ import {
   LoginForm,
   returnUrl,
 } from '@plone-collective/identity-core';
-import type { LoginOption } from '@plone-collective/identity-core';
 import type { GetSlotArgs } from '@plone/types';
 import { useTranslation } from 'react-i18next';
 import {
+  data,
   redirect,
   redirectDocument,
   useFetcher,
@@ -46,8 +47,10 @@ import type { ActionFunctionArgs, LoaderFunctionArgs } from 'react-router';
 
 import AuroraIdentityUI from '../components/IdentityUI/AuroraIdentityUI';
 import { backendUrl } from '../lib/backend';
-import { afterSignIn, startPath } from '../lib/paths';
+import { landingFor, loginHandoff } from '../lib/handoff';
+import { afterSignIn, HANDOFF_PATH, startPath } from '../lib/paths';
 import { loginSettings } from '../lib/settings';
+import { listOptions } from '../lib/signIn';
 import type { IdentitySettings } from '../lib/settings';
 
 import './login.css';
@@ -59,37 +62,6 @@ interface ActionResult {
   sent?: boolean;
   /** The backend's status, when it refused. */
   error?: number;
-}
-
-/**
- * Ask the backend for this add-on's ways in, among `GET @login`'s options.
- *
- * Other PAS plugins may list options there too; only this add-on's carry
- * what `LoginForm` draws, so the rest are left out, as the Volto add-on does.
- *
- * @param request The request for the page.
- * @returns The options, or none when the backend could not say.
- */
-async function listOptions(request: Request): Promise<LoginOption[]> {
-  try {
-    const answer = await fetch(
-      backendUrl(config.settings.apiPath, request.url, endpoints.login()),
-      { headers: { Accept: 'application/json' } },
-    );
-    if (!answer.ok) {
-      return [];
-    }
-    const listing = (await answer.json()) as {
-      options?: { plugin?: string }[];
-    };
-    return (listing.options ?? []).filter(
-      (option): option is LoginOption => option?.plugin === 'identity',
-    );
-  } catch {
-    // No providers is a page with the password form on it: an unreachable
-    // backend costs the buttons, not the way in.
-    return [];
-  }
 }
 
 /**
@@ -112,23 +84,34 @@ function post(request: Request, path: string, body: object) {
 }
 
 export async function loader(args: LoaderFunctionArgs) {
+  const { request } = args;
+  // A local application asking for the token (`lib/handoff`): kept until the
+  // consent page, which every way in ends at while it is pending. Somebody
+  // already signed in is asked straight away: the question is the same.
+  const handoff = loginHandoff(request);
+  const headers = handoff.cookie ? { 'Set-Cookie': handoff.cookie } : undefined;
+  if (handoff.starts && (await getAuthFromRequest(request))) {
+    throw redirect(HANDOFF_PATH, { headers });
+  }
   // Aurora's own login page sends somebody signed in home, and so does this.
   await redirectIfLoggedInLoader(args);
-  const { request } = args;
   const settings = loginSettings(
     (config.settings as { identity?: Partial<IdentitySettings> }).identity,
     process.env,
   );
-  return {
-    providers: await listOptions(request),
-    showPloneLogin: settings.showPloneLogin,
-    // `?choose` is somebody asking for the options -- among them the
-    // callback page, after a sign-in failed. Starting the sole provider
-    // again would only fail again.
-    redirectToSoleProvider:
-      settings.redirectToSoleProvider &&
-      !asksToChoose(new URL(request.url).search),
-  };
+  return data(
+    {
+      providers: await listOptions(request),
+      showPloneLogin: settings.showPloneLogin,
+      // `?choose` is somebody asking for the options -- among them the
+      // callback page, after a sign-in failed. Starting the sole provider
+      // again would only fail again.
+      redirectToSoleProvider:
+        settings.redirectToSoleProvider &&
+        !asksToChoose(new URL(request.url).search),
+    },
+    { headers },
+  );
 }
 
 export async function action({ request }: ActionFunctionArgs) {
@@ -164,7 +147,10 @@ export async function action({ request }: ActionFunctionArgs) {
     if (!token) {
       return { intent, error: answer.status } satisfies ActionResult;
     }
-    const target = afterSignIn(String(form.get('came_from') ?? ''));
+    const target = landingFor(
+      request,
+      afterSignIn(String(form.get('came_from') ?? '')),
+    );
     // A backend view -- the authorization endpoint resuming the request it
     // sent this visitor to sign in for -- is no route of this application,
     // so the browser loads it rather than the router navigating to it.

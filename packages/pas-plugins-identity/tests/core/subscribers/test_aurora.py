@@ -46,7 +46,7 @@ class TestByDefault:
 
     def test_the_urls_are_voltos(self, portal):
         actual = urls(portal, "boss")
-        assert actual["identities"] == "/identities"
+        assert actual["identities"] == "/identity/sign-in-methods"
         assert actual["profile"] == "/personal-information"
         assert actual["plone_setup"] == "/controlpanel"
 
@@ -67,7 +67,7 @@ class TestWithTheAuroraProfile:
         [
             ["profile", "@@personal-information"],
             ["preferences", "@@personal-preferences"],
-            ["identities", "@@identities"],
+            ["identities", "@@identity/sign-in-methods"],
             ["plone_setup", "@@controlpanel"],
         ],
     )
@@ -93,12 +93,12 @@ class TestWithTheAuroraProfile:
             profile_id, "actions"
         )
         actual = urls(self.portal, "boss")
-        assert actual["identities"] == "/@@identities"
+        assert actual["identities"] == "/@@identity/sign-in-methods"
         assert actual["preferences"] == "/@@personal-preferences"
 
     def test_the_server_adds_applications_at_auroras_path(self):
         apply(SERVER_PROFILE)
-        assert urls(self.portal, "boss")["applications"] == "/@@applications"
+        assert urls(self.portal, "boss")["applications"] == "/@@identity/applications"
 
     def test_no_action_is_created(self):
         """``applications`` needs the server, and stays absent without it."""

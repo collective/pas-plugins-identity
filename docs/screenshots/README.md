@@ -46,11 +46,11 @@ Two rules follow, and the code enforces both:
   fails immediately, with a list of near misses. No orphan image reaches the
   repository.
 - **Every image in the directory is referenced by some page.**
-  `test_no_orphan_images` checks that, and it runs today.
+  `test_no_orphan_images` checks that.
 
 A third, `test_every_screenshot_has_a_script`, closes the cycle in the other
-direction. It is skipped while coverage is being built up; when the scripts cover
-every referenced screen, the skip comes off.
+direction: a screenshot a page references and no script captures is still a
+placeholder, and fails it.
 
 ## Placeholders
 

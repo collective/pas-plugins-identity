@@ -94,6 +94,13 @@ install-profiles
 Every REST endpoint and browser view the package publishes.
 ````
 
+````{grid-item-card} 🧭 Pages in both frontends
+:link: pages
+:link-type: doc
+
+Every page the add-ons render, at its path in Volto and in Plone Aurora, side by side.
+````
+
 ````{grid-item-card} 🖥️ Volto add-on
 :link: frontend
 :link-type: doc
@@ -136,6 +143,7 @@ The `IDriver` interface and the rules a driver must satisfy.
 :hidden: true
 
 endpoints
+pages
 frontend
 aurora
 events
