@@ -24,7 +24,7 @@ Do {doc}`/how-to-guides/install/backend` first.
 
 | | |
 |---|---|
-| Plone Aurora | Developed against 1.0.0-alpha.38 |
+| Plone Aurora | Developed against 1.0.0-alpha.40 |
 | React | 19 |
 | Also needs | `@plone/components`, `@plone/icons`, `@plone/layout`, `@plone/quanta`, `@plone/react-router`, `@plone/registry`, `react-router`, `react-aria-components`, `i18next`, `react-i18next`, all of which an Aurora app has |
 
