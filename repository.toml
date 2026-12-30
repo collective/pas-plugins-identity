@@ -21,19 +21,16 @@ settings = "towncrier.toml"
 name = "backend"
 type = "python-plone"
 path = "backend"
-changelog_package = "pas.plugins.identity"
 
 [[app]]
 name = "volto"
 type = "node-volto"
 path = "volto"
-changelog_package = "@plone-collective/volto-identity"
 
 [[app]]
 name = "aurora"
 type = "node-aurora"
 path = "aurora"
-changelog_package = "@plone-collective/aurora-identity"
 
 # The packages, each in packages/, and the apps that install them
 [[package]]
