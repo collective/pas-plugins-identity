@@ -295,11 +295,14 @@ GitHub release. It asks before it starts. It uploads nothing itself: every
 package is published with trusted publishing (`mode = "trusted"`).
 
 Publishing the GitHub release runs `.github/workflows/release.yml`. It reads
-the packages from `repository.toml` at the release tag, builds the Python
-package and publishes it to PyPI, and packs each Node package with `pnpm` and
-publishes it to npm, a package only after the ones it depends on. Both
-registries accept the upload through OpenID Connect from the `release`
-environment, so no token is stored anywhere.
+the packages from `repository.toml` at the release tag and builds all of them:
+the Python package with `uv`, and each Node package with `pnpm`. A failed build
+publishes nothing. Once every build has passed, a single job publishes the
+Python package to PyPI, then the Node packages to npm, a package only after the
+ones it depends on. That job is the only one that uses the `release`
+environment, so a required reviewer approves a release once. Both registries
+accept the upload through OpenID Connect from that environment, so no token is
+stored anywhere.
 
 Two things follow from that.
 
