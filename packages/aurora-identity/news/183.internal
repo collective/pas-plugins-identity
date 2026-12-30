@@ -1,1 +1,0 @@
-Upgraded Plone Aurora from 1.0.0-alpha.38 to 1.0.0-alpha.40, the release the Aurora app installs, in the config dependency and the lock file of the `aurora/` app. @ericof

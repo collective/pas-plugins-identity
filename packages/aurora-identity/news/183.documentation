@@ -1,1 +1,0 @@
-Documented the sign-in block, `identitySignIn`, in its own `docs.block.md`, so that Plone Aurora's `@blocks-schema` endpoint returns what each of its settings stores, with a complete JSON example. A test fails when a registered block has no such file. @ericof

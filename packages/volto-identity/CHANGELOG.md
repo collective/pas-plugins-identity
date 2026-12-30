@@ -8,6 +8,20 @@
 
 <!-- towncrier release notes start -->
 
+## 1.0.0-beta.1 (2026-12-30)
+
+
+### Breaking
+
+- The add-on now requires Volto 19.8.0 or later, and is developed against Volto 19.8.3. Its copy of Volto's toolbar takes Volto 19.8's change: the Add button shows when the folder has anything to add, translations included, as Volto's own `hasAddMenuItems` decides, which does not exist before Volto 19.8.0. @ericof [#178](https://github.com/collective/pas-plugins-identity/issues/178)
+- Moved the pages a signed-in user visits under `/identity`: the sign-in methods page is now `/identity/sign-in-methods`, and `/identity/applications`, `/identity/confirm-email`, `/identity/first-login` and `/identity/login-handoff` replace `/applications`, `/confirm-email`, `/first-login` and `/login-handoff`. The old paths redirect to the new ones, with their query string, until the first beta. The profile gate now sends a user whose profile is missing fields to a new page, `/identity/complete-profile`, which names the fields and links to the edit form, instead of sending them to the form with a toast: the Aurora add-on does the same. The `IDENTITIES_PATH` constant is now `SIGN_IN_METHODS_PATH`, the paths are exported from `config/paths` as well as `config/routes`, the handoff helpers moved to `@plone-collective/identity-core`, and `FirstLogin` no longer takes an `apiPath` prop. `UserAccountPanel` moved to `@plone-collective/identity-core`, where its `formatDate` is `formatTimestamp`; the account page and the members page take their helpers from there. `WelcomeCard`, `Count`, `GroupLinks`, `MemberRow` and `MembersCount` moved to `@plone-collective/identity-core`, and the Profile view draws its heading with core's `ProfileHeader`. The complete-profile page shows Volto's toolbar, and links to `/logout`, so a user the gate holds there can still sign out. @ericof [#181](https://github.com/collective/pas-plugins-identity/issues/181)
+
+
+### Internal
+
+- Moved the REST payload types, the vocabulary names, every REST path, the framework-free helpers (among them `asBoolean`, `asksToChoose` and `CHOOSE_LOGIN_PATH`), the login components (`LoginCard`, `LoginForm`, `LoginOverlay`, `MagicLinkForm`, `PasswordForm`, `ProviderButton`), the callback page's card, the sign-in methods panel (`IdentitiesList`, `ProfileEmails`), the email confirmation card (`ConfirmEmailCard`, which Volto's `ConfirmEmail` page now renders), the authorized-applications panel (`ApplicationsPanel`), the consent screen (`ConsentPanel` and `answerUrl`), and the design tokens and base classes those components read into the new `@plone-collective/identity-core` package, which the add-on now depends on, along with their translations. Nothing changes for a site, but code importing one of them from `@plone-collective/volto-identity/...` now imports it from `@plone-collective/identity-core`, and a theme overriding the `--identity-*` custom properties keeps working. A `razzle.extend.js` resolves the shared package's React to Volto's own. @sneridagh [#132](https://github.com/collective/pas-plugins-identity/issues/132)
+- Moved the package to `packages/volto-identity`, in the repoplone 2.x layout, developed in the Volto app in `volto/`. The package now carries its own README and ESLint configuration, and release-it is gone: repoplone releases it. @ericof [#175](https://github.com/collective/pas-plugins-identity/issues/175)
+
 ## 1.0.0-alpha.18 (2026-12-07)
 
 

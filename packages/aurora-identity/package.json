@@ -1,6 +1,6 @@
 {
   "name": "@plone-collective/aurora-identity",
-  "version": "1.0.0-alpha.18",
+  "version": "1.0.0-beta.1",
   "description": "Plone Aurora add-on for multi-provider external authentication in Plone, with identity linking",
   "main": "index.ts",
   "license": "MIT",
@@ -11,7 +11,7 @@
     "oidc",
     "oauth"
   ],
-  "author": "Érico Andrei",
+  "author": "\u00c9rico Andrei",
   "homepage": "https://collective.github.io/pas-plugins-identity/",
   "bugs": {
     "url": "https://github.com/collective/pas-plugins-identity/issues"

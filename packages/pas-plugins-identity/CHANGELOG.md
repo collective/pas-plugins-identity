@@ -9,6 +9,28 @@
 
 <!-- towncrier release notes start -->
 
+## 1.0.0b1 (2026-12-30)
+
+
+### Breaking
+
+- The Sign-in methods and Applications personal tools now link to `/identity/sign-in-methods` and `/identity/applications`, where the Volto add-on serves those pages now, and to `/@@identity/sign-in-methods` and `/@@identity/applications` on a site that applies the `aurora` profile. Upgrade steps move them on an existing site: the `core` profile's 1001, run by `default`'s 1015, and the server profile's 1003. The 1014 step now records `core` and `contenttypes` at the version they had when `default` split, so a site upgraded from 1013 runs `core`'s later steps instead of being marked as having run them. @ericof [#181](https://github.com/collective/pas-plugins-identity/issues/181)
+
+
+### Feature
+
+- Added the `pas.plugins.identity:aurora` profile, for a site that runs Plone Aurora rather than Volto. While it is applied, the personal tools link to Aurora's pages -- `/@@identity/sign-in-methods`, `/@@identity/applications`, `/@@personal-information`, `/@@personal-preferences` and `/@@controlpanel` -- and keep doing so after any later import that would put Volto's paths back. Volto's paths stay the default. A site names the profile in its own `metadata.xml`; it is not offered in the add-ons control panel. @sneridagh 
+
+
+### Bugfix
+
+- Kept the Profile entry of the personal tools menu single on sites with `plone.volto` 6.2.2, which Plone 6.2.4 brings. Its own `profile` action, imported by installing `plone.volto` after this package or by its upgrade step 1102, replaced this package's condition, and a member with a Profile was offered two entries named Profile. The condition is now put back after every profile import. @ericof [#177](https://github.com/collective/pas-plugins-identity/issues/177)
+
+
+### Internal
+
+- Moved the package to `packages/pas-plugins-identity`, in the repoplone 2.x layout. The `backend` app of the repository installs it from there, in the virtual environment at the root of the repository, and its `Makefile` runs the package's tests, checks and layer boundary. @ericof [#175](https://github.com/collective/pas-plugins-identity/issues/175)
+
 ## 1.0.0a18 (2026-12-07)
 
 

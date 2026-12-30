@@ -1,1 +1,0 @@
-Changed the `release.yml` workflow to publish every package from one job, so a release asks for a single approval of the `release` environment instead of one per package. All the packages are built first, and a failed build publishes nothing. @ericof
