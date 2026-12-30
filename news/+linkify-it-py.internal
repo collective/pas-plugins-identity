@@ -1,0 +1,1 @@
+Pinned `linkify-it-py` below 3 for the documentation build: version 3.0.0 breaks `markdown-it-py`. @ericof
