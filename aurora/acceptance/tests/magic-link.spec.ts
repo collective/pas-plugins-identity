@@ -6,6 +6,7 @@ import {
   lastMagicLink,
   removeProvider,
 } from '../backend';
+import { expectSignedIn } from '../session';
 
 // With the email provider beside Dex there are two ways in, which would
 // stop `/login` going straight to Dex in the other tests.
@@ -38,8 +39,7 @@ test.describe('Signing in to Aurora with a magic link', () => {
 
     await page.goto(link!);
     await page.waitForURL((url) => url.pathname === '/');
-    const cookies = await context.cookies();
-    expect(cookies.map((cookie) => cookie.name)).toContain('auth_seven');
+    await expectSignedIn(context);
 
     // A link works once.
     await context.clearCookies();
