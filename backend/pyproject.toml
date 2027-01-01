@@ -36,9 +36,7 @@ dependencies = [
 # app, at the root of the repository. `make install-docs` installs it.
 docs = [
     "graphviz",
-    # 3.0.0 breaks markdown-it-py, which myst-parser uses to find bare URLs.
-    "linkify-it-py<3",
-    "myst-parser",
+    "myst-parser[linkify]",
     "plone-sphinx-theme",
     "sphinx-autobuild",
     "sphinx-copybutton",

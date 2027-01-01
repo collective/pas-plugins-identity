@@ -1,0 +1,1 @@
+Use `myst-parser[linkify]` instead of pinning `linkify-it-py` below 3: its extra keeps `linkify-it-py` on a version that `markdown-it-py` supports. @ericof
