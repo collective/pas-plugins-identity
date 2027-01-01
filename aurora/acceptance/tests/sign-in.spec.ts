@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 import { logInAtDex } from '../dex';
+import { expectSignedIn } from '../session';
 
 test.describe('Signing in to Aurora with an identity provider', () => {
   test('the login page offers the provider, and Dex signs the user in', async ({
@@ -15,8 +16,7 @@ test.describe('Signing in to Aurora with an identity provider', () => {
 
     // Back through `/login-identity`, home, and signed in.
     await page.waitForURL((url) => url.pathname === '/');
-    const cookies = await context.cookies();
-    expect(cookies.map((cookie) => cookie.name)).toContain('auth_seven');
+    await expectSignedIn(context);
   });
 
   test('a sole provider is started without a click', async ({ page }) => {

@@ -8,7 +8,7 @@ import type { AddressInfo, Server } from 'node:net';
 import { expect, test } from '@playwright/test';
 
 import { signInWithDex } from '../dex';
-import { signInWithPassword } from '../session';
+import { expectSignedIn, signInWithPassword } from '../session';
 
 test.describe("Aurora's own login form", () => {
   test('stays at /fallback_login, and signs the Manager in', async ({
@@ -17,8 +17,7 @@ test.describe("Aurora's own login form", () => {
   }) => {
     await signInWithPassword(page);
 
-    const cookies = await context.cookies();
-    expect(cookies.map((cookie) => cookie.name)).toContain('auth_seven');
+    await expectSignedIn(context);
   });
 });
 

@@ -125,7 +125,7 @@ pnpm start --port 3002
 ```
 
 The two sessions do not collide: Volto keeps its session in the `auth_token`
-cookie and Aurora in `auth_seven`.
+cookie and Aurora in cookies of its own.
 
 What works where:
 
